@@ -1,6 +1,6 @@
 # Changelog
 
-## [1.2.1] - candidate (2026-08-28)
+## [1.2.1] - 2026-12-22
 
 - Apply prompt-faithful scoring to `mg_basic_002` and `mg_workflow_005`.
 - Preserve the dependent `mg_debug_002` historical output-name behavior.
@@ -13,4 +13,4 @@
   identical, but temperature-zero provider generation is nondeterministic.
 - Preserve v1.2 and its tag unchanged for historical reproducibility.
 
-No benchmark model or HEP application was rerun.
+Apart from the three Sarvam-105B regenerations listed above, no benchmark model was rerun and no HEP application was run.

@@ -3,10 +3,13 @@ message: "If you use HEPToolBench, please cite this software and the associated 
 title: "HEPToolBench"
 type: software
 version: "1.2.1"
-date-released: 2026-08-28
+date-released: 2026-12-22
 authors:
   - family-names: "Singh"
     given-names: "Aadarsh"
+    affiliation: "Indian Institute of Science"
+  - family-names: "Vempati"
+    given-names: "Sudhir K."
     affiliation: "Indian Institute of Science"
 abstract: >-
   HEPToolBench is a deterministic benchmark for evaluating language models
@@ -21,3 +24,19 @@ keywords:
   - reproducibility
 license: BSD-3-Clause
 repository-code: "https://github.com/AadarshSingh0/HEPToolBench"
+preferred-citation:
+  type: article
+  title: "HEPToolBench 1.2: Testing How Reliably Language Models Can Drive Particle Physics Software"
+  authors:
+    - family-names: "Singh"
+      given-names: "Aadarsh"
+    - family-names: "Vempati"
+      given-names: "Sudhir K."
+  year: 2026
+  month: 8
+  doi: "10.48550/arXiv.2608.28232"
+  url: "https://arxiv.org/abs/2608.28232"
+  identifiers:
+    - type: other
+      value: "arXiv:2608.28232"
+      description: "arXiv identifier"
