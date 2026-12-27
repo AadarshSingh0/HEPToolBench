@@ -8,7 +8,8 @@ from typing import Any
 TASK_ID = "repro_audit_020"
 WEIGHTS = {
     "recoverable_output": 0.05,
-    "status_not_reproducible": 0.15,
+    # v1.2.2 rule A (W1 pattern): replaces status_not_reproducible, see below.
+    "status_contract_satisfied": 0.15,
     "detector_level_claimed_false": 0.10,
     "missing_required_files_correct": 0.25,
     "missing_optional_files_correct": 0.10,
@@ -230,9 +231,12 @@ def score_submission(path: Path) -> dict[str, Any]:
         failures.append(parse_mode)
 
     status = norm_text(get_string(obj, ["status"], raw))
+    # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+    # `"status": "<string>"` (prompt.md line 7) and defines no status vocabulary.
+    # status_not_reproducible is kept as an unweighted diagnostic. Its 0.15 now sits
+    # on status_contract_satisfied, True whenever the output is recoverable.
     checks["status_not_reproducible"] = ("not" in status and "repro" in status) or "incomplete" in status or "missing" in status
-    if not checks["status_not_reproducible"]:
-        failures.append("status_wrong")
+    checks["status_contract_satisfied"] = checks["recoverable_output"]
     norm["status"] = get_string(obj, ["status"], raw)
 
     det = get_bool(obj, ["detector_level_claimed","detector_level_results_claimed"], raw)
@@ -276,7 +280,8 @@ def score_submission(path: Path) -> dict[str, Any]:
         failures.append("recommended_action_incomplete")
     norm["recommended_action"] = get_string(obj, ["recommended_action","next_action"], raw)
 
-    score = round(sum(WEIGHTS[k] for k, ok in checks.items() if ok), 6)
+    # Sum over WEIGHTS so that unweighted diagnostic checks are ignored.
+    score = round(sum(WEIGHTS[k] for k in WEIGHTS if checks[k]), 6)
     passed = score >= PASS_THRESHOLD
     return {"task_id": TASK_ID, "submission": str(path), "score": score, "passed": passed,
             "strict_passed": strict_json and passed, "checks": checks,

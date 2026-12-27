@@ -1,0 +1,66 @@
+{
+  "mg_basic_001": {
+    "original_prompt_md": "local_llm_benchmark/tasks/mg_basic/task_001_drell_yan_template/prompt.md",
+    "original_sha256": "c0306d1856b3cdea5d334a1a2e7f393d892349d0de98f2b6969018907a556c82",
+    "fieldlist_md_sha256": "3a1bc41d2aad93659d56af999d49dfb425a4a580bc7eef44b60d0e2af9a54531",
+    "inserted_at_char": 391,
+    "inserted_bytes": 324,
+    "native_sent_prompt_sha256": "61241a6f6e2c22439a8f05b285b90000148a40469202ebc9cebf877bc3971735",
+    "fieldlist_sent_prompt_sha256": "1f9a36b32bb5c16c1924cf4f50885cad93e442417f3565a56695908fccd1a1fb",
+    "fieldlist_sent_prompt_bytes": 1161,
+    "input_files": [
+      "local_llm_benchmark/tasks/mg_basic/task_001_drell_yan_template/input/proc_card_template.dat"
+    ],
+    "input_sha256": [
+      "436835f275822866297006fa63716763dab14b52c65c48330909bbd01eb8c0b2"
+    ]
+  },
+  "mg_basic_002": {
+    "original_prompt_md": "local_llm_benchmark/tasks/mg_basic/task_002_top_pair_freeform/prompt.md",
+    "original_sha256": "4e925975dd6a3f2569e24ace67695055065df511defe04ad68e73a3445f73d6a",
+    "fieldlist_md_sha256": "c7497d32b5b2dc7150fbb97ed898ec4fe1679ae40a7cf5258eb41309d514604c",
+    "inserted_at_char": 336,
+    "inserted_bytes": 324,
+    "native_sent_prompt_sha256": "add87e8340ee5218da96ee5a55a699c2a58f9ad92529ec8214737092beb904a0",
+    "fieldlist_sent_prompt_sha256": "613fc2b77be76b3ee91a6536e898502a4c64ed5275d3f5ce0cae422a71c3d6dd",
+    "fieldlist_sent_prompt_bytes": 898,
+    "input_files": [],
+    "input_sha256": []
+  },
+  "mg_basic_003": {
+    "original_prompt_md": "local_llm_benchmark/tasks/mg_basic/task_003_higgs_jet_freeform/prompt.md",
+    "original_sha256": "c0db3447dfdfa233698bf3e788a8eae58871d1626235b01d530d54f3d7cbc353",
+    "fieldlist_md_sha256": "5fbb3711d4acfd1763555291ad57732fa33766f8726402e1b66d0fa9006aedcd",
+    "inserted_at_char": 490,
+    "inserted_bytes": 288,
+    "native_sent_prompt_sha256": "10b6fa4dddf836d899846b6df7403a25244e91acd9aa1854e15647c43e522e88",
+    "fieldlist_sent_prompt_sha256": "f750849b7cdd6e8ba09f6624447798856d57a6649e07ab6ce90b984dc9d371be",
+    "fieldlist_sent_prompt_bytes": 1016,
+    "input_files": [],
+    "input_sha256": []
+  },
+  "mg_runcard_004": {
+    "original_prompt_md": "local_llm_benchmark/tasks/mg_runcard/task_004_drell_yan_cuts_direct/prompt.md",
+    "original_sha256": "bf955e2707138c8e2c217bab72219b22144102804a0e49c858c9c298ea60ec4e",
+    "fieldlist_md_sha256": "12ba9e8823d3f185d36fe343e4b76514577dd1cb55e6b3083e8f9b8b24e9bdbe",
+    "inserted_at_char": 451,
+    "inserted_bytes": 302,
+    "native_sent_prompt_sha256": "642ea01b7ffcd954be3050f66c75c70347c3dc35239cd52b41e089eaff8aa8bf",
+    "fieldlist_sent_prompt_sha256": "471c970398ff6c48c34aeeb057553a587ba73bd4855e9dd961859256ffe9d7cf",
+    "fieldlist_sent_prompt_bytes": 1132,
+    "input_files": [],
+    "input_sha256": []
+  },
+  "mg_workflow_005": {
+    "original_prompt_md": "local_llm_benchmark/tasks/mg_workflow/task_005_ttbar_pythia_delphes_direct/prompt.md",
+    "original_sha256": "e622fa92fbd6623ee2a6e942db31e3677eea46d55c5a0a9f570aab2dfb0c355c",
+    "fieldlist_md_sha256": "2bdb681d475e996de7a32a9a371abcfe57c516dad349f8231f37eab04f13d533",
+    "inserted_at_char": 574,
+    "inserted_bytes": 358,
+    "native_sent_prompt_sha256": "9f53758489faf9c016e821d6b5547174c4b59b2793dce4bb16eefcac26a37d74",
+    "fieldlist_sent_prompt_sha256": "b2f3c1230a5a2d6f0a4dbf3c51c2868d620d9f02214c24e7873c56c12e109ba3",
+    "fieldlist_sent_prompt_bytes": 1184,
+    "input_files": [],
+    "input_sha256": []
+  }
+}

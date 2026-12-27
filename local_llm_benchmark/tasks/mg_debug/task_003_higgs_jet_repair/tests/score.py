@@ -97,6 +97,16 @@ def score_submission(path: Path) -> dict:
         failures.append("missing_or_wrong_output")
     if not checks["ebeam1_6500"] or not checks["ebeam2_6500"]:
         failures.append("wrong_or_missing_beam_energy")
+    # v1.2.2 rule C2. prompt.md lines 15-17: "use `import model sm`;", "use the
+    # proton definition `define p = g u c d s u~ c~ d~ s~`;", "use the jet
+    # definition `define j = g u c d s u~ c~ d~ s~`;". These stated lines are
+    # pass-critical (weights unchanged; not added to any score cap).
+    if not checks["imports_sm"]:
+        failures.append("missing_or_wrong_import_model")
+    if not checks["correct_proton_definition"]:
+        failures.append("missing_or_wrong_proton_definition")
+    if not checks["correct_jet_definition"]:
+        failures.append("missing_or_wrong_jet_definition")
 
     weights = {
         "imports_sm": 0.08,
@@ -152,6 +162,9 @@ def score_submission(path: Path) -> dict:
         and checks["has_output_hj"]
         and checks["ebeam1_6500"]
         and checks["ebeam2_6500"]
+        and checks["imports_sm"]
+        and checks["correct_proton_definition"]
+        and checks["correct_jet_definition"]
         and not hard_failures.intersection(failure_set)
     )
 

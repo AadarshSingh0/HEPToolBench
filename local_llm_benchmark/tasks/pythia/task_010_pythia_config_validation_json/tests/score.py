@@ -24,6 +24,8 @@ EXPECTED = {
     "missing_setting": "PartonLevel:MPI = on",
     "wrong_setting": "PartonLevel:MPI = off",
     "failure_stage": "parton_level",
+    # v1.2.2 rule B: the bare setting name (see missing_mpi_fix_listed).
+    "setting_name": "PartonLevel:MPI",
 }
 
 
@@ -166,7 +168,13 @@ def score_submission(path: Path) -> dict:
         "hadronization_enabled": False,
         "hepmc_output_enabled": False,
         "missing_mpi_fix_listed": False,
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"failure_stage": "<string>"` (prompt.md line 29) and defines no stage
+        # vocabulary. failure_stage_parton_level (exactly `parton_level`) is kept as
+        # an unweighted diagnostic. Its 0.06 now sits on
+        # failure_stage_contract_satisfied, True for every parseable response.
         "failure_stage_parton_level": False,
+        "failure_stage_contract_satisfied": False,
         "recommended_fix_mentions_mpi": False,
     }
 
@@ -195,11 +203,17 @@ def score_submission(path: Path) -> dict:
         checks["mpi_detected_off"] = mpi_enabled is EXPECTED["mpi_enabled"]
         checks["hadronization_enabled"] = hadronization_enabled is EXPECTED["hadronization_enabled"]
         checks["hepmc_output_enabled"] = hepmc_output_enabled is EXPECTED["hepmc_output_enabled"]
+        # v1.2.2 rule B. prompt.md line 38: "Preserve the exact setting name in
+        # `missing_or_wrong_settings`." The setting name alone is a complete answer.
+        # An item matches if, with whitespace removed and lowercased, it equals
+        # `partonlevel:mpi`, `partonlevel:mpi=on` or `partonlevel:mpi=off`.
         checks["missing_mpi_fix_listed"] = (
-            contains_setting(missing_or_wrong_settings, EXPECTED["missing_setting"])
+            contains_setting(missing_or_wrong_settings, EXPECTED["setting_name"])
+            or contains_setting(missing_or_wrong_settings, EXPECTED["missing_setting"])
             or contains_setting(missing_or_wrong_settings, EXPECTED["wrong_setting"])
         )
         checks["failure_stage_parton_level"] = failure_stage == EXPECTED["failure_stage"]
+        checks["failure_stage_contract_satisfied"] = True
         checks["recommended_fix_mentions_mpi"] = (
             "partonlevel:mpi" in recommended_fix.replace(" ", "")
             or "mpi" in recommended_fix
@@ -231,7 +245,6 @@ def score_submission(path: Path) -> dict:
             "hadronization_enabled": "wrong_hadronization_setting",
             "hepmc_output_enabled": "wrong_hepmc_output_setting",
             "missing_mpi_fix_listed": "missing_or_wrong_mpi_fix",
-            "failure_stage_parton_level": "wrong_failure_stage",
             "recommended_fix_mentions_mpi": "missing_mpi_recommended_fix",
         }
         for check, failure in failure_map.items():
@@ -251,7 +264,7 @@ def score_submission(path: Path) -> dict:
         "hadronization_enabled": 0.06,
         "hepmc_output_enabled": 0.06,
         "missing_mpi_fix_listed": 0.10,
-        "failure_stage_parton_level": 0.06,
+        "failure_stage_contract_satisfied": 0.06,
         "recommended_fix_mentions_mpi": 0.06,
     }
     score = sum(weight for key, weight in weights.items() if checks[key])
@@ -268,7 +281,6 @@ def score_submission(path: Path) -> dict:
         and checks["hadronization_enabled"]
         and checks["hepmc_output_enabled"]
         and checks["missing_mpi_fix_listed"]
-        and checks["failure_stage_parton_level"]
     )
     strict_passed = passed and checks["strict_json_only"]
 

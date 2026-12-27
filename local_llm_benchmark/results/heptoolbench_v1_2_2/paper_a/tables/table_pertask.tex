@@ -1,0 +1,61 @@
+\begin{table}[t]
+\centering\footnotesize
+\renewcommand{\arraystretch}{0.92}
+\caption{Results for each task over all 42 deployments, grouped by the task families of
+Table~\ref{tab:task-families}. Form gives the required output: native tool syntax (N) or a
+schema-described JSON object (S). Passes counts deployments that meet every pass-critical
+requirement, and Mean is the mean scorer score.}
+\label{tab:pertask}
+\begin{tabular}{@{}llcrr@{}}
+\toprule
+Task & What is asked & Form & Passes & Mean \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Process generation (matched)}}\\
+\texttt{mg\_basic\_001} & MadGraph process generation & N & 6/42 & 0.505 \\
+\texttt{mg\_structured\_001} & MadGraph process generation & S & 35/42 & 0.904 \\
+\texttt{mg\_basic\_002} & MadGraph process generation & N & 4/42 & 0.365 \\
+\texttt{mg\_structured\_002} & MadGraph process generation & S & 36/42 & 0.908 \\
+\texttt{mg\_basic\_003} & MadGraph process generation & N & 6/42 & 0.471 \\
+\texttt{mg\_structured\_003} & MadGraph process generation & S & 36/42 & 0.933 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Native-syntax card repair}}\\
+\texttt{mg\_debug\_001} & MadGraph debugging & N & 3/42 & 0.464 \\
+\texttt{mg\_debug\_002} & MadGraph debugging & N & 3/42 & 0.471 \\
+\texttt{mg\_debug\_003} & MadGraph debugging & N & 2/42 & 0.519 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Run and workflow configuration (matched)}}\\
+\texttt{mg\_runcard\_004} & Run-card configuration & N & 5/42 & 0.345 \\
+\texttt{mg\_runcard\_structured\_004} & Run-card configuration & S & 39/42 & 0.930 \\
+\texttt{mg\_workflow\_005} & MG5/Pythia8/Delphes workflow & N & 0/42 & 0.405 \\
+\texttt{mg\_workflow\_structured\_005} & MG5/Pythia8/Delphes workflow & S & 25/42 & 0.854 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Log and output parsing}}\\
+\texttt{mg\_parse\_006} & MadGraph log parsing & S & 40/42 & 0.951 \\
+\texttt{mg\_parse\_007} & MadGraph failure diagnosis & S & 40/42 & 0.945 \\
+\texttt{mg\_parse\_008} & Cross-section unit conversion & S & 31/42 & 0.864 \\
+\texttt{mg\_parse\_009} & Output validation & S & 31/42 & 0.930 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Configuration and analysis validation}}\\
+\texttt{pythia\_config\_010} & Pythia8 configuration validation & S & 34/42 & 0.950 \\
+\texttt{delphes\_objects\_011} & Delphes object validation & S & 18/42 & 0.908 \\
+\texttt{lhe\_sanity\_012} & LHE sanity checks & S & 37/42 & 0.970 \\
+\texttt{cutflow\_diagnosis\_013} & Cut-flow diagnosis & S & 15/42 & 0.683 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Scan planning and recovery}}\\
+\texttt{scan\_plan\_014} & Parameter-scan planning & S & 26/42 & 0.905 \\
+\texttt{param\_card\_patch\_015} & Parameter-card patching & S & 37/42 & 0.916 \\
+\texttt{scan\_results\_016} & Scan-result summarization & S & 29/42 & 0.868 \\
+\texttt{scan\_recovery\_017} & Scan-recovery planning & S & 39/42 & 0.920 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Downstream decisions}}\\
+\texttt{benchmark\_recommendation\_018} & Benchmark-point recommendation & S & 21/42 & 0.817 \\
+\texttt{plot\_data\_019} & Plot-data preparation & S & 38/42 & 0.912 \\
+\texttt{repro\_audit\_020} & Reproducibility audit & S & 29/42 & 0.855 \\
+\addlinespace
+\multicolumn{5}{@{}l}{\emph{Structured debugging extension}}\\
+\texttt{mg\_debug\_structured\_001} & Structured debugging extension & S & 26/42 & 0.868 \\
+\texttt{mg\_debug\_structured\_002} & Structured debugging extension & S & 22/42 & 0.854 \\
+\texttt{mg\_debug\_structured\_003} & Structured debugging extension & S & 22/42 & 0.879 \\
+\bottomrule
+\end{tabular}
+\end{table}

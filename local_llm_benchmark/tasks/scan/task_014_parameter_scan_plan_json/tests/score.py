@@ -355,7 +355,11 @@ def score_submission(text: str, submission: str) -> dict[str, Any]:
         checks["start_correct"] = nearly_equal(get_any(data, ["start_gev", "start", "scan_start_gev", "min_gev"]), 1.0)
         checks["stop_correct"] = nearly_equal(get_any(data, ["stop_gev", "stop", "scan_stop_gev", "max_gev"]), 10.0)
         checks["step_correct"] = nearly_equal(get_any(data, ["step_gev", "step", "scan_step_gev", "spacing_gev"]), 0.5)
-        checks["inclusive_endpoints_true"] = bool(get_any(data, ["inclusive_endpoints", "inclusive", "include_endpoints"])) is True
+        # v1.2.2 rule C6. prompt.md schema: `"inclusive_endpoints": "<boolean>"`;
+        # input/scan_request.txt line 9: "from 1.0 GeV to 10.0 GeV inclusive". Accept
+        # JSON true or the string "true"; reject false, "false" and any other value.
+        inclusive = get_any(data, ["inclusive_endpoints", "inclusive", "include_endpoints"])
+        checks["inclusive_endpoints_true"] = inclusive is True or inclusive == "true"
         checks["number_of_points_correct"] = as_int(get_any(data, ["number_of_points", "n_points", "num_points", "nscan"])) == 19
         checks["scan_values_correct"] = scan_values_correct(data)
         checks["fixed_coupling_correct"] = nearly_equal(get_fixed_coupling(data), 0.1)

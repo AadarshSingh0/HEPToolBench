@@ -1,0 +1,25 @@
+\begin{table}[t]
+\centering\small
+\caption{Run-to-run stability on the 28-task main suite. Ten locally served deployments were
+evaluated five times under identical conditions. Pass-count and score standard deviations are
+computed across the five per-run values.}
+\label{tab:replicates}
+\begin{tabular}{lccccc}
+\toprule
+Deployment & Mean passes & Range & Pass sd & Mean score & Score sd \\
+\midrule
+Gemma 4 26B & 19.4 & 19--20 & 0.55 & 0.764 & 0.0269 \\
+Llama 3.3 70B (local) & 19.4 & 19--20 & 0.55 & 0.811 & 0.0080 \\
+Qwen3-Coder-Next & 17.4 & 16--18 & 0.89 & 0.807 & 0.0081 \\
+Qwen3 8B & 17.2 & 16--18 & 0.84 & 0.785 & 0.0190 \\
+Qwen3.5 27B & 16.4 & 15--18 & 1.14 & 0.806 & 0.0137 \\
+Phi-4 14B & 15.0 & 15--15 & 0.00 & 0.737 & 0.0079 \\
+Qwen2.5-Coder 14B & 14.6 & 14--16 & 0.89 & 0.751 & 0.0095 \\
+Granite 4 32B-A9B & 12.0 & 11--13 & 0.71 & 0.724 & 0.0090 \\
+Qwen2.5-Coder 7B & 11.2 & 11--12 & 0.45 & 0.688 & 0.0070 \\
+Gemma 3 4B & 6.6 & 6--8 & 0.89 & 0.639 & 0.0089 \\
+\midrule
+Mean & & & 0.69 & & 0.0118 \\
+\bottomrule
+\end{tabular}
+\end{table}

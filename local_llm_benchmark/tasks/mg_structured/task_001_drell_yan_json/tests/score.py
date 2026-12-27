@@ -53,6 +53,35 @@ def norm_state(value) -> list[str]:
     return [str(x).strip() for x in value]
 
 
+# v1.2.2 rule C9. prompt.md line 5: "The desired process is Standard Model Drell-Yan production". The model field is
+# compared after lowercasing and removing spaces, hyphens and underscores, so "SM",
+# "Standard Model", "StandardModel", "standard-model" and "standard_model" all name it.
+def model_is_sm(value) -> bool:
+    key = str(value).strip().lower()
+    for char in " -_":
+        key = key.replace(char, "")
+    return key in {"sm", "standardmodel"}
+
+
+# v1.2.2 rule C8. The builder receives the canonical value of each categorical field
+# that passed its own check, not the model's raw string; a field that failed its check
+# is passed through unchanged, so it still fails. Only keys the model wrote are
+# replaced (rule C4: builder defaults never supply an expected value). Canonical values:
+#   model "sm" (runners/structured_mg_builder.py line 38: '"standard model": "sm",');
+#   initial_state ["p", "p"] and final_state ["e+", "e-"] (prompt.md line 8: "p p > e+ e-");
+#   output_dir "DY_ee" (prompt.md line 15: "Use `DY_ee` as the output directory").
+BUILDER_CANONICAL = {"model": "sm", "initial_state": ["p", "p"], "final_state": ["e+", "e-"], "output_dir": "DY_ee"}
+
+
+def builder_input(data: dict, passed: dict) -> dict:
+    out = dict(data)
+    for key, ok in passed.items():
+        if ok and key in data:
+            value = BUILDER_CANONICAL[key]
+            out[key] = list(value) if isinstance(value, list) else value
+    return out
+
+
 def score_submission(path: Path) -> dict:
     raw = path.read_text()
     data, failures = extract_json(raw)
@@ -79,7 +108,7 @@ def score_submission(path: Path) -> dict:
         final = norm_state(data.get("final_state"))
         output_dir = str(data.get("output_dir", "")).strip()
 
-        checks["model_sm"] = model in {"sm", "standard model"}
+        checks["model_sm"] = model_is_sm(model)  # v1.2.2 rule C9
         checks["initial_state_pp"] = initial == ["p", "p"]
         checks["final_state_ee"] = Counter(final) == Counter(["e+", "e-"])
 
@@ -90,12 +119,19 @@ def score_submission(path: Path) -> dict:
 
         checks["output_dir_dy_ee"] = output_dir == "DY_ee"
         try:
-            checks["nevents_10000"] = int(data.get("nevents", 10000)) == 10000
+            # v1.2.2 rule C3: read the model's own value; a missing nevents is not 10000.
+            checks["nevents_10000"] = "nevents" in data and int(data["nevents"]) == 10000
         except (TypeError, ValueError):
             checks["nevents_10000"] = False
 
         try:
-            params = params_from_dict(data)
+            # v1.2.2 rule C8: canonical builder input for the categorical fields that passed.
+            params = params_from_dict(builder_input(data, {
+                "model": checks["model_sm"],
+                "initial_state": checks["initial_state_pp"],
+                "final_state": checks["final_state_ee"],
+                "output_dir": checks["output_dir_dy_ee"],
+            }))
             generated_card = build_proc_card(params)
             checks["builder_generates_valid_card"] = (
                 "generate p p >" in generated_card
@@ -149,6 +185,10 @@ def score_submission(path: Path) -> dict:
         and checks["final_state_ee"]
         and checks["beam_energy_6500"]
         and checks["builder_generates_valid_card"]
+        # v1.2.2 rule C3. prompt.md line 15: "Use `DY_ee` as the output directory and 10000 generated events."
+        # The exact output directory and the event count are pass-critical.
+        and checks["output_dir_dy_ee"]
+        and checks["nevents_10000"]
     )
     strict_passed = passed and checks["strict_json_only"]
 

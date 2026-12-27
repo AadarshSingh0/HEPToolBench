@@ -254,7 +254,12 @@ def score_submission(path: Path) -> dict:
     checks = {
         "parseable_json": data is not None,
         "strict_json_only": False,
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"status": "<string>"` (prompt.md line 14) and defines no status
+        # vocabulary. status_low_statistics is kept as an unweighted diagnostic. Its
+        # 0.08 now sits on status_contract_satisfied, True for every parseable response.
         "status_low_statistics": False,
+        "status_contract_satisfied": False,
         "final_signal_correct": False,
         "final_background_correct": False,
         "dominant_loss_cut_correct": False,
@@ -279,6 +284,7 @@ def score_submission(path: Path) -> dict:
         action = str(data.get("recommended_action", "")).strip()
 
         checks["status_low_statistics"] = status_low_statistics(status)
+        checks["status_contract_satisfied"] = True
         checks["final_signal_correct"] = final_signal == EXPECTED["final_signal_events"]
         checks["final_background_correct"] = final_background == EXPECTED["final_background_events"]
         checks["dominant_loss_cut_correct"] = cut_is_transverse_mass(dominant_cut)
@@ -301,7 +307,6 @@ def score_submission(path: Path) -> dict:
         }
 
         failure_map = {
-            "status_low_statistics": "wrong_status",
             "final_signal_correct": "wrong_final_signal_events",
             "final_background_correct": "wrong_final_background_events",
             "dominant_loss_cut_correct": "wrong_dominant_signal_loss_cut",
@@ -318,7 +323,7 @@ def score_submission(path: Path) -> dict:
     weights = {
         "parseable_json": 0.08,
         "strict_json_only": 0.03,
-        "status_low_statistics": 0.08,
+        "status_contract_satisfied": 0.08,
         "final_signal_correct": 0.10,
         "final_background_correct": 0.08,
         "dominant_loss_cut_correct": 0.16,
@@ -333,7 +338,6 @@ def score_submission(path: Path) -> dict:
 
     required_for_pass = [
         "parseable_json",
-        "status_low_statistics",
         "final_signal_correct",
         "final_background_correct",
         "dominant_loss_cut_correct",

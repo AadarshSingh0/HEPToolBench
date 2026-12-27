@@ -1,0 +1,17 @@
+# FREEZE_A6: stricter success rule S2 for addendum A6, frozen 2026-12-26T04:52:12Z, before any A6 model call.
+# S2 was defined after the Part A results were seen (RULES_A6.md).
+# History: first frozen 2026-12-26T04:40:43Z (RULES_A6.md sha 43c95fe382ab8844da7afe46926b3bb648e675b6e2d5bee15166ab6bafbe1660, copy at work/RULES_A6_v1_43c95fe3.md); re-frozen after section 5 (d) was aligned with the addendum wording (DECISIONS D12). S2 itself (section 1, a6_common.py) is unchanged.
+# sha256  path relative to <HTB_RESTORE>/iterative; checked by scripts/a6_run.py and scripts/a6_cards.py
+14dc868101d01106665bcf0301af5465a93c78f53df3c7744ff9a21a8c3050b0  RULES_A6.md
+99773d6198393769402e2e154b9f5c06b23d59ab3fe32b46adbce850bd24ee42  scripts/a6_common.py
+# informational, code hashes at freeze time (not checked):
+# 521d69b2ecff3e52dd2e7ee9f137c730672227abdbc5698a89bf7483d5446ed0  scripts/a6_run.py
+# 8faab78cce05a909a4a5a35e6e4c06021e8cc51bde4fad98708761b4878f0a39  scripts/score_a6.py
+# da05584568864e7879049d05202a80c1e21db9d1dbec6c07aaf3066d7eb59457  scripts/a6_cards.py
+# 072b6d947949c8aef5964f73307fd8df644b852ae57ada653476c1aee45402e8  scripts/a6_classify.py
+# 21b8e3989914fc7b361e87a0f3f61f084f174ea79847fd383e1e14c104be3cad  scripts/report_a6.py
+# faa7e7f138e8436f45943facab17041067db54b4e4f223d8a8e1fd50dfb27bf3  scripts/a6_status.py
+# 259f1ac93512eaf837cbf13cdcde18b39b09b38800a6c665f51884d6b0123e1c  run_a6.sh
+# 01ace899c69a634eed2cd894e48f2b19474e3fcecf09603ccdad7c9ed730a4e4  harness.py
+# b07d2391e76f509a4c32d8019163b83c92c4697407b4fe3b63fb91e7fb65b586  scripts/iterative_run.py
+# harness.py hash in FREEZE.txt: 01ace899c69a634eed2cd894e48f2b19474e3fcecf09603ccdad7c9ed730a4e4

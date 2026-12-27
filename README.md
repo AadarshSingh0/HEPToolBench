@@ -155,7 +155,9 @@ not changed by this publication-only normalization.
 The curated [local native-response archive](local_llm_benchmark/results/heptoolbench_v1_2_local_native_responses/)
 provides the model-facing prompts, raw local outputs, provenance, and checksums.
 
-HEPToolBench v1.2.1 is the released scoring contract used in [arXiv:2608.28232](https://arxiv.org/abs/2608.28232). The [v1.2.1 correction package](local_llm_benchmark/results/heptoolbench_v1_2_1_correction/) provides the corrected 42 x 31 dataset, score-change ledger, recovered Sarvam provenance, regenerated Paper A assets, and validation evidence. The historical v1.2 tag and artifacts remain available for reproducibility.
+HEPToolBench v1.2.2 is the current release. Its scorers tie every scored check to the prompt or input line that states it (rules A, B and C1 to C9 in the [changelog](CHANGELOG.md)), and the [v1.2.2 result package](local_llm_benchmark/results/heptoolbench_v1_2_2/) provides the rescored 42 x 31 and stability datasets, regenerated Paper A assets, and the scorer-contract audit, symmetric rescoring, field-list ablation, iterative baseline, context-window, taxonomy, statistics and configuration analyses.
+
+HEPToolBench v1.2.1 is the scoring contract used in [arXiv:2608.28232](https://arxiv.org/abs/2608.28232). The [v1.2.1 correction package](local_llm_benchmark/results/heptoolbench_v1_2_1_correction/) provides the corrected 42 x 31 dataset, score-change ledger, recovered Sarvam provenance, regenerated Paper A assets, and validation evidence. The historical v1.2 tag and artifacts remain available for reproducibility.
 
 ## Companion software
 

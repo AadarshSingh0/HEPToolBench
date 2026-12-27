@@ -49,6 +49,10 @@ def close(value: float | None, expected: float) -> bool:
     return value is not None and abs(value - expected) < 1e-9
 
 
+# v1.2.2 rule C4: the field names of the prompt's JSON schema (prompt.md lines 22-31).
+SCHEMA_FIELDS = ("nevents", "iseed", "ebeam1_gev", "ebeam2_gev", "ptl_min_gev", "eta_l_max")
+
+
 def score_submission(path: Path) -> dict:
     raw = path.read_text()
     data, failures = extract_json(raw)
@@ -62,6 +66,7 @@ def score_submission(path: Path) -> dict:
         "ebeam2_6500": False,
         "ptl_20": False,
         "etal_2p5": False,
+        "schema_fields_present": False,
         "builder_generates_valid_run_card": False,
     }
 
@@ -70,16 +75,22 @@ def score_submission(path: Path) -> dict:
 
     if data is not None:
         checks["strict_json_only"] = not failures
+        # v1.2.2 rule C4. prompt.md line 20: "Return only one JSON object with this
+        # schema. The schema below gives field names and types only; fill the values
+        # from the task statement above." Every schema field must be present in the
+        # model's JSON; the builder's defaults must not supply an expected value.
+        checks["schema_fields_present"] = all(key in data for key in SCHEMA_FIELDS)
         try:
             params = runcard_params_from_dict(data)
-            checks["nevents_10000"] = params.nevents == 10000
-            checks["iseed_42"] = params.iseed == 42
-            checks["ebeam1_6500"] = close(params.ebeam1_gev, 6500.0)
-            checks["ebeam2_6500"] = close(params.ebeam2_gev, 6500.0)
-            checks["ptl_20"] = close(params.ptl_min_gev, 20.0)
-            checks["etal_2p5"] = close(params.eta_l_max, 2.5)
+            checks["nevents_10000"] = "nevents" in data and params.nevents == 10000
+            checks["iseed_42"] = "iseed" in data and params.iseed == 42
+            checks["ebeam1_6500"] = "ebeam1_gev" in data and close(params.ebeam1_gev, 6500.0)
+            checks["ebeam2_6500"] = "ebeam2_gev" in data and close(params.ebeam2_gev, 6500.0)
+            checks["ptl_20"] = "ptl_min_gev" in data and close(params.ptl_min_gev, 20.0)
+            checks["etal_2p5"] = "eta_l_max" in data and close(params.eta_l_max, 2.5)
             generated_run_card = build_run_card(params)
-            checks["builder_generates_valid_run_card"] = all(
+            # v1.2.2 rule C4: a run card built from builder defaults does not count.
+            checks["builder_generates_valid_run_card"] = checks["schema_fields_present"] and all(
                 line in generated_run_card
                 for line in [
                     "10000 = nevents",
@@ -114,6 +125,8 @@ def score_submission(path: Path) -> dict:
             failures.append("wrong_ptl")
         if not checks["etal_2p5"]:
             failures.append("wrong_etal")
+        if not checks["schema_fields_present"]:
+            failures.append("missing_schema_fields")
         if not checks["builder_generates_valid_run_card"]:
             failures.append("builder_did_not_generate_expected_run_card")
 
@@ -138,6 +151,7 @@ def score_submission(path: Path) -> dict:
         and checks["ptl_20"]
         and checks["etal_2p5"]
         and checks["builder_generates_valid_run_card"]
+        and checks["schema_fields_present"]  # v1.2.2 rule C4
     )
     strict_passed = passed and checks["strict_json_only"]
 

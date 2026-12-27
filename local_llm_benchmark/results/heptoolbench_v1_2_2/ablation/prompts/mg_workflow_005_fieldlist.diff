@@ -1,0 +1,19 @@
+--- HEPToolBench_v122/local_llm_benchmark/tasks/mg_workflow/task_005_ttbar_pythia_delphes_direct/prompt.md
++++ ablation/prompts/mg_workflow_005_fieldlist.md
+@@ -25,4 +25,16 @@
+ define p = g u c d s u~ c~ d~ s~
+ ```
+ 
++The script must specify each of the following items. Take the values from the statement above.
++- the model;
++- the two initial-state particles;
++- the two final-state particles;
++- the beam energy per proton beam in GeV;
++- the output directory;
++- the number of events;
++- the random seed;
++- the shower program;
++- the detector simulation;
++- the MadSpin setting.
++
+ Return only the completed MG5 script content. Do not include explanations or markdown fences.

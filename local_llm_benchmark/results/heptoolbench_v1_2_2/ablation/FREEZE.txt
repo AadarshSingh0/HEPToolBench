@@ -1,0 +1,24 @@
+# HEPToolBench field-list ablation: Step 1 freeze (written before any model call)
+# frozen_at_utc 2026-12-23T13:14:55Z  (local 2026-12-23T18:44:55+0530)
+# builder: /usr/bin/python3 -I -B scripts/build_prompts.py  (Python 3.12.3)
+# verify: grep -v '^#' FREEZE.txt | sha256sum -c
+# --- the five frozen prompts
+3a1bc41d2aad93659d56af999d49dfb425a4a580bc7eef44b60d0e2af9a54531  prompts/mg_basic_001_fieldlist.md
+c7497d32b5b2dc7150fbb97ed898ec4fe1679ae40a7cf5258eb41309d514604c  prompts/mg_basic_002_fieldlist.md
+5fbb3711d4acfd1763555291ad57732fa33766f8726402e1b66d0fa9006aedcd  prompts/mg_basic_003_fieldlist.md
+12ba9e8823d3f185d36fe343e4b76514577dd1cb55e6b3083e8f9b8b24e9bdbe  prompts/mg_runcard_004_fieldlist.md
+2bdb681d475e996de7a32a9a371abcfe57c516dad349f8231f37eab04f13d533  prompts/mg_workflow_005_fieldlist.md
+# --- unified diffs, exact sent prompts (benchmark build_prompt), build summary, builder code
+441adeca80b646b742d504bd2b9f59d5476cb85adca43b2e78cbe7aafcffc855  prompts/mg_basic_001_fieldlist.diff
+469cf602d91d93f5e27120f479d9e99d84cec120d54856bd75891753acf34d7e  prompts/mg_basic_002_fieldlist.diff
+c0380b5d906ce9d1c07a466ed3631691e204406cb30530b1af9201a30133e1e9  prompts/mg_basic_003_fieldlist.diff
+db95138bc907092d0b73babf43a3894f4eb140ced2b7197be8c9028b55566bb1  prompts/mg_runcard_004_fieldlist.diff
+8a8773e5bcfcbcd2b588279e208879f293f8fafc99d89a3f75be7c7c13c06c29  prompts/mg_workflow_005_fieldlist.diff
+1f9a36b32bb5c16c1924cf4f50885cad93e442417f3565a56695908fccd1a1fb  prompts/mg_basic_001_fieldlist_sent_prompt.txt
+613fc2b77be76b3ee91a6536e898502a4c64ed5275d3f5ce0cae422a71c3d6dd  prompts/mg_basic_002_fieldlist_sent_prompt.txt
+f750849b7cdd6e8ba09f6624447798856d57a6649e07ab6ce90b984dc9d371be  prompts/mg_basic_003_fieldlist_sent_prompt.txt
+471c970398ff6c48c34aeeb057553a587ba73bd4855e9dd961859256ffe9d7cf  prompts/mg_runcard_004_fieldlist_sent_prompt.txt
+b2f3c1230a5a2d6f0a4dbf3c51c2868d620d9f02214c24e7873c56c12e109ba3  prompts/mg_workflow_005_fieldlist_sent_prompt.txt
+1bae58c13da71ffc33b9973aa465a5dbc83a308f3775bcd404137de8961aa84f  prompts/build_summary.json
+8ef21be60dcb83177700a65e8cdcbd32002bfb17b56d0b137e2cbb3a88cd0072  scripts/fieldlist_blocks.py
+d433007e4de1b251e621bbc92e032a9711b515a2a189c0ac6861f06666f0d536  scripts/build_prompts.py

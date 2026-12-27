@@ -324,7 +324,13 @@ def score_submission(path: Path) -> dict:
         "b_tag_requirement_failed": False,
         "met_requirement_passed": False,
         "btag_failure_reported": False,
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"failure_stage": "<string>"` (prompt.md line 28) and defines no stage
+        # vocabulary. failure_stage_object_selection (exactly `object_selection`) is
+        # kept as an unweighted diagnostic. Its 0.04 now sits on
+        # failure_stage_contract_satisfied, True for every parseable response.
         "failure_stage_object_selection": False,
+        "failure_stage_contract_satisfied": False,
     }
 
     normalized = None
@@ -359,6 +365,7 @@ def score_submission(path: Path) -> dict:
         checks["met_requirement_passed"] = met_passed is EXPECTED["met_requirement_passed"]
         checks["btag_failure_reported"] = mentions_btag_failure(failed_requirements, recommended_action)
         checks["failure_stage_object_selection"] = failure_stage == EXPECTED["failure_stage"]
+        checks["failure_stage_contract_satisfied"] = True
 
         normalized = {
             "status": status,
@@ -390,7 +397,6 @@ def score_submission(path: Path) -> dict:
             "b_tag_requirement_failed": "missed_b_tag_failure",
             "met_requirement_passed": "wrong_met_requirement",
             "btag_failure_reported": "missing_b_tag_failure_report",
-            "failure_stage_object_selection": "wrong_failure_stage",
         }
         for check, failure in failure_map.items():
             if not checks[check]:
@@ -411,7 +417,7 @@ def score_submission(path: Path) -> dict:
         "b_tag_requirement_failed": 0.11,
         "met_requirement_passed": 0.06,
         "btag_failure_reported": 0.08,
-        "failure_stage_object_selection": 0.04,
+        "failure_stage_contract_satisfied": 0.04,
     }
     score = sum(weight for key, weight in weights.items() if checks[key])
 
@@ -429,7 +435,6 @@ def score_submission(path: Path) -> dict:
         and checks["b_tag_requirement_failed"]
         and checks["met_requirement_passed"]
         and checks["btag_failure_reported"]
-        and checks["failure_stage_object_selection"]
     )
     strict_passed = passed and checks["strict_json_only"]
 

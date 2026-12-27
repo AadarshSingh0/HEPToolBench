@@ -28,7 +28,8 @@ def load_basic_scorer():
 
 def score_submission(path: Path) -> dict:
     module = load_basic_scorer()
-    result = module.score_submission(path)
+    # v1.2.2: keep the v1.2.1 mg_debug_001 contract; rule C7 applies to mg_basic_001 only.
+    result = module.score_submission(path, require_template_output=False)
     result["task_id"] = "mg_debug_001"
     result["repair_target"] = "broken Drell-Yan proc_card.dat"
     return result

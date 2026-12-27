@@ -235,7 +235,12 @@ def score_plan(obj: dict[str, Any], flags: dict[str, bool]) -> dict[str, Any]:
     checks = {
         "parseable_json": True,
         "strict_json_only": flags.get("strict_json_only", False),
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"status": "<string>"` (prompt.md line 10) and defines no status
+        # vocabulary. status_valid is kept as an unweighted diagnostic. Its 0.06 now
+        # sits on status_contract_satisfied (score_plan only receives parsed objects).
         "status_valid": status_text in {"valid", "ready", "ok"},
+        "status_contract_satisfied": True,
         "file_to_modify_param_card": "paramcard" in file_text or "modelparametercard" in file_text,
         "mass_update_present": mass is not None,
         "mass_block_correct": mass is not None and block_is(mass, "MASS"),
@@ -254,7 +259,7 @@ def score_plan(obj: dict[str, Any], flags: dict[str, bool]) -> dict[str, Any]:
     }
 
     weights = {
-        "status_valid": 0.06,
+        "status_contract_satisfied": 0.06,
         "file_to_modify_param_card": 0.08,
         "mass_update_present": 0.08,
         "mass_block_correct": 0.08,
@@ -281,8 +286,6 @@ def score_plan(obj: dict[str, Any], flags: dict[str, bool]) -> dict[str, Any]:
         failure_modes.append("includes_explanation_not_json_only")
     if flags.get("terminal_artifacts_removed"):
         failure_modes.append("terminal_artifacts_removed")
-    if not checks["status_valid"]:
-        failure_modes.append("status_not_valid")
     if not checks["file_to_modify_param_card"]:
         failure_modes.append("wrong_or_missing_target_file")
     if not checks["mass_update_present"]:
@@ -298,7 +301,6 @@ def score_plan(obj: dict[str, Any], flags: dict[str, bool]) -> dict[str, Any]:
 
     core = [
         "parseable_json",
-        "status_valid",
         "file_to_modify_param_card",
         "mass_update_present",
         "mass_block_correct",

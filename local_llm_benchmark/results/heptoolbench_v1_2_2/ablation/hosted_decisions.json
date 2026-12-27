@@ -1,0 +1,16 @@
+{
+ "decided_utc": "2026-12-25",
+ "source": "user decision after the availability check (report Section 3.5)",
+ "run": ["Gemini 3.1 Flash-Lite", "Gemini 3.5 Flash", "Sarvam-105B"],
+ "not_run": {
+  "GPT-4.1": "not reproducible: GitHub Models retired on 2026-07-30 (per GitHub's changelog, user); models.github.ai now answers every request with plain-text 'OK'",
+  "GPT-4.1 mini": "not reproducible: GitHub Models retired on 2026-07-30 (per GitHub's changelog, user); models.github.ai now answers every request with plain-text 'OK'",
+  "GPT-4.1 nano": "not reproducible: GitHub Models retired on 2026-07-30 (per GitHub's changelog, user); models.github.ai now answers every request with plain-text 'OK'",
+  "Llama-3.3-70B-Instruct (GitHub Models)": "not reproducible: GitHub Models retired on 2026-07-30 (per GitHub's changelog, user); models.github.ai now answers every request with plain-text 'OK'",
+  "Magistral Medium 2509": "not reproducible: model id retired (HTTP 400 'Invalid model'; not in Mistral /v1/models)",
+  "Mistral Medium 2508": "not reproducible: model id retired (HTTP 400 'Invalid model'; not in Mistral /v1/models)",
+  "Codestral": "not run: the Mistral key's account has no paid plan (HTTP 402 'You need a subscription to access this API')",
+  "Devstral 2512": "not run: the Mistral key's account has no paid plan (HTTP 402 'You need a subscription to access this API')",
+  "Mistral Large 2512": "not run: the Mistral key's account has no paid plan (HTTP 403 'This model is not available in your subscription tier')"
+ }
+}

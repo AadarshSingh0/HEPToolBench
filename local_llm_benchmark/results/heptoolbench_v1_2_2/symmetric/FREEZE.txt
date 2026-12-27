@@ -1,0 +1,12 @@
+Symmetric extraction rule: FROZEN
+frozen_at_utc: 2026-12-23T11:23:11Z
+frozen_at_local: 2026-12-23 16:53:11 IST
+state: written and tested before any model response was read for this analysis
+tests: /usr/bin/python3 -I -B test_extract_native.py -> Ran 31 tests, OK
+python: Python 3.12.3
+
+sha256:
+95127138ee777f6f813276245681e489e9921f395cf6f63929b505e924b36663  extract_native.py
+465fdbc3260d68a4e1dc2bfbe19319d9cf919dd6f9533bb2997394ed3f5e5b6f  diagnostics.py
+158a4225ce5ef58e3234164b5356663d8e4642100e2dab30f90641d1555bc041  RULES.md
+3b8e974b88a0ebc945fce11fa695ac0cfcab05f56cc671b29e31c651f7bcfe66  test_extract_native.py

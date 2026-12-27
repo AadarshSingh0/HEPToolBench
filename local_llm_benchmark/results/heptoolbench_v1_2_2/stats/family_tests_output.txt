@@ -1,0 +1,20 @@
+== matched pairs (main)
+mean score                                    dep n=42 W+=897.0 p=3.18e-12 (41, 0, 1) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+pass fraction                                 dep n=42 W+=820.0 p=9.09e-13 (40, 2, 0) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+== symmetric (208 units)
+['model', 'display', 'family', 'size_class', 'route', 'deployment_group', 'task_id', 'side', 'pair', 'in_matched_208', 'available', 'official_score', 'official_passed', 'strict_passed', 'verbatim_passed', 'tolerant_score', 'tolerant_passed', 'steps_changed', 'think_blocks_removed', 'think_unterminated_removed', 'fence_extracted', 'fence_block_empty', 'unclosed_fence', 'n_unfenced_prose', 'n_cleaned_prose', 'think_tag_left_after_cleanup', 'think_only_passed', 'fence_only_passed', 'strict_failure_kind', 'response_sha256']
+Counter({'native': 208, 'structured': 208}) 169 87
+official pass                                 dep n=42 W+=820.0 p=9.09e-13 (40, 2, 0) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+strict pass                                   dep n=42 W+=378.0 p=7.45e-09 (27, 15, 0) | fam n=12 W+=55.0 p=0.000977 (1/1024) (10, 2, 0)
+tolerant pass                                 dep n=42 W+=820.0 p=9.09e-13 (40, 2, 0) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+official/strict mean                          dep n=42 W+=897.0 p=3.18e-12 (41, 0, 1) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+tolerant mean                                 dep n=42 W+=896.0 p=4.32e-12 (41, 0, 1) | fam n=12 W+=78.0 p=0.000244 (1/4096) (12, 0, 0)
+== ablation
+210 [('ok', 170), ('skip_id_not_listed', 20), ('skip_key_or_endpoint', 20)]
+Counter({'scored': 165, 'not run': 45})
+33 {5}
+19 126 13
+abl FL>native mean                            dep n=33 W+=394.5 p=2.05e-02 (23, 0, 10) | fam n=11 W+=56.0 p=0.021 (43/2048) (9, 0, 2)
+abl FL>native pass                            dep n=33 W+=18.5 p=7.81e-02 (5, 27, 1) | fam n=11 W+=6.0 p=0.125 (1/8) (3, 8, 0)
+abl struct>FL mean                            dep n=33 W+=556.0 p=1.16e-09 (32, 0, 1) | fam n=11 W+=66.0 p=0.000488 (1/2048) (11, 0, 0)
+abl struct>FL pass                            dep n=33 W+=496.0 p=4.66e-10 (31, 2, 0) | fam n=11 W+=66.0 p=0.000488 (1/2048) (11, 0, 0)

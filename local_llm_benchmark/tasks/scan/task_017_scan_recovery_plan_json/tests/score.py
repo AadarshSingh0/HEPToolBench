@@ -248,7 +248,12 @@ def score_object(obj: dict[str, Any] | None, flags: dict[str, bool]) -> dict[str
     checks = {
         "parseable_json": flags.get("parseable_json", False),
         "strict_json_only": flags.get("strict_json_only", False),
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"status": "<string>"` (prompt.md line 10) and defines no status
+        # vocabulary. status_rerun_required is kept as an unweighted diagnostic. Its
+        # 0.08 now sits on status_contract_satisfied, True for every parsed object.
         "status_rerun_required": False,
+        "status_contract_satisfied": False,
         "scan_parameter_correct": False,
         "total_intended_points_correct": False,
         "completed_points_correct": False,
@@ -269,6 +274,7 @@ def score_object(obj: dict[str, Any] | None, flags: dict[str, bool]) -> dict[str
         checks.update(
             {
                 "status_rerun_required": status_norm in {"rerun_required", "incomplete", "partial", "recovery_required"},
+                "status_contract_satisfied": True,
                 "scan_parameter_correct": scan_parameter_norm in {"ms", "m_s", "scalarmass", "mass", "s_mass", "msgev"},
                 "total_intended_points_correct": as_int(obj.get("total_intended_points")) == 5,
                 "completed_points_correct": list_close_set(obj.get("completed_points_gev"), [1.0, 1.5, 3.0]),
@@ -295,7 +301,7 @@ def score_object(obj: dict[str, Any] | None, flags: dict[str, bool]) -> dict[str
 
     weights = {
         "parseable_json": 0.05,
-        "status_rerun_required": 0.08,
+        "status_contract_satisfied": 0.08,
         "scan_parameter_correct": 0.05,
         "total_intended_points_correct": 0.08,
         "completed_points_correct": 0.12,
@@ -314,7 +320,6 @@ def score_object(obj: dict[str, Any] | None, flags: dict[str, bool]) -> dict[str
 
     passed = (
         checks["parseable_json"]
-        and checks["status_rerun_required"]
         and checks["total_intended_points_correct"]
         and checks["completed_points_correct"]
         and checks["failed_points_correct"]
@@ -335,7 +340,8 @@ def score_object(obj: dict[str, Any] | None, flags: dict[str, bool]) -> dict[str
         failure_modes.append("terminal_artifacts_removed")
     if checks["parseable_json"]:
         for key, ok in checks.items():
-            if key in {"parseable_json", "strict_json_only"}:
+            # v1.2.2 rule A: the status label is a diagnostic, not a failure mode.
+            if key in {"parseable_json", "strict_json_only", "status_rerun_required"}:
                 continue
             if not ok:
                 failure_modes.append(key.replace("_correct", "_wrong"))

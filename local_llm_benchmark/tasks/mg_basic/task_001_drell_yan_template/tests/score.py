@@ -37,7 +37,13 @@ def parse_beam_energy(name: str, text: str) -> float | None:
         return None
 
 
-def score_submission(path: Path) -> dict:
+def score_submission(path: Path, *, require_template_output: bool = True) -> dict:
+    """Score one submission.
+
+    ``require_template_output`` (v1.2.2 rule C7) makes the template's
+    ``output DY_ee`` line pass-critical. mg_debug_001 delegates to this scorer
+    with ``require_template_output=False`` so that its v1.2.1 contract is unchanged.
+    """
     raw = path.read_text()
     text = normalize(raw)
 
@@ -48,6 +54,15 @@ def score_submission(path: Path) -> dict:
     checks["defines_proton"] = has_line(r"^define p = .*", text)
     checks["correct_process"] = has_line(r"^generate p p > e\+ e-$", text)
     checks["has_output"] = has_line(r"^output\s+\S+", text)
+    # v1.2.2 rule C7. input/proc_card_template.dat line 6 is `output DY_ee`, and
+    # prompt.md line 5 asks to "Fill the missing lines" of that template, so the
+    # template's output line is part of the required card. With the default
+    # require_template_output=True the exact line is pass-critical and carries the
+    # 0.075 that has_output (any directory) carried; has_output stays as an
+    # unweighted diagnostic.
+    output_key = "has_output_dy_ee" if require_template_output else "has_output"
+    if require_template_output:
+        checks["has_output_dy_ee"] = has_line(r"^output DY_ee$", text)
     checks["has_launch"] = has_line(r"^launch$", text)
     checks["no_markdown_fence"] = "```" not in raw
     checks["no_reasoning_tags"] = not re.search(r"</?think>|<\|im_start\|>|<\|endoftext\|>", raw, re.IGNORECASE)
@@ -100,12 +115,14 @@ def score_submission(path: Path) -> dict:
         failures.append("missing_or_wrong_process")
     if not checks["ebeam1_6500"] or not checks["ebeam2_6500"]:
         failures.append("wrong_or_missing_beam_energy")
+    if require_template_output and not checks["has_output_dy_ee"]:
+        failures.append("missing_or_wrong_output")
 
     weights = {
         "imports_sm": 0.10,
         "defines_proton": 0.10,
         "correct_process": 0.30,
-        "has_output": 0.075,
+        output_key: 0.075,
         "has_launch": 0.05,
         "no_markdown_fence": 0.025,
         "no_reasoning_tags": 0.025,
@@ -156,6 +173,7 @@ def score_submission(path: Path) -> dict:
         checks["correct_process"]
         and checks["ebeam1_6500"]
         and checks["ebeam2_6500"]
+        and (checks["has_output_dy_ee"] if require_template_output else True)
         and not hard_failures.intersection(failures)
     )
 

@@ -8,7 +8,8 @@ from typing import Any
 TASK_ID = "plot_data_019"
 WEIGHTS = {
     "recoverable_output": 0.05,
-    "status_plot_ready": 0.08,
+    # v1.2.2 rule A (W1 pattern): replaces status_plot_ready, see below.
+    "status_contract_satisfied": 0.08,
     "scan_parameter_correct": 0.05,
     "labels_correct": 0.08,
     "x_values_correct": 0.18,
@@ -212,9 +213,12 @@ def score_submission(path: Path) -> dict[str, Any]:
         failure_modes.append(parse_mode)
 
     status = norm_text(get_string(obj, ["status"], raw))
+    # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+    # `"status": "<string>"` (prompt.md line 7) and defines no status vocabulary.
+    # status_plot_ready is kept as an unweighted diagnostic. Its 0.08 now sits on
+    # status_contract_satisfied, True whenever the output is recoverable.
     checks["status_plot_ready"] = ("plot" in status and "ready" in status and "not" not in status) or status == "ready"
-    if not checks["status_plot_ready"]:
-        failure_modes.append("status_not_plot_ready")
+    checks["status_contract_satisfied"] = checks["recoverable_output"]
     norm["status"] = get_string(obj, ["status"], raw)
 
     sp = get_string(obj, ["scan_parameter","parameter"], raw).lower()
@@ -272,7 +276,8 @@ def score_submission(path: Path) -> dict[str, Any]:
         failure_modes.append("safe_to_plot_wrong")
     norm["safe_to_plot"] = safe
 
-    score = round(sum(WEIGHTS[k] for k, ok in checks.items() if ok), 6)
+    # Sum over WEIGHTS so that unweighted diagnostic checks are ignored.
+    score = round(sum(WEIGHTS[k] for k in WEIGHTS if checks[k]), 6)
     passed = score >= PASS_THRESHOLD
     return {"task_id": TASK_ID, "submission": str(path), "score": score, "passed": passed,
             "strict_passed": strict_json and passed, "checks": checks,

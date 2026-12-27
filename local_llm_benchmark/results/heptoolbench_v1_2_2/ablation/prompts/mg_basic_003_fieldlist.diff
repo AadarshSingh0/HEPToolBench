@@ -1,0 +1,17 @@
+--- HEPToolBench_v122/local_llm_benchmark/tasks/mg_basic/task_003_higgs_jet_freeform/prompt.md
++++ ablation/prompts/mg_basic_003_fieldlist.md
+@@ -19,4 +19,14 @@
+ 
+ Use `HJ` as the output directory.
+ 
++Use 10000 generated events.
++
++The card must specify each of the following items. Take the values from the statement above.
++- the model;
++- the two initial-state particles;
++- the two final-state particles;
++- the beam energy in GeV;
++- the output directory;
++- the number of generated events.
++
+ Return only the completed `proc_card.dat` content. Do not include explanations.

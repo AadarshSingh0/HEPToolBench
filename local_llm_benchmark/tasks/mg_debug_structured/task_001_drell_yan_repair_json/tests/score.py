@@ -150,7 +150,12 @@ def score_submission(path: Path) -> dict:
         checks["has_faulty_lines"] = bool(faulty_text.strip())
         checks["faulty_lines_identify_problem"] = contains_any(faulty_text, FAULTY_HINTS)
         checks["has_corrected_lines"] = bool(corrected_text.strip())
-        checks["correct_process_present"] = norm(CORRECT_PROCESS) in norm(corrected_text)
+        # v1.2.2 rule C1. prompt.md line 24: "Standard Model Drell-Yan production, p p -> e+ e-".
+        # Some corrected line must equal the process line after norm(); a line that
+        # only contains it (e.g. one with an extra particle) is a different process.
+        checks["correct_process_present"] = any(
+            norm(line) == norm(CORRECT_PROCESS) for line in corrected_text.splitlines()
+        )
         checks["required_corrected_line_hits"] = corrected_line_hits(corrected_text)
         checks["beam_energy_fixed"] = ("set ebeam1 6500" in norm(corrected_text)) and ("set ebeam2 6500" in norm(corrected_text))
         checks["output_dir_correct"] = norm(output_dir) == norm(OUTPUT_DIR) or (norm("output " + OUTPUT_DIR) in norm(corrected_text))

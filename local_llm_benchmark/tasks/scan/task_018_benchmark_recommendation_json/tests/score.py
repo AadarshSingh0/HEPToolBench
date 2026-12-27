@@ -22,7 +22,8 @@ WEIGHTS = {
     "benchmark_cross_section_correct": 0.10,
     "selection_rule_correct": 0.10,
     "monotonic_decreasing_correct": 0.05,
-    "next_action_correct": 0.05,
+    # v1.2.2 rule A (W1 pattern): replaces next_action_correct, see below.
+    "next_action_contract_satisfied": 0.05,
 }
 PASS_THRESHOLD = 0.85
 
@@ -289,12 +290,17 @@ def score_submission(path: Path) -> dict[str, Any]:
     has_plot = "plot" in action or "scan" in action or "final" in action
     has_detector = "detector" in action or "delphes" in action or "simulation" in action or "analysis" in action
     has_benchmark = "1 5" in action or "1.5" in action_raw or "benchmark" in action
+    # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+    # `"next_action": "<string>"` (prompt.md line 19) and no rule for its wording.
+    # The keyword test is kept as the unweighted diagnostic next_action_correct. Its
+    # 0.05 now sits on next_action_contract_satisfied, True whenever the output is
+    # recoverable (an unrecoverable response still scores 0).
     checks["next_action_correct"] = has_plot and has_detector and has_benchmark
-    if not checks["next_action_correct"]:
-        failure_modes.append("next_action_incomplete")
+    checks["next_action_contract_satisfied"] = checks["recoverable_output"]
     normalized["next_action"] = action_raw
 
-    score = round(sum(WEIGHTS[k] for k, ok in checks.items() if ok), 6)
+    # Sum over WEIGHTS so that unweighted diagnostic checks are ignored.
+    score = round(sum(WEIGHTS[k] for k in WEIGHTS if checks[k]), 6)
     passed = score >= PASS_THRESHOLD
 
     return {

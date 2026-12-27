@@ -283,7 +283,9 @@ def score_submission(path: Path) -> dict:
         recommended_action = str(data.get("recommended_action", "")).strip().lower()
 
         # Some models report negative_weight_fraction as a percent string; accept 0 either way.
-        checks["status_incomplete"] = status in {"incomplete", "invalid", "failed"}
+        # v1.2.2 rule C5. prompt.md line 4: '- status: "valid" or "incomplete"'.
+        # Only the stated values are accepted; for this input that is "incomplete".
+        checks["status_incomplete"] = status == "incomplete"
         checks["process_correct"] = process == EXPECTED["process"]
         checks["process_flag_correct"] = process_correct_flag is True
         checks["event_file_correct"] = event_file == EXPECTED["event_file"]
@@ -296,7 +298,9 @@ def score_submission(path: Path) -> dict:
         checks["cross_section_uncertainty_correct"] = close(cross_section_unc, EXPECTED["cross_section_uncertainty_pb"])
         checks["negative_weight_events_correct"] = neg_events == EXPECTED["negative_weight_events"]
         checks["negative_weight_fraction_correct"] = close(neg_fraction, EXPECTED["negative_weight_fraction"], tol=1e-12)
-        checks["failure_stage_event_count"] = failure_stage in {"event_count_validation", "lhe_validation", "event_generation"}
+        # v1.2.2 rule C5. prompt.md line 17: '- failure_stage: use "none" if valid,
+        # otherwise use "event_count_validation"'. Only the stated value is accepted.
+        checks["failure_stage_event_count"] = failure_stage == EXPECTED["failure_stage"]
         checks["recommended_action_mentions_event_count"] = mentions_event_count(recommended_action)
 
         normalized = {

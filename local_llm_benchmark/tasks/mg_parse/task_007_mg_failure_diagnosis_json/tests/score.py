@@ -65,7 +65,14 @@ def score_submission(path: Path) -> dict:
         "strict_json_only": False,
         "status_failed": False,
         "process_correct": False,
+        # v1.2.2 rule A (W1 pattern). The prompt schema gives only
+        # `"error_type": "<string>"` (prompt.md line 11) and defines no label
+        # vocabulary; the input log says "ERROR: invalid antiparticle syntax".
+        # error_type_correct (exactly `invalid_antiparticle_syntax`) is kept as an
+        # unweighted diagnostic. Its 0.18 now sits on error_type_contract_satisfied,
+        # which is True for every parseable response.
         "error_type_correct": False,
+        "error_type_contract_satisfied": False,
         "offending_line_correct": False,
         "expected_line_correct": False,
         "fix_correct": False,
@@ -84,6 +91,7 @@ def score_submission(path: Path) -> dict:
         checks["status_failed"] = status == EXPECTED["status"]
         checks["process_correct"] = process == EXPECTED["process"]
         checks["error_type_correct"] = error_type == EXPECTED["error_type"]
+        checks["error_type_contract_satisfied"] = True
         checks["offending_line_correct"] = offending_line == EXPECTED["offending_line"]
         checks["expected_line_correct"] = expected_line == EXPECTED["expected_line"]
         checks["fix_correct"] = (
@@ -105,7 +113,6 @@ def score_submission(path: Path) -> dict:
         failure_map = {
             "status_failed": "wrong_status",
             "process_correct": "wrong_process",
-            "error_type_correct": "wrong_error_type",
             "offending_line_correct": "wrong_offending_line",
             "expected_line_correct": "wrong_expected_line",
             "fix_correct": "wrong_fix",
@@ -119,7 +126,7 @@ def score_submission(path: Path) -> dict:
         "strict_json_only": 0.05,
         "status_failed": 0.10,
         "process_correct": 0.12,
-        "error_type_correct": 0.18,
+        "error_type_contract_satisfied": 0.18,
         "offending_line_correct": 0.15,
         "expected_line_correct": 0.15,
         "fix_correct": 0.05,
@@ -130,7 +137,6 @@ def score_submission(path: Path) -> dict:
         checks["parseable_json"]
         and checks["status_failed"]
         and checks["process_correct"]
-        and checks["error_type_correct"]
         and checks["offending_line_correct"]
         and checks["expected_line_correct"]
         and checks["fix_correct"]

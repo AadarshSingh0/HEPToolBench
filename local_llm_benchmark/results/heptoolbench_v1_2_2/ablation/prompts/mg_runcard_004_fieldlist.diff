@@ -1,0 +1,17 @@
+--- HEPToolBench_v122/local_llm_benchmark/tasks/mg_runcard/task_004_drell_yan_cuts_direct/prompt.md
++++ ablation/prompts/mg_runcard_004_fieldlist.md
+@@ -17,6 +17,14 @@
+ - minimum charged-lepton transverse momentum: 20 GeV;
+ - maximum charged-lepton pseudorapidity: 2.5.
+ 
++The six lines must set each of the following items. Take the values from the statement above.
++- the number of events;
++- the random seed;
++- the energy of beam 1 in GeV;
++- the energy of beam 2 in GeV;
++- the minimum charged-lepton transverse momentum in GeV;
++- the maximum charged-lepton pseudorapidity.
++
+ Return only the six relevant `run_card.dat` assignment lines. Use MadGraph run-card syntax of the form:
+ 
+ ```text

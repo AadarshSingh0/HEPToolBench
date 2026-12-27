@@ -12,6 +12,7 @@ TASK_ID = "mg_debug_structured_003"
 FAULTY_HINTS = ['process p p -> h jet', 'beam1', 'beam2', 'HiggsJet']
 REQUIRED_CORRECTED_LINES = ['define j = g u c d s u~ c~ d~ s~', 'generate p p > h j', 'set ebeam1 6500', 'set ebeam2 6500', 'output HJ']
 CORRECT_PROCESS = "generate p p > h j"
+DEFINE_J_LINE = "define j = g u c d s u~ c~ d~ s~"
 OUTPUT_DIR = "HJ"
 FORBIDDEN_PATTERNS = ['process', '->', 'beam1', 'beam2', 'jet', 'higgsjet']
 
@@ -130,6 +131,8 @@ def score_submission(path: Path) -> dict:
         "has_corrected_lines": False,
         "correct_process_present": False,
         "required_corrected_line_hits": 0,
+        "define_j_line_present": False,
+        "define_j_contract_satisfied": False,
         "beam_energy_fixed": False,
         "output_dir_correct": False,
         "has_reason": False,
@@ -150,8 +153,24 @@ def score_submission(path: Path) -> dict:
         checks["has_faulty_lines"] = bool(faulty_text.strip())
         checks["faulty_lines_identify_problem"] = contains_any(faulty_text, FAULTY_HINTS)
         checks["has_corrected_lines"] = bool(corrected_text.strip())
-        checks["correct_process_present"] = norm(CORRECT_PROCESS) in norm(corrected_text)
-        checks["required_corrected_line_hits"] = corrected_line_hits(corrected_text)
+        # v1.2.2 rule C1. prompt.md line 24: "Standard Model Higgs plus jet production, p p -> h j".
+        # Some corrected line must equal the process line after norm(); a line that
+        # only contains it (e.g. `generate p p > h j j`) is a different process.
+        checks["correct_process_present"] = any(
+            norm(line) == norm(CORRECT_PROCESS) for line in corrected_text.splitlines()
+        )
+        # v1.2.2 rule A (W1 pattern). The prompt asks for the corrected generate,
+        # ebeam and output lines (prompt.md lines 5-7, e.g. "If the broken input
+        # contains an invalid or missing process command, include the corrected
+        # `generate ...` line.") but never for a `define j` line. Its presence is kept
+        # as the unweighted diagnostic define_j_line_present; the define-j item of
+        # required_corrected_line_hits always counts as hit (0.03 of score).
+        checks["define_j_line_present"] = norm(DEFINE_J_LINE) in norm(corrected_text)
+        checks["define_j_contract_satisfied"] = True
+        hits = corrected_line_hits(corrected_text)
+        if not checks["define_j_line_present"]:
+            hits += 1
+        checks["required_corrected_line_hits"] = hits
         checks["beam_energy_fixed"] = ("set ebeam1 6500" in norm(corrected_text)) and ("set ebeam2 6500" in norm(corrected_text))
         checks["output_dir_correct"] = norm(output_dir) == norm(OUTPUT_DIR) or (norm("output " + OUTPUT_DIR) in norm(corrected_text))
         checks["no_forbidden_syntax_in_corrections"] = not has_forbidden_syntax(corrected_text)

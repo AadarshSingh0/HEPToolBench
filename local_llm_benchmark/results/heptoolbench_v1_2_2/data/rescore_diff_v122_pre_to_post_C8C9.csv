@@ -1,0 +1,27 @@
+dataset,model,task_id,repeat,old_score,new_score,old_passed,new_passed,rule_id,evidence
+main,qwen3:8b,mg_structured_001,,0.9,1.0,False,True,C9,model_sm: False -> True
+main,gemma3:4b,mg_structured_002,,0.85,0.95,False,True,C9,model_sm: False -> True
+main,mistral-small3.2:24b,mg_structured_002,,0.85,0.95,False,True,C9,model_sm: False -> True
+main,qwen2.5-coder:7b,mg_structured_002,1.0,0.85,0.95,False,True,C9,model_sm: False -> True
+main,qwen3:8b,mg_structured_003,,0.9,1.0,False,True,C9,model_sm: False -> True
+main,Codestral,mg_workflow_structured_005,,0.92,0.96,False,True,C8,builder_generates_valid_workflow: False -> True
+main,Devstral 2512,mg_workflow_structured_005,,0.92,0.96,False,True,C8,builder_generates_valid_workflow: False -> True
+main,GPT-4.1,mg_workflow_structured_005,,0.94,1.0,False,True,C9,model_sm: False -> True
+main,gemma4:31b,mg_workflow_structured_005,,0.96,1.0,False,True,C8,builder_generates_valid_workflow: False -> True
+main,gpt-oss:120b,mg_workflow_structured_005,,0.96,1.0,False,True,C8,builder_generates_valid_workflow: False -> True
+main,qwen3-coder-next:Q4_K_M,mg_workflow_structured_005,,0.92,0.96,False,True,C8,builder_generates_valid_workflow: False -> True
+main,qwen3-next:80b,mg_workflow_structured_005,,0.96,1.0,False,True,C8,builder_generates_valid_workflow: False -> True
+main,qwen3:14b,mg_workflow_structured_005,,0.94,1.0,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_001,3,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_001,4,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_001,5,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,gemma3:4b,mg_structured_002,3,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_002,3,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_002,4,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_002,5,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen3-coder-next:Q4_K_M,mg_structured_002,1,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen2.5-coder:7b,mg_structured_003,1,0.85,0.95,False,True,C9,model_sm: False -> True
+stability,qwen3:8b,mg_structured_003,4,0.9,1.0,False,True,C9,model_sm: False -> True
+stability,qwen3-coder-next:Q4_K_M,mg_workflow_structured_005,1,0.92,0.96,False,True,C8,builder_generates_valid_workflow: False -> True
+stability,qwen3-coder-next:Q4_K_M,mg_workflow_structured_005,3,0.92,0.96,False,True,C8,builder_generates_valid_workflow: False -> True
+stability,qwen3.5:27b,mg_workflow_structured_005,1,0.96,1.0,False,True,C8,builder_generates_valid_workflow: False -> True
