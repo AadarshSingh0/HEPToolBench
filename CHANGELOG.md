@@ -1,5 +1,29 @@
 # Changelog
 
+## [1.2.3] - 2026-12-30
+
+Adds run E, the documentation-and-feedback study, in
+`local_llm_benchmark/results/heptoolbench_v1_2_2/iterative_E/`. Nothing else
+changed. The scorers, prompts, tasks, result CSVs and every other v1.2.2 file
+are byte-identical to v1.2.2. The exceptions are the version and metadata
+files: this changelog, `CITATION.cff`, the current-release lines of
+`README.md`, `local_llm_benchmark/README.md`, `local_llm_benchmark/results/README.md`
+and `local_llm_benchmark/VERSION`, the package `README.md` and `REDACTIONS.md`,
+`MANIFEST.sha256` and the package `CHECKSUMS.sha256`.
+
+- Run E covers the 30 locally served deployments x 5 native MadGraph tasks,
+  with up to five answers per task and MadGraph feedback. The stricter success
+  rule S2 was fixed in advance. The analysis rule for timed-out calls was
+  revised during the run, after the first timeouts and before any analysis
+  (Addendum 1 of the run rules). The run made new model calls and ran
+  MadGraph.
+- `iterative_E/` holds the per-answer records, the hand-reviewed classes, the
+  report and its summary, the decisions log, the frozen record and rules, and
+  the scripts. `scripts/report_E.py` regenerates the report from the package
+  alone. No model response text is included.
+
+v1.2.2, v1.2.1, v1.2 and their tags are preserved unchanged.
+
 ## [1.2.2] - 2026-12-27
 
 Scorer corrections (policy `B1_W1_S1R_C2`). The scorers of 23 tasks change, and

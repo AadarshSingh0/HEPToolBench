@@ -1,0 +1,27 @@
+{
+ "description": "Run E generation settings (as A3, RULES.md section 'Generation'), per call",
+ "endpoint": "/api/chat",
+ "host": "host B (Ollama 0.32.13)",
+ "stream": false,
+ "options": {
+  "num_ctx": 16384
+ },
+ "ctx_retry_options": {
+  "num_ctx": 32768
+ },
+ "cpu_fallback_options_added": {
+  "num_gpu": 0
+ },
+ "think": "per model (models_E.json): false for qwen3.5:27b and qwen3.5:35b, otherwise not sent",
+ "not_sent": [
+  "temperature",
+  "seed",
+  "num_predict",
+  "top_p",
+  "top_k",
+  "keep_alive",
+  "system"
+ ],
+ "call_timeout_seconds": 1800,
+ "history": "assistant turns carry message.content exactly as returned; message.thinking is stored locally, not sent back"
+}

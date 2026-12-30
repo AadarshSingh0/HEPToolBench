@@ -1,11 +1,13 @@
 # HEPToolBench benchmark implementation
 
-This directory contains the HEPToolBench task suite with the v1.2.2 scorers,
-the current release. v1.2.2 ties every scored check to the prompt or input line
-that states it (rules A, B and C1 to C9 in `../CHANGELOG.md`) and rescores the
-archived v1.2.1 responses. v1.2.1 is the prompt-contract scoring correction
-prepared from preserved v1.2 outputs plus four documented Sarvam-105B recovery
-attempts. v1.2.1 and v1.2 remain preserved for reproducibility.
+This directory contains the HEPToolBench task suite of v1.2.3, the current
+release. v1.2.3 adds run E (`results/heptoolbench_v1_2_2/iterative_E/`) and
+keeps the v1.2.2 scorers unchanged. v1.2.2 ties every scored check to the
+prompt or input line that states it (rules A, B and C1 to C9 in
+`../CHANGELOG.md`) and rescores the archived v1.2.1 responses. v1.2.1 is the
+prompt-contract scoring correction prepared from preserved v1.2 outputs plus
+four documented Sarvam-105B recovery attempts. v1.2.2, v1.2.1 and v1.2 remain
+preserved for reproducibility.
 
 The suite contains 31 deterministic tasks:
 

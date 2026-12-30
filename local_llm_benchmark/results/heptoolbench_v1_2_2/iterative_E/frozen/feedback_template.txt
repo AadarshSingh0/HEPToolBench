@@ -1,0 +1,5 @@
+MadGraph was run on your answer and returned the following output:
+
+<last 60 lines of the combined stdout and stderr, at most 4000 characters>
+
+Please return a corrected version. Return only the file content.

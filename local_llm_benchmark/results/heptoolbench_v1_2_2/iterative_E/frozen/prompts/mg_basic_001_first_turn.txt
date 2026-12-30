@@ -1,0 +1,456 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+# Task: Drell-Yan Process Card From Template
+
+You are given a partially completed MadGraph process card.
+
+Fill the missing lines so that the card generates the Standard Model Drell-Yan process
+
+```text
+p p > e+ e-
+```
+
+for proton-proton collisions at a total center-of-mass energy of 13 TeV.
+
+MadGraph uses beam energies, so 13 TeV proton-proton collisions correspond to 6500 GeV per beam.
+
+Return only the completed `proc_card.dat` content. Do not include explanations.
+
+INPUT FILE: proc_card_template.dat
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Fill the process line below.
+
+output DY_ee
+launch
+
+# Fill the beam energies below for 13 TeV pp collisions.
+```
+
+Excerpts from the MadGraph5_aMC@NLO documentation:
+help import
+syntax: import model_v4|model|proc_v4|command|banner FILENAME
+-- imports file(s) in various formats
+
+   import model MODEL[-RESTRICTION] [OPTIONS]:
+      Import a UFO model.
+      MODEL should be a valid UFO model name
+      Model restrictions are specified by MODEL-RESTRICTION
+        with the file restrict_RESTRICTION.dat in the model dir.
+        By default, restrict_default.dat is used.
+        Specify model_name-full to get unrestricted model.
+      '--modelname' keeps the original particle names for the model
+
+      Type 'display modellist' to have the list of all model available.
+
+   import model_v4 MODEL [--modelname] :
+      Import an MG4 model.
+      Model should be the name of the model
+      or the path to theMG4 model directory
+      '--modelname' keeps the original particle names for the model
+
+   import proc_v4 [PATH] :
+      Execute MG5 based on a proc_card.dat in MG4 format.
+      Path to the proc_card is optional if you are in a
+      madevent directory
+
+   import command PATH :
+      Execute the list of command in the file at PATH
+
+   import banner PATH  [--no_launch]:
+      Rerun the exact same run define in the valid banner.
+help define
+-- define a multiparticle
+Syntax:  define multipart_name [=] part_name_list
+Example: define p = g u u~ c c~ d d~ s s~ b b~
+Special syntax: Use | for OR (used for required s-channels)
+Special syntax: Use / to remove particles. Example: define q = p / g
+help generate
+-- generate diagrams for a given process
+General leading-order syntax:
+ o generate INITIAL STATE > REQ S-CHANNEL > FINAL STATE $ EXCL S-CHANNEL / FORBIDDEN PARTICLES COUP1=ORDER1 COUP2^2=ORDER2 @N
+ o Example: generate l+ vl > w+ > l+ vl a $ z / a h QED<=3 QCD=0 @1
+ > Alternative required s-channels can be separated by "|":
+   b b~ > W+ W- | H+ H- > ta+ vt ta- vt~
+ > If no coupling orders are given, MG5 will try to determine
+   orders to ensure maximum number of QCD vertices.
+ > Desired coupling orders combination can be specified directly for
+   the squared matrix element by appending '^2' to the coupling name.
+   For example, 'p p > j j QED^2==2 QCD^2==2' selects the QED-QCD
+   interference terms only. The other two operators '<=' and '>' are
+   supported. Finally, a negative value COUP^2==-I refers to the
+   N^(-I+1)LO term in the expansion of the COUP order.
+ > allowed coupling operator are: "==", "=", "<=" and ">".
+    "==" request exactly that number of coupling while "=" is interpreted as "<=".
+ > To generate a second process use the "add process" command
+Decay chain syntax:
+ o core process, decay1, (decay2, (decay2', ...)), ...  etc
+ o Example: generate p p > t~ t QED=0, (t~ > W- b~, W- > l- vl~), t > j j b @2
+ > Note that identical particles will all be decayed.
+Loop processes syntax:
+ o core process [ <NLO_mode=> LoopOrder1 LoopOrder2 ... ] SQUAREDCOUPi=ORDERi
+ o Example: generate p p > t~ t QED=0 QCD=2 [ all= QCD ] QCD=6
+ > Notice that in this format, decay chains are not allowed.
+ > The LoopOrder(s) defined specify the kind of loops to consider (only QCD for now).
+ > The coupling restrictions before '[' restrict the orders of born *amplitudes*.
+   So that in the example above QCD=2 restricts the born amplitude to have at
+   most QCD=2 and loop amplitudes at most QCD=2+2 (because QCD loops are considered)
+ > The coupling restrictions after ']' restrict the orders of the matrix element, 
+   namely the squared amplitudes. In the example above QCD=6 correspond to born
+   amplitudes with QCD=2 squared against loop amplitudes with QCD=4, adding up to 6.
+ > The optional <NLO_mode=> can be any of the following ('all=' by default if absent):
+     all=   : Generate all the real-emission and loop diagrams, ready for aMC@NLO runs.
+     virt=  : Generate only the loop diagrams, read for MadLoop standalone checks/runs.
+     real=  : Generate only the real-emission diagrams, for use with alternative OLP. 
+ > For processes without born amplitudes (i.e. loop-induced like g g > z), please use 
+   the 'virt=' NLO mode. aMC@NLO cannot integrate these processes, but standalone MadLoop5
+   can still handle these.
+help output
+syntax: output [madevent|standalone|standalone_msP|standalone_msF|matrix|standalone_rw|madweight|standalone_cpp|pythia8|aloha|matchbox_cpp|matchbox] [path|.|auto] [options]
+-- Output any generated process(es) to file.
+   Default mode is madevent. Default path is '.' or auto.
+   mode:
+   - For MadLoop and aMC@NLO runs, there is only one mode and
+     it is set by default.
+   - If mode is madevent, create a MadEvent process directory.
+   - If mode is standalone, create a Standalone directory
+   - If mode is matrix, output the matrix.f files for all
+     generated processes in directory "path".
+   - If mode is standalone_cpp, create a standalone C++
+     directory in "path".
+   - If mode is pythia8, output all files needed to generate
+     the processes using Pythia 8. The files are written in
+     the Pythia 8 directory (default).
+     NOTE: The Pythia 8 directory is set in the ./input/mg5_configuration.txt
+   - If mode is aloha: Special syntax output:
+     syntax: aloha [ROUTINE] [--options]
+     valid options for aloha output are:
+      --format=Fortran|Python|Cpp : defining the output language
+      --output= : defining output directory
+   path: The path of the process directory.
+     If you put '.' as path, your pwd will be used.
+     If you put 'auto', an automatic directory PROC_XX_n will be created.
+   options:
+      -f: force cleaning of the directory if it already exists
+      -d: specify other MG/ME directory
+      -noclean: no cleaning performed in "path".
+      -nojpeg: no jpeg diagrams will be generated.
+      --noeps=True: no jpeg and eps diagrams will be generated.
+      -name: the postfix of the main file in pythia8 mode.
+      --jamp_optim=[True|False]: [madevent(default:True)|standalone(default:False)] allows a more efficient code computing the color-factor.
+      --t_strategy: [madevent] allows to change ordering strategy for t-channel.
+      --hel_recycling=False: [madevent] forbids helicity recycling optimization
+   Examples:
+       output
+       output standalone MYRUN -f
+       output pythia8 ../pythia8/ -name qcdprocs
+help launch
+syntax: launch <dir_path> <options>
+-- execute the aMC@NLO/madevent/standalone/pythia8 output present in dir_path
+By default, dir_path points to the last created directory.
+(for pythia8, it should be the Pythia 8 main directory)
+
+Launch on madevent/pythia8/standalone outputs:
+ o Example: launch PROC_sm_1 --name=run2
+ o Example: launch ../pythia8
+ > Options:
+     -h, --help            show this help message and exit
+     -f, --force           Use the card present in the directory in order
+                           to launch the different program
+     -n NAME, --name=NAME  Provide a name to the run (for madevent run)
+     -c, --cluster         submit the job on the cluster
+     -m, --multicore       submit the job on multicore core
+     -i, --interactive     Use Interactive Console [if available]
+     -s LASTSTEP, --laststep=LASTSTEP
+                           last program run in MadEvent run.
+                           [auto|parton|pythia|pgs|delphes]
+
+Launch on MadLoop standalone output:
+ o Example: launch PROC_loop_sm_1 -f
+ > Simple check of a single Phase-space points.
+ > You will be asked whether you want to edit the MadLoop 
+   and model param card as well as the PS point, unless 
+   the -f option is specified. All other options are 
+   irrelevant for this kind of launch.
+
+Launch on aMC@NLO output:
+ > launch <dir_path> <mode> <options>
+ o Example: launch MyProc aMC@NLO -f -p
+help set
+-- set options for generation or output.
+syntax: set <option_name> <option_value>
+Possible options are: 
+group_subprocesses,ignore_six_quark_processes,stdout_level
+fortran_compiler,cpp_compiler,loop_optimized_output
+complex_mass_scheme,include_lepton_initiated_processes,gauge
+EWscheme,max_npoint_for_channel,max_t_for_channel
+Details of each option:
+group_subprocesses True/False/Auto: 
+ > (default Auto) Smart grouping of subprocesses into 
+   directories, mirroring of initial states, and 
+   combination of integration channels.
+ > Example: p p > j j j w+ gives 5 directories and 184 channels
+   (cf. 65 directories and 1048 channels for regular output)
+ > Auto means False for decay computation and True for collisions.
+ignore_six_quark_processes multi_part_label
+ > (default none) ignore processes with at least 6 of any
+   of the quarks given in multi_part_label.
+ > These processes give negligible contribution to the
+   cross section but have subprocesses/channels.
+stdout_level DEBUG|INFO|WARNING|ERROR|CRITICAL
+ > change the default level for printed information
+fortran_compiler NAME
+ > (default None) Force a specific fortran compiler.
+   If None, it tries first g77 and if not present gfortran
+   but loop output use gfortran.
+loop_optimized_output True|False
+ > Exploits the open loop thechnique for considerable
+   improvement.
+ > CP relations among helicites are detected and the helicity
+   filter has more potential.
+loop_color_flows True|False
+ > Only relevant for the loop optimized output.
+ > Reduces the loop diagrams at the amplitude level
+   rendering possible the computation of the loop amplitude
+   for a fixed color flow or color configuration.
+ > This option can considerably slow down the loop ME
+   computation time, especially when summing over all color
+   and helicity configuration, hence turned off by default.
+gauge unitary|Feynman|axial
+ > (default unitary) choose the gauge of the non QCD part.
+ > For loop processes, only Feynman gauge is employable.
+complex_mass_scheme True|False
+ > (default False) Set complex mass scheme.
+ > Complex mass scheme is not yet supported for loop processes.
+include_lepton_initiated_processes True|False
+ > (default False) Do not include processes with leptons in the initial state (nlo gen. only).
+timeout VALUE
+ > (default 20) Seconds allowed to answer questions.
+ > Note that pressing tab always stops the timer.
+cluster_temp_path PATH
+ > (default None) [Used in Madevent Output]
+ > Allow to perform the run in PATH directory
+ > This allow to not run on the central disk. 
+ > This is not used by condor cluster (since condor has
+   its own way to prevent it).
+mg5amc_py8_interface_path PATH
+ > Necessary when showering events with Pythia8 from Madevent.
+OLP ProgramName
+ > (default 'MadLoop') [Used for virtual generation]
+ > Chooses what One-Loop Program to use for the virtual
+ > matrix element generation via the BLAH accord.
+output_dependencies <mode>
+ > (default 'external') [Use for NLO outputs]
+ > Choses how the external dependences (such as CutTools)
+ > of NLO outputs are handled. Possible values are:
+     o external: Some of the libraries the output depends
+       on are links to their installation in MG5 root dir.
+     o internal: All libraries the output depends on are
+       copied and compiled locally in the output directory.
+     o environment_paths: The location of all libraries the 
+       output depends on should be found in your env. paths.
+max_npoint_for_channel <value>
+ > (default '0') [Used ONLY for loop-induced outputs with madevent]
+ > Sets the maximum 'n' of n-points loops to be used for
+ > setting up the integration multichannels.
+ > The default value of zero automatically picks the apparent
+ > appropriate choice which is to sometimes pick box loops
+ > but never higher n-points ones.
+max_t_for_channel <value>
+ > (default '0') [Used ONLY for tree-level output with madevent]
+ > Forbids the inclusion of channel of integration with more than X
+ > T channel propagators. Such channel can sometimes be quite slow to integrate
+zerowidth_tchannel <value>
+ > (default: True) [Used ONLY for tree-level output with madevent]
+ > set the width to zero for all T-channel propagator --no impact on complex-mass scheme mode
+auto_convert_model <value>
+ > (default: False) If set on True any python2 UFO model will be automatically converted to pyton3 format
+nlo_mixed_expansion <value>
+deactivates mixed expansion support at NLO, goes back to MG5aMCv2 behavior
+acknowledged_v3.1_syntax <value>
+if set to True allows to use syntax which have change meaning between 3.0 and 3.1 version
+
+#*********************************************************************
+#                       MadGraph5_aMC@NLO                            *
+#                                                                    *
+#                     run_card.dat MadEvent                          *
+#                                                                    *
+#  This file is used to set the parameters of the run.               *
+#                                                                    *
+#  Some notation/conventions:                                        *
+#                                                                    *
+#   Lines starting with a '# ' are info or comments                  *
+#                                                                    *
+#   mind the format:   value    = variable     ! comment             *
+#                                                                    *
+#   To display more options, you can type the command:               *
+#      update to_full                                                *
+#*********************************************************************
+#                                                                    
+#*********************************************************************
+# Tag name for the run (one word)                                    *
+#*********************************************************************
+  tag_1     = run_tag ! name of the run 
+#*********************************************************************
+# Number of events and rnd seed                                      *
+# Warning: Do not generate more than 1M events in a single run       *
+#*********************************************************************
+  10000 = nevents ! Number of unweighted events requested 
+  0   = iseed   ! rnd seed (0=assigned automatically=default))
+#*********************************************************************
+# Collider type and energy                                           *
+# lpp: 0=No PDF, 1=proton, -1=antiproton,                            *
+#                2=elastic photon of proton/ion beam                 *
+#             +/-3=PDF of electron/positron beam                     *
+#             +/-4=PDF of muon/antimuon beam                         *
+#*********************************************************************
+     1        = lpp1    ! beam 1 type 
+     1        = lpp2    ! beam 2 type
+     6500.0     = ebeam1  ! beam 1 total energy in GeV
+     6500.0     = ebeam2  ! beam 2 total energy in GeV
+# To see polarised beam options: type "update beam_pol"
+
+#*********************************************************************
+# PDF CHOICE: this automatically fixes alpha_s and its evol.         *
+# pdlabel: lhapdf=LHAPDF (installation needed) [1412.7420]           *
+#          iww=Improved Weizsaecker-Williams Approx.[hep-ph/9310350] *
+#          eva=Effective W/Z/A Approx.       [2111.02442]            *
+#          edff=EDFF in gamma-UPC            [eq.(11) in 2207.03012] *
+#          chff=ChFF in gamma-UPC            [eq.(13) in 2207.03012] *
+#          none=No PDF, same as lhapdf with lppx=0                   *
+#*********************************************************************
+     nn23lo1    = pdlabel     ! PDF set 
+     230000    = lhaid     ! if pdlabel=lhapdf, this is the lhapdf number
+# To see heavy ion options: type "update ion_pdf"
+#*********************************************************************
+# Renormalization and factorization scales                           *
+#*********************************************************************
+ False = fixed_ren_scale  ! if .true. use fixed ren scale
+     False = fixed_fac_scale  ! if .true. use fixed fac scale
+ 91.188  = scale            ! fixed ren scale
+ 91.188  = dsqrt_q2fact1    ! fixed fact scale for pdf1
+ 91.188  = dsqrt_q2fact2    ! fixed fact scale for pdf2
+ -1 = dynamical_scale_choice ! Choose one of the preselected dynamical choices
+ 1.0  = scalefact        ! scale factor for event-by-event scales
+
+ 
+#*********************************************************************
+# Type and output format
+#*********************************************************************
+  False     = gridpack  !True = setting up the grid pack
+  -1.0 = time_of_flight ! threshold (in mm) below which the invariant livetime is not written (-1 means not written)
+  average =  event_norm       ! average/sum. Normalization of the weight in the LHEF
+# To see MLM/CKKW  merging options: type "update MLM" or "update CKKW"
+
+#*********************************************************************
+#
+#*********************************************************************
+# Phase-Space Optimization strategy (basic options)
+#*********************************************************************
+   0  = nhel          ! using helicities importance sampling or not.
+                             ! 0: sum over helicity, 1: importance sampling
+   1  = sde_strategy  ! default integration strategy (hep-ph/2021.00773)
+                             ! 1 is old strategy (using amp square)
+			     ! 2 is new strategy (using only the denominator)
+# To see advanced option for Phase-Space optimization: type "update psoptim"			     
+#*********************************************************************
+# Customization (custom cuts/scale/bias/...)                         *
+# list of files containing fortran function that overwrite default   *
+#*********************************************************************
+  = custom_fcts ! List of files containing user hook function
+#*******************************                                                 
+# Parton level cuts definition *
+#*******************************
+  0.0  = dsqrt_shat ! minimal shat for full process
+#                                                                    
+#
+#*********************************************************************
+# BW cutoff (M+/-bwcutoff*Gamma) ! Define on/off-shell for "$" and decay  
+#*********************************************************************
+  15.0  = bwcutoff      ! (M+/-bwcutoff*Gamma)
+#*********************************************************************
+# Standard Cuts                                                      *
+#*********************************************************************
+# Minimum and maximum pt's (for max, -1 means no cut)                *
+#*********************************************************************
+ 10.0  = ptl       ! minimum pt for the charged leptons 
+ -1.0  = ptlmax    ! maximum pt for the charged leptons
+ {} = pt_min_pdg ! pt cut for other particles (use pdg code). Applied on particle and anti-particle
+ {}	= pt_max_pdg ! pt cut for other particles (syntax e.g. {6: 100, 25: 50}) 
+#
+# For display option for energy cut in the partonic center of mass frame type 'update ecut'
+#
+#*********************************************************************
+# Maximum and minimum absolute rapidity (for max, -1 means no cut)   *
+#*********************************************************************
+ 2.5  = etal    ! max rap for the charged leptons 
+ 0.0  = etalmin ! min rap for the charged leptons
+ {} = eta_min_pdg ! rap cut for other particles (use pdg code). Applied on particle and anti-particle
+ {} = eta_max_pdg ! rap cut for other particles (syntax e.g. {6: 2.5, 23: 5})
+#*********************************************************************
+# Minimum and maximum DeltaR distance                                *
+#*********************************************************************
+ 0.4 = drll    ! min distance between leptons 
+ -1.0  = drllmax ! max distance between leptons
+#*********************************************************************
+# Minimum and maximum invariant mass for pairs                       *
+#*********************************************************************
+ 0.0   = mmll    ! min invariant mass of l+l- (same flavour) lepton pair
+ -1.0  = mmllmax ! max invariant mass of l+l- (same flavour) lepton pair
+ {} = mxx_min_pdg ! min invariant mass of a pair of particles X/X~ (e.g. {6:250})
+ {'default': False} = mxx_only_part_antipart ! if True the invariant mass is applied only 
+                       ! to pairs of particle/antiparticle and not to pairs of the same pdg codes.  
+ #*********************************************************************
+ # Minimum and maximum invariant mass for all letpons                 *
+ #*********************************************************************
+ 0.0   = mmnl    ! min invariant mass for all letpons (l+- and vl) 
+ -1.0  = mmnlmax ! max invariant mass for all letpons (l+- and vl) 
+ #*********************************************************************
+ # Minimum and maximum pt for 4-momenta sum of leptons / neutrino     *
+ #  for pair of lepton includes only same flavor, opposite charge
+ #*********************************************************************
+ 0.0   = ptllmin  ! Minimum pt for 4-momenta sum of leptons(l and vl)
+ -1.0  = ptllmax  ! Maximum pt for 4-momenta sum of leptons(l and vl)
+#*********************************************************************
+# Inclusive cuts                                                     *
+#*********************************************************************
+ 0.0  = xptl ! minimum pt for at least one charged lepton 
+ #*********************************************************************
+ # Control the pt's of leptons sorted by pt                           *
+ #*********************************************************************
+ 0.0   = ptl1min ! minimum pt for the leading lepton in pt
+ 0.0   = ptl2min ! minimum pt for the second lepton in pt
+ -1.0  = ptl1max ! maximum pt for the leading lepton in pt 
+ -1.0  = ptl2max ! maximum pt for the second lepton in pt
+#*********************************************************************
+# maximal pdg code for quark to be considered as a light jet         *
+# (otherwise b cuts are applied)                                     *
+#*********************************************************************
+ 4 = maxjetflavor    ! Maximum jet pdg code
+#*********************************************************************
+#
+#*********************************************************************
+# Store info for systematics studies                                 *
+# WARNING: Do not use for interference type of computation           *
+#*********************************************************************
+   True  = use_syst      ! Enable systematics studies
+#
+systematics = systematics_program ! none, systematics [python], SysCalc [depreceted, C++]
+['--mur=0.5,1,2', '--muf=0.5,1,2', '--pdf=errorset'] = systematics_arguments ! see: https://cp3.irmp.ucl.ac.be/projects/madgraph/wiki/Systematics#Systematicspythonmodule
+
+The following switches determine which programs are run:
+/===========================================================================\
+| 1. Choose the shower/hadronization program     shower = OFF               |
+| 2. Choose the detector simulation program    detector = OFF               |
+| 3. Choose an analysis package (plot/convert) analysis = Not Avail.        |
+| 4. Decay onshell particles                    madspin = OFF               |
+| 5. Add weights to events for new hypp.       reweight = OFF               |
+\===========================================================================/
+Either type the switch number (1 to 5) to change its setting,
+Set any switch explicitly (e.g. type 'shower=Pythia8' at the prompt)
+Type 'help' for the list of all valid option
+Type '0', 'auto', 'done' or just press enter when you are done.

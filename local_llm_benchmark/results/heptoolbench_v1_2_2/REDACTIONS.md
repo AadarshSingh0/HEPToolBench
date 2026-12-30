@@ -45,3 +45,33 @@ These files are pinned by a checked line of a freeze record. Run in its folder, 
 - `taxonomy/probe_classification.csv` was `probe_v1.csv`.
 - `data/rescore_diff_v121_to_v122_A-C7.csv` was `rescore_diff_v122.csv`.
 - `data/rescore_diff_v122_pre_to_post_C8C9.csv` was `rescore_diff_c8c9.csv`.
+
+## Added in v1.2.3: `iterative_E/` (run E)
+
+The run E files were copied from the run's working folder. The placeholders are `<WORK>` (the run E working folder) and `<MG_RUNS>` (its MadGraph run folder), both on the data disk, plus `<HTB_RESTORE>`, `<DATA_VOLUME>` and `<PATCH_DIR>` as above. No private address appears in these files: the run records already name the Ollama server `host B`.
+
+### Frozen files whose released hash differs
+
+Run in `iterative_E/`, `grep -v '^#' FREEZE_E.txt | sha256sum -c` fails on these two lines because of the change shown. Its other failing lines name files outside `iterative_E/`; `iterative_E/README.md` lists them.
+
+| released file | frozen in | frozen sha256 | released sha256 | change |
+|---|---|---|---|---|
+| `iterative_E/frozen/RULES_E.md` | `iterative_E/FREEZE_E.txt` | `e109cb5179273a76a1b9c2d59ca561043f4bd19e9f16bfedd8d30a7f053ee2e4` | `1922b8b3d02f76e9e673ea6438b59ac9236707c21ddb2c032513888bdd709611` | a local path replaced by `<WORK>` and the path of the brief replaced by `<PATCH_DIR>` (1 place each) |
+| `iterative_E/frozen/RULES_E_v1_0fdc3d66.md` | `iterative_E/FREEZE_E.txt` | `0fdc3d66b0aceb25c1a532dcd87a0a32407828daabfb94899f8f516e20ec3b15` | `776de80d10d3b9ff43cb41034db2e326558c614f51afb2b93e0bf37588194ed5` | a local path replaced by `<WORK>` and the path of the brief replaced by `<PATCH_DIR>` (1 place each) |
+
+### Other files that differ from their source
+
+| released file | source sha256 | released sha256 | change |
+|---|---|---|---|
+| `iterative_E/FREEZE_E.txt` | `7a4571adcde1d19882835ca11536b3923bd2fa9e799b2e82081deec2af784aa8` | `a13576845c9141dcafec139f86bd6f33fd621d8747a4827a86c0444a847dc791` | local paths replaced by `<WORK>`, `<MG_RUNS>`, `<HTB_RESTORE>` and `<DATA_VOLUME>` in comment lines and in the paths of checked lines (22 places); every hash is unchanged |
+| `iterative_E/DECISIONS.md` | `69c85010bbbe4be735dbd9fa005124571c05a64c2d85805c7ae58f2ef60e3196` | `b71476375a97e61125c4427c3d02ee8141ceef5fcc3044e40087650388d85dd1` | local paths replaced by `<WORK>` and `<MG_RUNS>` (4 places) |
+| `iterative_E/scripts/e_common.py` | `13e148f12993e5be14cb70a87773a919474c7d909f8902a294c8c47fe983b4de` | `af7529797878e9e1ecbd9edba8d724ad3b5cbfb1601b9104531ee6304f7f46b3` | absolute local paths replaced by paths anchored to the file (this folder, `../iterative/`, `../symmetric/` and `local_llm_benchmark/`) |
+| `iterative_E/scripts/score_E.py` | `3b8c7a5ad508db11abde95e76a99ffa78dd73329e5c6169378cd18948bee0337` | `562fef17621943d8b2110c721c4890718e47684683d68265b52898f7e7fafe76` | the scorer entry point of `score_iterative` set to this package's `runners/evaluate_submission.py` (the packaged `score_iterative.py` holds a placeholder path); a guard added at the start of `main()` that stops if `raw/runs/` is absent, so the released copy cannot overwrite `records_E.csv` |
+| `iterative_E/scripts/classify_E.py` | `4da8a7935d516ed96379f787fe52f81d6dcd79200d4cf517e57341c54252455a` | `7e22cc241956cf8e9c5c6e1f3fd97d824f6adde945e3234a7a4c46ada97b8a35` | a guard added at the start of `main()` that stops if `raw/runs/` is absent, so the released copy cannot overwrite `classes_E.csv` |
+| `iterative_E/scripts/report_E.py` | `198e2ef183e6cfbcfa5104c4a9a6b7a542135bfd29e23eb6ce4668d955f318e4` | `f40b87501e430c8ba67ea558d425ac6138d787e47799ab3ee19594093e1bcfee` | inputs read from the package (`../stats/family_tests.py` and its output, the `../data/` main CSV, `../symmetric/symmetric_records.csv`, `../iterative/` records), which are byte-identical to the frozen analysis inputs of `FREEZE_E.txt`; the `infra_fail` call tries read from `infra_calls_E.csv` and `records_E.csv` instead of the local call logs; output written to `regenerated/` (or a given folder) instead of the run folder; the output guard checks a private-address pattern instead of a literal address prefix |
+
+### New file, not a copy
+
+- `iterative_E/infra_calls_E.csv` (sha256 `4e75a303fc16b2bdcc74162b0fb5aa756a0640f3f7b41b6677a8fb670ea6d0b9`) holds the failed call tries of the 10 `infra_fail` answers: model, task, answer, reason, call, failure mode, HTTP status, wall time, context size, CPU flag and UTC time. These are exported from the local call logs, which `report_E.py` read in the run, so the released script can regenerate the report without them.
+
+The other 19 files of `iterative_E/` are identical to their source, except `README.md`, which was written for the package.

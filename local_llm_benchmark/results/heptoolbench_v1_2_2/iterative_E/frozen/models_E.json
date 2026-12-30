@@ -1,0 +1,509 @@
+{
+ "description": "Run E deployments: the 30 route=local deployments of config/deployment_config.csv (v1.2.2 package), in run order (parameter_size ascending, 'M' read as millions; ties by deployment name). digest = canonical digest (ablation/request_settings.json canonical_digest, also in the config CSV); all 30 matched host B /api/tags at E0 (2026-12-27). think: false = sent as think:false (canonical serving), null = not sent. trained_context_length and capabilities from host B /api/show (informational).",
+ "source_config_csv_sha256": "bc3ade6b3cdf817e940871694f2b71fd86eb179cfff68b9e7a91c46127f2c930",
+ "models": [
+  {
+   "deployment": "gemma3:270m",
+   "model_id": "gemma3:270m",
+   "digest": "e7d36fb2c3b3293cfe56d55889867a064b3a2b22e98335f2e6e8a387e081d6be",
+   "think": null,
+   "parameter_size": "268.10M",
+   "size_b": 0.2681,
+   "family_ollama": "gemma3",
+   "quantization_level": "Q8_0",
+   "trained_context_length": 32768,
+   "capabilities": [
+    "completion"
+   ],
+   "order": 1
+  },
+  {
+   "deployment": "phi4-mini:3.8b",
+   "model_id": "phi4-mini:3.8b",
+   "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+   "think": null,
+   "parameter_size": "3.8B",
+   "size_b": 3.8,
+   "family_ollama": "phi3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 2
+  },
+  {
+   "deployment": "gemma3:4b",
+   "model_id": "gemma3:4b",
+   "digest": "a2af6cc3eb7fa8be8504abaf9b04e88f17a119ec3f04a3addf55f92841195f5a",
+   "think": null,
+   "parameter_size": "4.3B",
+   "size_b": 4.3,
+   "family_ollama": "gemma3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "vision"
+   ],
+   "order": 3
+  },
+  {
+   "deployment": "gemma4:e2b",
+   "model_id": "gemma4:e2b",
+   "digest": "7fbdbf8f5e45a75bb122155ed546e765b4d9c53a1285f62fd9f506baa1c5a47e",
+   "think": null,
+   "parameter_size": "5.1B",
+   "size_b": 5.1,
+   "family_ollama": "gemma4",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "vision",
+    "audio",
+    "tools",
+    "thinking"
+   ],
+   "order": 4
+  },
+  {
+   "deployment": "qwen2.5-coder:7b",
+   "model_id": "qwen2.5-coder:7b",
+   "digest": "dae161e27b0e90dd1856c8bb3209201fd6736d8eb66298e75ed87571486f4364",
+   "think": null,
+   "parameter_size": "7.6B",
+   "size_b": 7.6,
+   "family_ollama": "qwen2",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 32768,
+   "capabilities": [
+    "completion",
+    "tools",
+    "insert"
+   ],
+   "order": 5
+  },
+  {
+   "deployment": "gemma4:e4b",
+   "model_id": "gemma4:e4b",
+   "digest": "c6eb396dbd5992bbe3f5cdb947e8bbc0ee413d7c17e2beaae69f5d569cf982eb",
+   "think": null,
+   "parameter_size": "8.0B",
+   "size_b": 8.0,
+   "family_ollama": "gemma4",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "vision",
+    "audio",
+    "tools",
+    "thinking"
+   ],
+   "order": 6
+  },
+  {
+   "deployment": "llama3.1:8b",
+   "model_id": "llama3.1:8b",
+   "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+   "think": null,
+   "parameter_size": "8.0B",
+   "size_b": 8.0,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 7
+  },
+  {
+   "deployment": "llama3:8b",
+   "model_id": "llama3:8b",
+   "digest": "365c0bd3c000a25d28ddbf732fe1c6add414de7275464c4e4d1c3b5fcb5d8ad1",
+   "think": null,
+   "parameter_size": "8.0B",
+   "size_b": 8.0,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_0",
+   "trained_context_length": 8192,
+   "capabilities": [
+    "completion"
+   ],
+   "order": 8
+  },
+  {
+   "deployment": "qwen3:8b",
+   "model_id": "qwen3:8b",
+   "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+   "think": null,
+   "parameter_size": "8.2B",
+   "size_b": 8.2,
+   "family_ollama": "qwen3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 40960,
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ],
+   "order": 9
+  },
+  {
+   "deployment": "falcon3:10b",
+   "model_id": "falcon3:10b",
+   "digest": "1653ff122acd9292fe21a097c0f08ce419439be595b312d6d6d06ee33df91b88",
+   "think": null,
+   "parameter_size": "10.3B",
+   "size_b": 10.3,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 32768,
+   "capabilities": [
+    "completion"
+   ],
+   "order": 10
+  },
+  {
+   "deployment": "gemma4:12b",
+   "model_id": "gemma4:12b",
+   "digest": "4eb23ef187e2c5462566d6a1d3bbbc2f1346d0b4327cbb66d58fffbcc9b2b05c",
+   "think": null,
+   "parameter_size": "11.9B",
+   "size_b": 11.9,
+   "family_ollama": "gemma4",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "audio",
+    "tools",
+    "thinking"
+   ],
+   "order": 11
+  },
+  {
+   "deployment": "gemma3:12b",
+   "model_id": "gemma3:12b",
+   "digest": "f4031aab637d1ffa37b42570452ae0e4fad0314754d17ded67322e4b95836f8a",
+   "think": null,
+   "parameter_size": "12.2B",
+   "size_b": 12.2,
+   "family_ollama": "gemma3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "vision"
+   ],
+   "order": 12
+  },
+  {
+   "deployment": "ministral-3:14b",
+   "model_id": "ministral-3:14b",
+   "digest": "4760c35aeb9d9e9c6174c2492562c0b999e80a222804fd96b1915ab72bbcdcf7",
+   "think": null,
+   "parameter_size": "13.9B",
+   "size_b": 13.9,
+   "family_ollama": "mistral3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools"
+   ],
+   "order": 13
+  },
+  {
+   "deployment": "phi4-reasoning:plus",
+   "model_id": "phi4-reasoning:plus",
+   "digest": "f0ad3edce8e497d8c209d2ccb3f3ea6adf98944a5b9fd944a6c54e1786c361bd",
+   "think": null,
+   "parameter_size": "14.7B",
+   "size_b": 14.7,
+   "family_ollama": "phi3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 32768,
+   "capabilities": [
+    "thinking",
+    "completion"
+   ],
+   "order": 14
+  },
+  {
+   "deployment": "phi4:14b",
+   "model_id": "phi4:14b",
+   "digest": "ac896e5b8b34a1f4efa7b14d7520725140d5512484457fab45d2a4ea14c69dba",
+   "think": null,
+   "parameter_size": "14.7B",
+   "size_b": 14.7,
+   "family_ollama": "phi3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 16384,
+   "capabilities": [
+    "completion"
+   ],
+   "order": 15
+  },
+  {
+   "deployment": "qwen2.5-coder:14b",
+   "model_id": "qwen2.5-coder:14b",
+   "digest": "9ec8897f747e246e970bc5cfdda85d22f1123dc2e3d34978a010a75968716849",
+   "think": null,
+   "parameter_size": "14.8B",
+   "size_b": 14.8,
+   "family_ollama": "qwen2",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 32768,
+   "capabilities": [
+    "completion",
+    "tools",
+    "insert"
+   ],
+   "order": 16
+  },
+  {
+   "deployment": "qwen3:14b",
+   "model_id": "qwen3:14b",
+   "digest": "bdbd181c33f2ed1b31c972991882db3cf4d192569092138a7d29e973cd9debe8",
+   "think": null,
+   "parameter_size": "14.8B",
+   "size_b": 14.8,
+   "family_ollama": "qwen3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 40960,
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ],
+   "order": 17
+  },
+  {
+   "deployment": "gpt-oss:20b",
+   "model_id": "gpt-oss:20b",
+   "digest": "17052f91a42e97930aa6e28a6c6c06a983e6a58dbb00434885a0cf5313e376f7",
+   "think": null,
+   "parameter_size": "20.9B",
+   "size_b": 20.9,
+   "family_ollama": "gptoss",
+   "quantization_level": "MXFP4",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ],
+   "order": 18
+  },
+  {
+   "deployment": "devstral:24b",
+   "model_id": "devstral:24b",
+   "digest": "9bd74193e93935e9d8564d88607b220a9d341c4a36b748cffcbd9ad4f47a9ca9",
+   "think": null,
+   "parameter_size": "23.6B",
+   "size_b": 23.6,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 19
+  },
+  {
+   "deployment": "mistral-small3.2:24b",
+   "model_id": "mistral-small3.2:24b",
+   "digest": "5a408ab55df5c1b5cf46533c368813b30bf9e4d8fc39263bf2a3338cfa3b895b",
+   "think": null,
+   "parameter_size": "24.0B",
+   "size_b": 24.0,
+   "family_ollama": "mistral3",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools"
+   ],
+   "order": 20
+  },
+  {
+   "deployment": "gemma4:26b",
+   "model_id": "gemma4:26b",
+   "digest": "5571076f3d70050487b26b341705799e0ab29b808164f90d20d4cf84f699d251",
+   "think": null,
+   "parameter_size": "25.8B",
+   "size_b": 25.8,
+   "family_ollama": "gemma4",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ],
+   "order": 21
+  },
+  {
+   "deployment": "qwen3.5:27b",
+   "model_id": "qwen3.5:27b",
+   "digest": "7653528ba5cba4dd8e19da24aaddc7f4d0b5ecd93571c0825dfd4137958ec06e",
+   "think": false,
+   "parameter_size": "27.8B",
+   "size_b": 27.8,
+   "family_ollama": "qwen35",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ],
+   "order": 22
+  },
+  {
+   "deployment": "gemma4:31b",
+   "model_id": "gemma4:31b",
+   "digest": "6316f0629137b426c9d9b853ffc4c8209589f30ee39aebede6285096c0ff47e7",
+   "think": null,
+   "parameter_size": "31.3B",
+   "size_b": 31.3,
+   "family_ollama": "gemma4",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ],
+   "order": 23
+  },
+  {
+   "deployment": "granite4:32b-a9b-h",
+   "model_id": "granite4:32b-a9b-h",
+   "digest": "2f8a7367d4416b508336f6170c295e8465ff004731ae563631196781299f750d",
+   "think": null,
+   "parameter_size": "32.2B",
+   "size_b": 32.2,
+   "family_ollama": "granitehybrid",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 1048576,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 24
+  },
+  {
+   "deployment": "qwen3.5:35b",
+   "model_id": "qwen3.5:35b",
+   "digest": "3460ffeede5453ead027dbd2f821b12ad0aa3de54630971993babdb2165221f7",
+   "think": false,
+   "parameter_size": "36.0B",
+   "size_b": 36.0,
+   "family_ollama": "qwen35moe",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "vision",
+    "tools",
+    "thinking"
+   ],
+   "order": 25
+  },
+  {
+   "deployment": "deepseek-r1:70b",
+   "model_id": "deepseek-r1:70b",
+   "digest": "d37b54d01a76512a5adbaa9da4ee1c00833bf2dfefb0d4cc54351ba529e0f4da",
+   "think": null,
+   "parameter_size": "70.6B",
+   "size_b": 70.6,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "tools",
+    "thinking",
+    "completion"
+   ],
+   "order": 26
+  },
+  {
+   "deployment": "llama3.3:70b",
+   "model_id": "llama3.3:70b",
+   "digest": "a6eb4748fd2990ad2952b2335a95a7f952d1a06119a0aa6a2df6cd052a93a3fa",
+   "think": null,
+   "parameter_size": "70.6B",
+   "size_b": 70.6,
+   "family_ollama": "llama",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 27
+  },
+  {
+   "deployment": "qwen3-coder-next:Q4_K_M",
+   "model_id": "qwen3-coder-next:Q4_K_M",
+   "digest": "ca06e9e4087c714d44355bf954099187890e63084b4a632b8e9956c4b9492074",
+   "think": null,
+   "parameter_size": "79.7B",
+   "size_b": 79.7,
+   "family_ollama": "qwen3next",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "tools"
+   ],
+   "order": 28
+  },
+  {
+   "deployment": "qwen3-next:80b",
+   "model_id": "qwen3-next:80b",
+   "digest": "b2ebb986e4e960bb3f2d636472a466b4027939c4d8d9a62fc82bed8ebfd1ae19",
+   "think": null,
+   "parameter_size": "79.7B",
+   "size_b": 79.7,
+   "family_ollama": "qwen3next",
+   "quantization_level": "Q4_K_M",
+   "trained_context_length": 262144,
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ],
+   "order": 29
+  },
+  {
+   "deployment": "gpt-oss:120b",
+   "model_id": "gpt-oss:120b",
+   "digest": "a951a23b46a1f6093dafee2ea481d634b4e31ac720a8a16f3f91e04f5a40ecd9",
+   "think": null,
+   "parameter_size": "116.8B",
+   "size_b": 116.8,
+   "family_ollama": "gptoss",
+   "quantization_level": "MXFP4",
+   "trained_context_length": 131072,
+   "capabilities": [
+    "completion",
+    "tools",
+    "thinking"
+   ],
+   "order": 30
+  }
+ ]
+}

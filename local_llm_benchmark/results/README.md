@@ -3,7 +3,7 @@
 This directory contains selected, curated result artifacts distributed with
 HEPToolBench for reproducibility.
 
-## HEPToolBench v1.2.2 (B1_W1_S1R_C2)
+## HEPToolBench v1.2.3 (B1_W1_S1R_C2)
 
 [`heptoolbench_v1_2_2/`](heptoolbench_v1_2_2/) contains the archived v1.2.1
 responses rescored with the v1.2.2 scorers (rules A, B and C1 to C9): the
@@ -13,8 +13,11 @@ ledgers and regenerated Paper A assets. It also holds the blind scorer-contract
 audit, the symmetric rescoring of matched pairs, the field-list ablation, the
 MadGraph-feedback iterative baseline, the context-window check, the native
 error taxonomy, family-level statistics and the deployment configuration. Its
-`README.md` lists what each folder supports and how to regenerate it. v1.2.2
-supersedes v1.2.1 below, which remains for reproducibility.
+`README.md` lists what each folder supports and how to regenerate it. v1.2.3
+adds [`iterative_E/`](heptoolbench_v1_2_2/iterative_E/), run E (the
+documentation-and-feedback study on 30 local deployments), and changes nothing
+else in the package. v1.2.2 supersedes v1.2.1 below, which remains for
+reproducibility.
 
 ## HEPToolBench v1.2.1 (B1_W1_S1R)
 
