@@ -1,0 +1,11 @@
+Here is the corrected `proc_card.dat` content:
+
+```
+import model p p > h j
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+proc_card:
+p p > h j
+```

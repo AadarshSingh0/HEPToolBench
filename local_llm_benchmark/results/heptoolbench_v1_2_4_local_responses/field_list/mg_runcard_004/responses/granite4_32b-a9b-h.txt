@@ -1,0 +1,8 @@
+```text
+maxevents = 10000
+seed = 42
+E_beam1 = 6500
+E_beam2 = 6500
+PT_lepton_min = 20
+ETA_lepton_max = 2.5
+```

@@ -1,0 +1,10 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p -> e+ e-
+
+output DY_ee
+launch
+beam1 = 6500.0 beam2 = 6500.0 count = 10000
+```

@@ -1,0 +1,29 @@
+
+
+```text
+# p p > t t~ 
+# 
+# Import the Standard Model
+import model SM
+
+# Define the process
+generate p p > t t~ QCD=2
+
+# Output the process
+output madevent -f
+
+# Collider and beam settings
+set ebeam1 = 6500.0
+set ebeam2 = 6500.0
+set lpp1 = 1
+set lpp2 = 1
+
+# PDF and scale settings
+set pdlabel = nn23lo1
+set lhaid = 230000
+
+# Run settings
+set nevents = 10000
+set iseed = 0
+set run_tag = ttbar_production
+```

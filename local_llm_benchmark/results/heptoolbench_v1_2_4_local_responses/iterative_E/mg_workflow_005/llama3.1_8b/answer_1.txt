@@ -1,0 +1,19 @@
+set group_subprocesses = False
+set madgraph_order = NLO
+set loop_optimized_output = True
+set nlo_mixed_expansion = True
+set pythia8 = True
+set delphes = True
+set madspin = False
+set pt_min_pdg = {6: 0, 24: 0}
+set pt_max_pdg = {6: 100000, 24: 100000}
+set eta_min_pdg = {6: 0, 24: 0}
+set eta_max_pdg = {6: 2.5, 24: 2.5}
+
+import proc_v4 /path/to/proc_card.dat
+
+generate p p > t t~
+add process p p > t t~
+
+output TTbar_P8_Delphes /path/to/output/directory
+launch TTbar_P8_Delphes

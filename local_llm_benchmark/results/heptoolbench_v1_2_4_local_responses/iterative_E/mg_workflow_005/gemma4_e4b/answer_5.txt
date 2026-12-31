@@ -1,0 +1,24 @@
+define p = g u c d s u~ c~ d~ s~
+
+#*********************************************************************
+#                       MadGraph5_aMC@NLO                            *
+#                                                                    *
+#                     run_card.dat MadEvent                          *
+#                                                                    *
+#*********************************************************************
+  tag_1     = run_tag
+  10000 = nevents
+  42   = iseed
+     1        = lpp1
+     1        = lpp2
+     6500.0     = ebeam1
+     6500.0     = ebeam2
+
+# Generate the required process
+generate p p > t t~
+
+# Workflow settings
+set shower Pythia8
+set detector Delphes
+set madspin OFF
+quit

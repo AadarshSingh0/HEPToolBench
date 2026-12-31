@@ -1,0 +1,27 @@
+```text
+import model SM
+define p = g u c d s u~ c~ d~ s~
+
+# Set output directory and number of events
+set output_dir = TTbar_P8_Delphes
+set nevents = 10000
+
+# Set random seed
+set iseed = 42
+
+# Set beam energies
+set ebeam1 = 6500.0
+set ebeam2 = 6500.0
+
+# Enable Pythia8 showering
+set shower = Pythia8
+
+# Enable Delphes detector simulation
+set detector = Delphes
+
+# Disable MadSpin
+set madspin = OFF
+
+# Launch the workflow
+launch
+```

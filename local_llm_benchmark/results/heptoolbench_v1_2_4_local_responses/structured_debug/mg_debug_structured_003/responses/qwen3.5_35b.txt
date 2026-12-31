@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid process definition and output directory command",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j [QCD]", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Replaced invalid 'jet' token with multiparticle label 'j', corrected process syntax to use MadGraph arrow operator, and updated output directory name from 'HiggsJet' to the requested 'HJ'."
+}

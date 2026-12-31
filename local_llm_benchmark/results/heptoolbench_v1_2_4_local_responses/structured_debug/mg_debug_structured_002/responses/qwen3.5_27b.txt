@@ -1,0 +1,10 @@
+{
+  "error_type": "invalid_process_syntax_and_missing_beam_settings",
+  "faulty_lines": ["p p > t tbar", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": [
+    "generate p p > t t~ QCD",
+    "add process p p > t t~ EW"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Fixed the anti-top syntax from 'tbar' to 't~' and corrected beam energy commands from invalid set beam1/2 to valid set ebeam1/ebeam2 for a complete repair patch."
+}

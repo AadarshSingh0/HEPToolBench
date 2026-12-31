@@ -1,0 +1,13 @@
+```json
+{
+  "status": "analysis",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.1667,
+  "dominant_signal_loss_fraction": 0.8333,
+  "s_over_sqrt_b": 4.62,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal yield to meet statistical usability requirement"
+}
+```

@@ -1,0 +1,10 @@
+define p = g u c d s u~ c~ d~ s~
+model Standard_Model
+generate p p > t t~
+beampp 6500 6500
+output TTbar_P8_Delphes
+events 10000
+seed 42
+pythia_shower on
+delphes_sim on
+madspin off

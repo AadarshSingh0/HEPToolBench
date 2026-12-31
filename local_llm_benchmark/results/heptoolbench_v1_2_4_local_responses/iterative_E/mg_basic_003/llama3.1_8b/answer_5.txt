@@ -1,0 +1,20 @@
+```python
+import model SM
+
+set fastjet /PATH/TO/fastjet-config
+
+set eMELA /PATH/TO/eMELA-config
+
+set ninja to /opt/MG5_aMC/HEPTools/lib
+set collier to /opt/MG5_aMC/HEPTools/lib
+set lhapdf to lhapdf-config
+
+define p = g u c d s u~ c~ d~ s~
+define j = p / g
+
+output [HJ] ! Higgs plus jet directory
+
+generate p p > h j
+
+output [madevent]
+```

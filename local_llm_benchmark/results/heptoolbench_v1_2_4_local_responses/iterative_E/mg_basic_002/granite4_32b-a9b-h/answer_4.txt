@@ -1,0 +1,32 @@
+import model sm
+
+generate p p > t t~ [QCD]
+
+a = all = t > w+ b @1
+a = all = t~ > w- b~ @2
+a = all = w+ > l+ vl @3
+a = all = w- > l- vl~ @4
+
+cut = -1
+ptl = 10
+etal = 2.5
+drll = 0.4
+mmll = 0
+mmnl = 0
+ptllmin = 0
+
+set coupling_order QED 2
+set coupling_order QCD 2
+
+set fixed_ren_scale True
+set fixed_fac_scale True
+set scale 91.188
+set dsqrt_q2fact1 91.188
+set dsqrt_q2fact2 91.188
+
+set lpp1 1
+set lpp2 1
+set ebeam1 6500
+set ebeam2 6500
+
+output madevent

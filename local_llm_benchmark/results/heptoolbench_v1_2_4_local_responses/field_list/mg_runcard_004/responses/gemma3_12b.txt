@@ -1,0 +1,8 @@
+```text
+number_events = 10000
+random_seed = 42
+beam_energy_1 = 6500
+beam_energy_2 = 6500
+drell_yan_lepton_pt_min = 20
+drell_yan_lepton_absrap_max = 2.5
+```

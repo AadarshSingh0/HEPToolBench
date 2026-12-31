@@ -1,0 +1,11 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+set beam_energy 6500
+set nb_events 10000
+set seed 42
+set shower Pythia8
+set detector delphes
+set madspin_enabled No
+launch

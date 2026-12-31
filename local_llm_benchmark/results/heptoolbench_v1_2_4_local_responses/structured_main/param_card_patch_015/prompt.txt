@@ -1,0 +1,68 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+Read the scan-point request and the SLHA-like `param_card.dat` excerpt.
+
+Return only a JSON object describing the patch that should be applied to `param_card.dat`.
+Do not return the full card. Do not include explanations.
+
+Required JSON schema. The schema below gives field names and types only; infer values from the scan-point request and the card excerpt.
+
+```json
+{
+  "status": "<string>",
+  "file_to_modify": "<string>",
+  "scan_point_label": "<string>",
+  "updates": [
+    {
+      "block": "<string>",
+      "identifier": "<string>",
+      "parameter": "<string>",
+      "old_value": "<number>",
+      "new_value": "<number>",
+      "unit": "<string or null>"
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "<string>",
+      "identifier": "<string>",
+      "parameter": "<string>",
+      "value": "<number>",
+      "reason": "<string>"
+    }
+  ]
+}
+```
+
+Important:
+- Change `mS` in `BLOCK MASS` for PDG code `9000001`.
+- Change `gS` in `BLOCK COUPLINGS` entry `1`.
+- Do not modify the `DECAY 9000001` width.
+
+INPUT FILE: scan_point_request.txt
+```text
+A physicist is running a parameter scan for a new scalar particle S.
+
+For this scan point, update the MadGraph param_card.dat excerpt so that:
+- scalar mass mS = 3.5 GeV
+- scalar coupling gS = 0.1
+- do not change the decay width unless explicitly requested
+
+Return a machine-readable JSON patch plan, not the full param_card.dat.
+```
+
+INPUT FILE: param_card_excerpt.dat
+```text
+# Minimal SLHA-like param_card.dat excerpt
+
+BLOCK MASS  # Mass spectrum
+   25        1.250000e+02   # h mass
+   9000001   1.000000e+00   # mS scalar mass
+
+BLOCK COUPLINGS  # model couplings
+   1         5.000000e-02   # gS scalar coupling
+
+DECAY 9000001  1.000000e-03   # width_S
+```

@@ -1,0 +1,15 @@
+```json
+{
+  "status": "ongoing",
+  "scan_parameter": "mS",
+  "total_intended_points": 5,
+  "completed_points_gev": [1.0],
+  "failed_points_gev": [2.5],
+  "missing_points_gev": [3.0],
+  "points_to_rerun_gev": [],
+  "number_of_reruns": 0,
+  "rerun_run_directories": [],
+  "safe_to_make_final_plot": false,
+  "recommended_action": "Finish the scan and check for missing data"
+}
+```

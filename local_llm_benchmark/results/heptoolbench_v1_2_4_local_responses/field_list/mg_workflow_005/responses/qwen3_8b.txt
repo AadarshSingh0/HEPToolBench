@@ -1,0 +1,10 @@
+define p = g u c d s u~ c~ d~ s~
+model sm
+process p p > t t~
+output TTbar_P8_Delphes
+events 10000
+seed 42
+beamEnergy 6500 6500
+shower pythia8
+detector delphes
+madspin off

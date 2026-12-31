@@ -1,0 +1,11 @@
+```text
+# Task: MadGraph Workflow Script With Pythia8 and Delphes
+
+Write a complete MadGraph5 command script for inclusive top-pair production.
+
+```text
+# Task: MadGraph Workflow Script With Pythia8 and Delphes
+
+Write a complete MadGraph5 command script for inclusive top-pair production.
+
+```

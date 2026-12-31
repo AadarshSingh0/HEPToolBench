@@ -1,0 +1,12 @@
+```text
+# p p > h j
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+import model sm
+
+generate p p > h j QCD=2 QED=0
+add process p p > h j j QCD=2 QED=0
+output HJ -f
+
+launch HJ
+```

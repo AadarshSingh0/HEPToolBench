@@ -1,0 +1,11 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > e+ e- [QED]
+
+output DY_ee
+launch DY_ee --name=run1
+
+--- internal run_card.dat settings ---
+set ebeam1 6500.0
+set ebeam2 6500.0

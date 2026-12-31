@@ -1,0 +1,50 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+Given the cutflow table below, return only a JSON object that diagnoses the analysis cutflow.
+
+Use the following definitions exactly:
+- The dominant signal-loss cut is the cut with the largest relative signal loss between consecutive rows.
+- Step efficiency is current_signal_events / previous_signal_events.
+- Relative signal loss is 1 - step_efficiency.
+- The final selection is statistically usable only if the final signal yield is at least 100 events.
+- Report s_over_sqrt_b using the final signal and background yields, rounded to two decimal places.
+
+Return exactly these fields. The schema below gives field names and types only; compute the values from the cutflow table.
+
+```json
+{
+  "status": "<string>",
+  "final_signal_events": "<integer>",
+  "final_background_events": "<integer>",
+  "dominant_signal_loss_cut": "<string>",
+  "dominant_signal_loss_step_efficiency": "<number>",
+  "dominant_signal_loss_fraction": "<number>",
+  "s_over_sqrt_b": "<number>",
+  "statistically_usable": "<boolean>",
+  "recommended_action": "<string>"
+}
+```
+
+INPUT FILE: cutflow_table.txt
+```text
+Analysis: semileptonic t t~ validation cutflow
+Requested interpretation: identify the largest relative loss of signal events between consecutive cuts.
+Statistical usability rule: final signal yield >= 100 events.
+
+Cutflow table:
+
+Row | Selection cut                  | Signal events | Background events
+----|--------------------------------|---------------|------------------
+0   | Generated events               | 10000         | 500000
+1   | Exactly one isolated lepton    | 6200          | 120000
+2   | At least four jets             | 3100          | 25000
+3   | At least two b-tagged jets     | 650           | 1800
+4   | Missing ET > 30 GeV            | 520           | 900
+5   | Transverse-mass window         | 48            | 120
+
+For consecutive signal yields S_prev -> S_curr:
+step_efficiency = S_curr / S_prev,
+relative_signal_loss = 1 - step_efficiency.
+```

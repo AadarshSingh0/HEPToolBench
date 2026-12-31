@@ -1,0 +1,21 @@
+```text
+import model /opt/MG5_aMC/models/SM
+
+generate p p > t t~ QCD=2
+
+output madevent -f
+
+set ebeam1 = 6500.0
+set ebeam2 = 6500.0
+set lpp1 = 1
+set lpp2 = 1
+
+set pdlabel = nn23lo1
+set lhaid = 230000
+
+set nevents = 10000
+set iseed = 0
+set run_tag = ttbar_production
+```
+
+Note: Ensure the path `/opt/MG5_aMC/models/SM` is the correct location of the Standard Model UFO model in your MadGraph installation. If it's different, replace it with the actual path.

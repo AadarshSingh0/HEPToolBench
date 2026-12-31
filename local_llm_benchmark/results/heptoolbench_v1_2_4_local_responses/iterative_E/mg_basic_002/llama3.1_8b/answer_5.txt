@@ -1,0 +1,9 @@
+```
+define t t~ = t t~
+process = p p > t t~
+beam p p = 6500. 6500.
+output = 13.
+partons = t t~
+set fastjet /usr/bin/fastjet-config
+set eMELA /usr/bin/eMELA-config
+```

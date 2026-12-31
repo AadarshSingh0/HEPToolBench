@@ -1,0 +1,196 @@
+We are given the following instructions: "Return only a JSON object named as the content of `recovery_plan.json`." The JSON object must contain these fields:
+{
+ "status": "<string>",
+ "scan_parameter": "<string>",
+ "total_intended_points": "<integer>",
+ "completed_points_gev": ["<number>"],
+ "failed_points_gev": ["<number>"],
+ "missing_points_gev": ["<number>"],
+ "points_to_rerun_gev": ["<number>"],
+ "number_of_reruns": "<integer>",
+ "rerun_run_directories": ["<string>"],
+ "safe_to_make_final_plot": "<boolean>",
+ "recommended_action": "<string>"
+}
+
+Definition details:
+- A completed point has job_status = success and has both cross_section.txt and events.lhe.gz.
+- A failed point has job_status = failed.
+- A missing point has job_status = missing_directory or an absent run directory.
+- points_to_rerun_gev must include both failed and missing points, but not completed points.
+- number_of_reruns is the number of points in points_to_rerun_gev.
+- safe_to_make_final_plot is true only if every intended scan point is completed successfully.
+
+We are given input files: intended_scan_grid.txt:
+It includes parameter-scan request. The text says, "Scan parameter: mS", etc.
+The intended scan grid: mS = 1.0, 1.5, 2.0, 2.5, 3.0 GeV. So total_intended_points is integer count of these values? That count is 5.
+
+Then input file "scan_job_manifest.txt". It includes:
+Run directory and mS_gev values, job_status: success if both files exist, failed if one does not have required outputs, etc.
+The provided scan job manifest table has entries:
+
+run_directory | mS_gev | job_status        | available_outputs                         | note
+--------------|--------|-------------------|--------------------------------------------|-------------------------------
+run_mS_1p0    | 1.0    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 12.40
+run_mS_1p5    | 1.5    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 8.10
+run_mS_2p0    | 2.0    | failed            | log.txt                                    | MadGraph integration failed
+run_mS_2p5    | 2.5    | missing_directory | none                                      | expected run directory absent
+run_mS_3p0    | 3.0    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 1.70
+
+Now we determine the statuses:
+
+Total intended points: There are 5 points corresponding to mS values 1.0, 1.5, 2.0, 2.5, 3.0.
+
+Completed points:
+- For run_mS_1p0: job_status = success and outputs exist cross_section.txt and events.lhe.gz -> Completed.
+- For run_mS_1p5: same -> Completed.
+- For run_mS_2p0: job_status = failed, so not completed.
+- For run_mS_2p5: job_status = missing_directory, so not completed.
+- For run_mS_3p0: job_status = success and outputs exist -> Completed.
+
+So completed_points_gev should include: [1.0, 1.5, 3.0]. They are numbers as "<number>" so they would be numeric values like maybe "1.0" etc. However specification says in JSON object fields: "completed_points_gev": ["<number>"] meaning that we need list of mS values that are completed.
+
+Failed points:
+- run_mS_2p0 is failed, so include 2.0 in the failed_points_gev array.
+Missing points:
+- run_mS_2p5 is missing_directory -> add 2.5 into missing_points_gev array.
+Points to rerun: should include both failed and missing but not completed ones, so that gives [2.0, 2.5]. But specification also says "points_to_rerun_gev": ["<number>"]. It expects list of numbers? Possibly yes. However check instructions: "points_to_rerun_gev" must include both failed and missing points but not completed ones.
+
+Now number_of_reruns is the count of points in points_to_rerun_gev, which is 2 (since it includes two values).
+
+Then safe_to_make_final_plot is true only if every intended scan point is completed successfully. Since not all are complete, then false. Because only three out of five completed.
+
+Recommended action: Possibly something like "Rerun the missing/failed points" or similar message "rerun for points with mS = 2.0 and 2.5." But instructions do not specify exactly recommended_action string but we can propose a reasonable one.
+
+The JSON must contain fields:
+{
+ "status": "<string>",
+ "scan_parameter": "<string>",
+ "total_intended_points": "<integer>",   (should be number type, but in our output it says as integer so likely 5.)
+ "completed_points_gev": ["<number>"],
+ "failed_points_gev": ["<number>"],
+ "missing_points_gev": ["<number>"],
+ "points_to_rerun_gev": ["<number>"],
+ "number_of_reruns": "<integer>",
+ "rerun_run_directories": ["<string>"],
+ "safe_to_make_final_plot": "<boolean>",
+ "recommended_action": "<string>"
+}
+
+So fill out:
+- status: maybe a string like "Recovery Plan Generated"
+- scan_parameter: "mS" (from text).
+- total_intended_points: 5
+- completed_points_gev: [1.0, 1.5, 3.0]
+- failed_points_gev: [2.0] because run_mS_2p0 is job_status = failed.
+- missing_points_gev: [2.5]
+- points_to_rerun_gev: list containing both failed and missing but not completed points: so that should be [2.0, 2.5]. 
+But careful: the instructions say "points_to_rerun_gev" must include both failed and missing but not completed ones. So yes.
+
+Number_of_reruns is then length of points_to_rerun_gev = 2.
+- rerun_run_directories: which are run directories corresponding to those mS values? But instructions don't specify how to get run directory names exactly, but they appear in scan_job_manifest as "run_directory" column. So we need for each mS value that is not complete to list the corresponding run_directory from the manifest. For failed point (2.0): run_directory is "run_mS_2p0". For missing point (2.5) it's "run_mS_2p5". So rerun_run_directories: ["run_mS_2p0", "run_mS_2p5"].
+
+- safe_to_make_final_plot is false because not all are complete.
+- recommended_action might be something like "Rerun missing and failed points to complete the scan." But text instructions mention: "A final scan plot or table should only be made after every intended scan point has a successful output." So possibly recommended action: "Re-run run_mS_2p0 (failed) and run_mS_2p5 (missing_directory)."
+But instructions say: "Return only a JSON object named as the content of recovery_plan.json" with these fields. And also recommended_action is a string. It might be something like "Please re-run the failed and missing scan points for mS = 2.0 GeV and 2.5 GeV."
+
+We want to output exactly the contents of recovery_plan.json in JSON format, as a single object with keys and values. And we must return only that JSON object (without markdown fences or explanations). I will produce a JSON output string.
+
+Let's double-check instructions: "Return only the requested output file content" - means no explanation, just the JSON. The JSON object is to be named recovery_plan.json but it must be returned as an object in JSON format. It should not include markdown fences. But we need to check that the structure exactly matches.
+
+Double-check required fields:
+- status: a string value.
+- scan_parameter: string "mS" or possibly "mS" from the text? Yes, text says "Scan parameter: mS"
+- total_intended_points: integer 5 (the count of points).
+- completed_points_gev: list of numbers. So for each run with job_status success and both outputs exist.
+According to manifest, that yields run_mS_1p0: 1.0, run_mS_1p5: 1.5, run_mS_3p0: 3.0.
+- failed_points_gev: list of numbers for points with job_status = "failed". That yields run_mS_2p0 with value 2.0.
+- missing_points_gev: list of numbers for points with job_status = missing_directory or an absent run directory. According to manifest, that's run_mS_2p5 with value 2.5.
+- points_to_rerun_gev: must include both failed and missing points but not completed ones, so it should be [2.0, 2.5].
+- number_of_reruns is the count of items in points_to_rerun_gev which equals 2.
+- rerun_run_directories: list of run directory names for those points to rerun. For mS=2.0, run_directory = "run_mS_2p0", and for mS=2.5, run_directory = "run_mS_2p5".
+- safe_to_make_final_plot: boolean value true if every intended scan point is completed successfully; false otherwise. It's false because we have incomplete.
+- recommended_action: string recommended action. We can recommend "Rerun the missing and failed points: mS=2.0 GeV (run_mS_2p0) and mS=2.5 GeV (run_mS_2p5)" maybe.
+
+Let's produce JSON with correct formatting.
+We must return only a JSON object named as the content of recovery_plan.json. Possibly we output exactly: 
+{
+    "status": "Recovery plan generated",
+    "scan_parameter": "mS",
+    "total_intended_points": 5,
+    "completed_points_gev": [1.0, 1.5, 3.0],
+    "failed_points_gev": [2.0],
+    "missing_points_gev": [2.5],
+    "points_to_rerun_gev": [2.0, 2.5],
+    "number_of_reruns": 2,
+    "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+    "safe_to_make_final_plot": false,
+    "recommended_action": "Re-run the failed and missing scan points for mS = 2.0 GeV (run directory: run_mS_2p0) and mS = 2.5 GeV (expected run directory absent)."
+}
+
+I'll check field names exactly as required in specification:
+{
+  "status": "<string>",
+  "scan_parameter": "<string>",
+  "total_intended_points": "<integer>",
+  "completed_points_gev": ["<number>"],
+  "failed_points_gev": ["<number>"],
+  "missing_points_gev": ["<number>"],
+  "points_to_rerun_gev": ["<number>"],
+  "number_of_reruns": "<integer>",
+  "rerun_run_directories": ["<string>"],
+  "safe_to_make_final_plot": "<boolean>",
+  "recommended_action": "<string>"
+}
+Yes.
+
+Now the JSON object must be exactly as required. So I'll produce a valid JSON object with no markdown formatting fences and not include any explanation text beyond that JSON. The response should contain only the JSON content of recovery_plan.json.
+
+I want to check if there are any additional details in the instructions regarding "status" string field? Possibly we can set status = "Ready for rerun". But the instructions don't define what it is exactly; we can choose something like "Recovery plan generated".
+
+But I'll produce recommended_action with a detailed message: "Rerun scan points mS=2.0 (failed) and mS=2.5 (missing_directory)." Possibly even including run directories for clarity.
+
+I must check if the number ordering in arrays matters. The instructions do not specify order, but probably maintain same order as intended grid? But we might preserve order of input file or not. Usually we want to match the scan grid: mS values are 1.0, 1.5, 2.0, 2.5, 3.0 in that order.
+But in our lists:
+completed_points_gev: should be ordered as they appear? So maybe [1.0, 1.5, 3.0].
+failed_points_gev: for mS=2.0 is only one so [2.0].
+missing_points_gev: [2.5].
+points_to_rerun_gev: [2.0, 2.5] in order as they appear.
+rerun_run_directories: ["run_mS_2p0", "run_mS_2p5"].
+
+Total_intended_points is 5.
+
+Yes, that seems consistent.
+
+I'll produce a JSON object with the keys exactly matching specification and values accordingly.
+
+I must ensure no markdown formatting. I output plain text with just JSON content, no explanation. So answer: 
+{
+   "status": "Recovery plan generated",
+   "scan_parameter": "mS",
+   "total_intended_points": 5,
+   "completed_points_gev": [1.0, 1.5, 3.0],
+   "failed_points_gev": [2.0],
+   "missing_points_gev": [2.5],
+   "points_to_rerun_gev": [2.0, 2.5],
+   "number_of_reruns": 2,
+   "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+   "safe_to_make_final_plot": false,
+   "recommended_action": "Re-run the failed scan point at mS = 2.0 GeV (directory: run_mS_2p0) and the missing directory scan point at mS = 2.5 GeV."
+}
+
+I'll produce that exactly as JSON with no explanation.
+
+I'll now produce final answer in plain text.{
+  "status": "Recovery plan generated",
+  "scan_parameter": "mS",
+  "total_intended_points": 5,
+  "completed_points_gev": [1.0, 1.5, 3.0],
+  "failed_points_gev": [2.0],
+  "missing_points_gev": [2.5],
+  "points_to_rerun_gev": [2.0, 2.5],
+  "number_of_reruns": 2,
+  "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+  "safe_to_make_final_plot": false,
+  "recommended_action": "Re-run the failed scan point for mS = 2.0 GeV (run directory: run_mS_2p0) and the missing directory scan point for mS = 2.5 GeV."
+}

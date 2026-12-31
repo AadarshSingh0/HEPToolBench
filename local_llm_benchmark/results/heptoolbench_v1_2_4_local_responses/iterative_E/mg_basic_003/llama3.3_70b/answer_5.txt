@@ -1,0 +1,14 @@
+```text
+#****************************************************************************************************
+#                                         proc_card.dat
+#****************************************************************************************************
+#
+# Please do check/modify the run_card.dat settings before launching the generation
+# of events: https://cp3.irmp.ucl.ac.be/projects/madgraph/wiki/RunCard
+#
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j QCD=1
+output HJ -f
+```

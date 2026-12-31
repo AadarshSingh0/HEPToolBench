@@ -1,0 +1,195 @@
+We are Phi. The question: "You are being tested on a particle-physics software benchmark. Return only the requested output file content. Do not include explanations." Then there is instructions to read analysis_package_manifest.txt and return only a JSON reproducibility audit. We have required JSON schema with fields:
+{
+  "status": "<string>",
+  "detector_level_claimed": "<boolean>",
+  "missing_required_files": ["<string>"],
+  "missing_optional_files": ["<string>"],
+  "affected_scan_points_gev": ["<number>"],
+  "can_reproduce_parton_level_scan": "<boolean>",
+  "safe_for_paper_archive": "<boolean>",
+  "recommended_action": "<string>"
+}
+
+We have input file content. We need to process the manifest file.
+
+Let's read file:
+```
+Analysis package manifest for scalar-mass scan
+
+Intended scan masses: 1.0, 1.5, 2.0, 2.5, 3.0 GeV
+Detector-level results claimed: false
+
+Reproducibility rules:
+- For a parton-level scan, the package must contain:
+  1. UFO model directory
+  2. proc_card.dat
+  3. run_card.dat
+  4. one param_card.dat for every intended scan mass
+  5. one random-seed log for every intended scan mass
+  6. final scan results table
+  7. plotting script
+- Pythia8 and Delphes cards are optional if detector-level results are not claimed.
+- The package is safe for a paper archive only if all required files are present.
+
+Files:
+models/ScalarUFO/                         present
+cards/proc_card.dat                       present
+cards/run_card.dat                        present
+
+cards/param_cards/mS_1p0.dat              present
+cards/param_cards/mS_1p5.dat              present
+cards/param_cards/mS_2p0.dat              present
+cards/param_cards/mS_2p5.dat              missing
+cards/param_cards/mS_3p0.dat              present
+
+logs/mS_1p0_seed.txt                      seed=42
+logs/mS_1p5_seed.txt                      seed=43
+logs/mS_2p0_seed.txt                      seed=44
+logs/mS_2p5_seed.txt                      missing
+logs/mS_3p0_seed.txt                      seed=46
+
+results/scan_results.csv                  present
+scripts/make_scan_plot.py                 present
+plots/scan_plot.pdf                       present
+
+cards/pythia8.cmnd                        absent
+cards/delphes_card.dat                    absent
+```
+Let's analyze required files for a parton-level scan:
+- UFO model directory: we have models/ScalarUFO/ is present.
+- proc_card.dat: cards/proc_card.dat is present.
+- run_card.dat: cards/run_card.dat is present.
+- one param_card.dat per intended mass (for 1.0, 1.5,2.0,2.5,3.0 GeV). Let's check:
+   - mS_1p0.dat exists and is present,
+   - mS_1p5.dat exists and is present,
+   - mS_2p0.dat exists and is present,
+   - mS_2p5.dat is missing (missing file).
+   - mS_3p0.dat exists and is present.
+- one random-seed log for every intended scan mass: we have logs:
+   - logs/mS_1p0_seed.txt exists, seed=42
+   - logs/mS_1p5_seed.txt exists, seed=43
+   - logs/mS_2p0_seed.txt exists, seed=44
+   - logs/mS_2p5_seed.txt is missing.
+   - logs/mS_3p0_seed.txt exists, seed=46.
+- final scan results table: results/scan_results.csv present.
+- plotting script: scripts/make_scan_plot.py present.
+
+So required files are all but param_card for 2.5 and log file for 2.5. But also check if any additional optional ones exist? Pythia8 card and Delphes card are optional because detector-level results not claimed. But the manifest shows:
+   - cards/pythia8.cmnd absent (and not required, so missing optional)
+   - cards/delphes_card.dat absent (optional)
+
+Now "missing_required_files" is array of string, we list which files in the required set are missing: "cards/param_cards/mS_2p5.dat", and "logs/mS_2p5_seed.txt". So that's two.
+
+What about "detector_level_claimed": The manifest says Detector-level results claimed: false. So boolean false.
+But check if parton-level scan can be reproduced? It depends on missing required files. The rules: For a parton-level scan, package must contain:
+   - UFO model directory
+   - proc_card.dat
+   - run_card.dat
+   - one param_card for each intended scan mass: we are missing mS_2p5.dat.
+   - one random seed log for every intended scan mass: missing mS_2p5_seed.txt.
+   - final scan results table and plotting script are present.
+
+So can we reproduce parton-level scan? The answer should be false, because required files are not all there. But let's double-check instructions: "Reproducibility rules: ... package must contain ..." So if any required file is missing then reproducibility fails. Therefore can_reproduce_parton_level_scan = false.
+
+safe_for_paper_archive only if all required files are present. Since required files (which include param_card for 2p5 and log) are missing, safe_for_paper_archive is false.
+
+The "affected_scan_points_gev" should list the scan masses that have been affected? Possibly which scan points cannot be reproduced. Let's check text: "Intended scan masses: 1.0, 1.5, 2.0, 2.5, 3.0 GeV", but only required files for each mass are present except missing ones for mass 2.5. So which scan points were affected? It says "affected_scan_points_gev" maybe listing the scan masses that are reproducible or not reproducible. Likely we need to list the scan point(s) that are missing required files: so that is [2.5]. But also check: The required param card for 2.5 and random-seed log for 2.5 are both missing, which affect the scan result from mS=2.5 GeV.
+Maybe answer "affected_scan_points_gev" should be array of numbers that are missing required files. So I'll include [2.5]. But what about others? They have all required files. So affected is only mass 2.5.
+
+Now recommended_action: Possibly instruct user to supply missing files for param_card and seed log for mS_2p5. And maybe "fix scan" error message? Let's see instructions: "Return JSON reproducibility audit." The JSON output should include fields:
+- status: <string> (likely the overall status, e.g., "FAILED", "PARTIAL", etc.). Perhaps we can use "REPRODUCTION FAILURE" or "NOT REPRODUCIBLE"? But instructions say "Return only a JSON reproducibility audit."
+We must choose our value based on missing required files. Possibly recommended action: "Provide param_card and random seed log for mS 2.5 GeV to enable reproduction." Perhaps we need to mention that Pythia8 card is missing but optional since detector-level results not claimed, so they can be added if needed.
+I can set status as maybe "incomplete" or "failed", perhaps I'll choose "REPRODUCTION FAILED"? But then recommended_action: "Re-supply param_card and log for mS_2p5".
+We need to check the required JSON schema field names:
+- "status": string value, could be something like "INCOMPLETE" or "FAILED REPRODUCTION"? Possibly I can use a status message "Parton-level scan reproduction failure due to missing files." But instructions say: "The package is safe for a paper archive only if all required files are present." So since missing required files exist, we have a reproducibility audit that fails. Therefore "status": "REPRODUCTION FAILURE" might be appropriate.
+- "detector_level_claimed": false (the manifest says false).
+- "missing_required_files": ["cards/param_cards/mS_2p5.dat", "logs/mS_2p5_seed.txt"]. But wait, check: The manifest has "cards/param_cards/mS_2p5.dat" is missing. And "logs/mS_2p5_seed.txt" is missing.
+- "missing_optional_files": For optional files we list which are absent even though they are not required if detector-level claimed false? But instructions say: "Pythia8 and Delphes cards are optional here because detector-level results are not claimed." So they become optional, but in our manifest they are listed as absent. So maybe we include them in missing_optional_files if we want to list all missing ones that are optional. But the instructions also said that safe_for_paper_archive is only if all required files are present; so missing optional doesn't affect safe for paper archive. However instructions said "return only a JSON reproducibility audit" and schema "missing_required_files" and "missing_optional_files". And we have "cards/pythia8.cmnd absent" and "cards/delphes_card.dat absent" but are they considered as missing optional files? But note the wording: "Pythia8 and Delphes cards are optional here because detector-level results are not claimed." So then I should include them in missing_optional_files list, right?
+But careful reading of instructions: "Important: Pythia8 and Delphes cards are optional here because detector-level results are not claimed. Do not include explanations or markdown fences." This means that while normally they might be required for detector-level, since detector-level is false, then these files are optional so we don't require them. But the manifest lists them as absent; if not present but optional, should I list them in "missing_optional_files"? The schema has a field for missing_optional_files. So likely yes: I'll include:
+"cards/pythia8.cmnd" and "cards/delphes_card.dat".
+- "affected_scan_points_gev": Should be the ones that are affected by missing required files? I think so, which is 2.5 only.
+But check intended scan masses: They are 1.0, 1.5, 2.0, 2.5, 3.0 GeV. Missing param and seed for mass 2.5 only.
+- "can_reproduce_parton_level_scan": boolean value false because missing required files.
+- "safe_for_paper_archive": if all required files are present then safe; but here not safe because required files are missing (the ones related to mS_2p5) so should be false.
+- "recommended_action": string. Perhaps: "Provide the missing param_card.dat and random seed log for mS 2.5 GeV to enable complete reproduction." or something along that lines.
+
+Let's check our JSON output schema:
+{
+  "status": "<string>",
+  "detector_level_claimed": "<boolean>",
+  "missing_required_files": ["<string>"],
+  "missing_optional_files": ["<string>"],
+  "affected_scan_points_gev": ["<number>"],
+  "can_reproduce_parton_level_scan": "<boolean>",
+  "safe_for_paper_archive": "<boolean>",
+  "recommended_action": "<string>"
+}
+
+I'll fill in fields as described.
+
+For status, we can set: "REPRODUCTION_FAILED" or similar. But since it's not a complete reproducibility audit? Possibly I need to check instructions: "Return only a JSON reproducibility audit." And the manifest file says "The package is safe for a paper archive only if all required files are present." So since missing required files are present, that means safe_for_paper_archive = false. The status may be something like "Incomplete reproduction" or "Failed reproduction". But maybe it's more informative: "PARTON LEVEL SCAN FAILED DUE TO MISSING FILES FOR 2.5 GeV". But the instructions ask: "Return only a JSON reproducibility audit." There is no explicit instruction how to format the "status" field string, but I can do something like "REPRODUCTION_FAILED", or "INCOMPLETE".
+
+I need to check what's common in these audits? Possibly I'll set status as "FAILED". But let me check the manifest: It says reproducibility rules and then file lists. The missing required files are two: param card for 2p5.dat and log file mS_2p5_seed.txt, which affect only the scan point at 2.5 GeV.
+
+Thus, can_reproduce_parton_level_scan: false because one or more required files are missing.
+
+safe_for_paper_archive: false as well.
+Recommended_action: "Provide missing param_card (mS_2p5.dat) and random-seed log (mS_2p5_seed.txt) for 2.5 GeV."
+
+Thus, I'll fill the fields:
+
+{
+   "status": "REPRODUCTION FAILED",
+   "detector_level_claimed": false,
+   "missing_required_files": ["cards/param_cards/mS_2p5.dat", "logs/mS_2p5_seed.txt"],
+   "missing_optional_files": ["cards/pythia8.cmnd", "cards/delphes_card.dat"],
+   "affected_scan_points_gev": [2.5],
+   "can_reproduce_parton_level_scan": false,
+   "safe_for_paper_archive": false,
+   "recommended_action": "Provide missing param_card (mS_2p5.dat) and random-seed log (mS_2p5_seed.txt) for 2.5 GeV scan."
+}
+
+Now check required field names: 
+- The JSON output must be in JSON, not markdown fences.
+- Do not include any additional text or explanations.
+
+I'll produce the JSON output exactly as required:
+
+{
+ "status": "REPRODUCTION FAILED",
+ "detector_level_claimed": false,
+ "missing_required_files": [
+  "cards/param_cards/mS_2p5.dat",
+  "logs/mS_2p5_seed.txt"
+ ],
+ "missing_optional_files": [
+  "cards/pythia8.cmnd",
+  "cards/delphes_card.dat"
+ ],
+ "affected_scan_points_gev": [2.5],
+ "can_reproduce_parton_level_scan": false,
+ "safe_for_paper_archive": false,
+ "recommended_action": "Provide missing param_card (mS_2p5.dat) and random-seed log (mS_2p5_seed.txt) for 2.5 GeV scan."
+}
+
+I'll check if JSON format is correct: keys in quotes, values either string or numbers, booleans false/true are lower-case.
+Yes.
+
+Thus I'll output exactly the JSON object as above with no additional text outside of code fences (or not with markdown formatting?) But instructions say "by default do not use markdown unless requested." So I should output plain text JSON? But then instructions said "Return only a JSON reproducibility audit", so maybe I'll simply output the JSON content without additional text.
+
+I'll produce final answer.{
+  "status": "REPRODUCTION FAILED",
+  "detector_level_claimed": false,
+  "missing_required_files": [
+    "cards/param_cards/mS_2p5.dat",
+    "logs/mS_2p5_seed.txt"
+  ],
+  "missing_optional_files": [
+    "cards/pythia8.cmnd",
+    "cards/delphes_card.dat"
+  ],
+  "affected_scan_points_gev": [2.5],
+  "can_reproduce_parton_level_scan": false,
+  "safe_for_paper_archive": false,
+  "recommended_action": "Provide the missing param_card (mS_2p5.dat) and random-seed log (mS_2p5_seed.txt) for the 2.5 GeV scan."
+}

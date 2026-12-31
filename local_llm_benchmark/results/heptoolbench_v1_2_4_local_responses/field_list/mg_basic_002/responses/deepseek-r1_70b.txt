@@ -1,0 +1,23 @@
+```text
+# Process definition
+p p > t t~ 
+
+# Model
+model = sm
+
+# Initial state
+# p = proton
+# p = proton
+# t = top quark
+# t~ = top antiquark
+# (Note: The initial and final state particles are defined in the process line above)
+
+# Beam energy
+# 6500 GeV per beam (13 TeV center-of-mass energy)
+beam = 6500
+
+# Output settings
+output TTbar
+# Number of events
+10000
+```

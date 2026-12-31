@@ -1,0 +1,7 @@
+from sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+add p p > h j
+set beam_energy 6500
+set output_directory HJ
+set nevents 10000

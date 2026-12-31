@@ -1,0 +1,1 @@
+{ "error_type": "SyntaxError", "faulty_lines": ["p p > e+ e-", "set beam1 6500"], "corrected_lines": ["generate p p > e+ e-, m_on_shell=True", "set ebeam1 6500 GeV"], "output_dir": "DY_ee", "reason": "\"generate\" and valid energy commands are required for the Drell-Yan process" }

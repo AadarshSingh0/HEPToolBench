@@ -1,0 +1,19 @@
+```proc_card.dat
+import model SM
+
+#
+# Define t~ for convenience
+define t~ = t conjugate
+
+#
+# Define the process
+p p > t t~
+
+#
+# Set the interaction scale.
+3000.0 = scale
+
+#
+# Turn on the generation of events
+generate p p > t t~
+```

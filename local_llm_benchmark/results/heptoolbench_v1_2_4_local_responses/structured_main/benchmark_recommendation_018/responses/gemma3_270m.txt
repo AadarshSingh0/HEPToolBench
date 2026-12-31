@@ -1,0 +1,12 @@
+```json
+{
+  "status": "success",
+  "scan_parameter": "mS",
+  "safe_to_make_final_plot": false,
+  "total_points": 12.40,
+  "successful_points": 0.40,
+  "failed_points": 0.30,
+  "missing_points": 0.20,
+  "usable_masses_gev": ["mS_1p0", "mS_1p5", "mS_2p0", "mS_2p5"]
+}
+```

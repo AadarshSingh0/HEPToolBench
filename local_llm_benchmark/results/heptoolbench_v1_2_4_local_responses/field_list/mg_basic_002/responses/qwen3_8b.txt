@@ -1,0 +1,5 @@
+model sm
+process p p > t t~
+beamEnergy 6500
+output TTbar
+events 10000

@@ -1,0 +1,36 @@
+```text
+value = nevents
+value = iseed
+value = lpp1
+value = lpp2
+value = ebeam1
+value = ebeam2
+value = pdlabel
+value = lhaid
+value = fixed_ren_scale
+value = fixed_fac_scale
+value = scale
+value = dsqrt_q2fact1
+value = dsqrt_q2fact2
+value = nhel
+value = sde_strategy
+value = custom_fcts
+value = dsqrt_shat
+value = ptl
+value = ptlmax
+value = drll
+value = etal
+value = etalmin
+value = mmll
+value = mmnl
+value = ptllmin
+value = ptllmax
+value = maxjetflavor
+value = use_syst
+value = systematics_program
+value = shower
+value = detector
+value = analysis
+value = madspin
+value = reweight
+```

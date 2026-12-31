@@ -1,0 +1,7 @@
+{
+  "error_type": "Missing process command",
+  "faulty_lines": ["p p > e+ e-", ],
+  "corrected_lines": ["generate p p > e+ e-", "set ebeam1 6500 MeV", "set ebeam2 6500 MeV"],
+  "output_dir": "DY_ee",
+  "reason": "Added correct process command and set beam energy commands."
+}

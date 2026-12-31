@@ -1,0 +1,14 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j QCD=4 QED=0
+
+output HJ
+
+launch HJ
+```
+
+**Explanation:**
+
+- The issue was that the coupling orders for QCD and QED were not specified, leading to no diagrams being generated. By specifying `QCD=4` and `QED=0`, we ensure that the process considers the appropriate coupling orders to generate diagrams.

@@ -1,0 +1,13 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Fill the process line below.
+p p > e+ e-
+
+output DY_ee
+generate 10000
+launch
+
+# Fill the beam energies below for 13 TeV pp collisions.
+beam p = 6500
+beam p = 6500

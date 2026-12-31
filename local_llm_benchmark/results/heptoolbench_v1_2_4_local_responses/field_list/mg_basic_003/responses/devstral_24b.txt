@@ -1,0 +1,11 @@
+```text
+import model sm
+generate p p > h j
+output HJ
+launch
+set nevents 10000
+set lpp 1
+set lpp 6500
+set lpp 6500
+run
+```

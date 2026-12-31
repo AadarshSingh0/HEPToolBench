@@ -1,0 +1,17 @@
+```json
+{
+  "error_type": "syntax_and_process_definition",
+  "faulty_lines": [
+    "define p = g u c d s u~ c~ d~ s~",
+    "process p p -> h jet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "set ebeam1 = 6500",
+    "set ebeam2 = 6500",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "\"define\" is invalid; process must use 'generate' with multiparticle label 'j'; beam commands require 'ebeam1/ebeam2'"
+}
+```

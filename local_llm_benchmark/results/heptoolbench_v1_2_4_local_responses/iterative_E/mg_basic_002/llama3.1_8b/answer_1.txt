@@ -1,0 +1,11 @@
+```
+define t t~ = t t~
+define t~ t = t~ t~
+process = p p > t t~
+beam p p = 6500. 6500.
+output = 13.
+
+partons = t t~
+```
+
+Note: This is a minimal MadGraph process card for inclusive top-pair production.

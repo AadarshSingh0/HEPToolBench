@@ -1,0 +1,13 @@
+{
+  "error_type": "invalid_commands",
+  "faulty_lines": ["p p > e+ e-", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": [
+    "generate p p > e+ e-", 
+    "output DY_ee",
+    "launch",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "Replaced invalid process syntax and non-existent beam commands with standard MadGraph generate, output, launch, set ebeam1, and set ebeam2 directives for correct Drell-Yan simulation at 6.5 TeV per beam."
+}

@@ -1,0 +1,11 @@
+import model sm
+generate p p > t t~ [QCD]
+output TTbar
+launch
+10000 events
+6500.0 GeV
+6500.0 GeV
+set ebeam1 6500.0
+set ebeam2 6500.0
+done
+```

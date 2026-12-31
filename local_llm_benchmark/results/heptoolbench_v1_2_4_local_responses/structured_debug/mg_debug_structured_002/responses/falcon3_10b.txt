@@ -1,0 +1,9 @@
+```json
+{
+ "error_type": "Syntax",
+ "faulty_lines": ["p p > t tbar"],
+ "corrected_lines": ["generate p p > t t~"],
+ "output_dir": "TTbar",
+ "reason": "Invalid process syntax, corrected to use MadGraph standard"
+}
+```

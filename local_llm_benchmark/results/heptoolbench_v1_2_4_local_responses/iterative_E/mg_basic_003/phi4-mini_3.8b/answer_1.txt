@@ -1,0 +1,6 @@
+```text
+define p = g u u~ c c~ d d~ s s~ b b~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > h j
+```

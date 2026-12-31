@@ -1,0 +1,15 @@
+```text
+import model sm
+
+import p = g u c d s u~ c~ d~ s~
+
+import j = g u c c~ d s~ d~ s~
+
+generate p p > h j
+
+set beamenergy = 6500.
+
+output HJ
+
+events 10000
+```

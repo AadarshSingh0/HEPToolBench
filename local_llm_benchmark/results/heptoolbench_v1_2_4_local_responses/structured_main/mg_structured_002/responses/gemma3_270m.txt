@@ -1,0 +1,10 @@
+```json
+{
+  "model": "m1",
+  "initial_state": ["p"],
+  "final_state": ["p"],
+  "beam_energy_gev": 13,
+  "output_dir": "output_dir",
+  "nevents": 10000
+}
+```

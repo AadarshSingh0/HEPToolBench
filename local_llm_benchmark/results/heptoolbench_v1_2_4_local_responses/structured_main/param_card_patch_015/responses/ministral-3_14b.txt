@@ -1,0 +1,41 @@
+```json
+{
+  "status": "success",
+  "file_to_modify": "param_card.dat",
+  "scan_point_label": "S_3p5GeV_gS0p1",
+  "updates": [
+    {
+      "block": "MASS",
+      "identifier": null,
+      "parameter": "9000001",
+      "old_value": 1.0,
+      "new_value": 3.5,
+      "unit": "GeV"
+    },
+    {
+      "block": "COUPLINGS",
+      "identifier": "1",
+      "parameter": null,
+      "old_value": 0.05,
+      "new_value": 0.1,
+      "unit": null
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY",
+      "identifier": "9000001",
+      "parameter": null,
+      "value": 0.001,
+      "reason": "width_S not modified per request"
+    },
+    {
+      "block": "MASS",
+      "identifier": null,
+      "parameter": "25",
+      "value": 125.0,
+      "reason": "SM Higgs mass unchanged (reference)"
+    }
+  ]
+}
+```

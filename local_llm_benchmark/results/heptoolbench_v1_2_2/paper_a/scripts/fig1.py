@@ -60,7 +60,7 @@ ax.set_xlabel('Score on the 28-task main suite')
 ax.grid(axis='x',alpha=0.22,lw=0.6); ax.tick_params(axis='y',length=0)
 ax.spines['left'].set_visible(False)
 
-h=[Line2D([],[],marker='D',ls='none',ms=5,mfc='white',mec='black',label='Strict pass fraction'),
+h=[Line2D([],[],marker='D',ls='none',ms=5,mfc='white',mec='black',label='Pass fraction'),
    Line2D([],[],marker='s',ls='none',ms=5,mfc='white',mec='black',label='Mean scorer score'),
     Line2D([],[],marker='o',ls='none',ms=5,mfc='none',mec='black',label=r'$<50$B total params'),
     Line2D([],[],marker='^',ls='none',ms=5,mfc='none',mec='black',label=r'$\geq50$B total params'),

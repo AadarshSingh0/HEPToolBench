@@ -1,0 +1,18 @@
+import model sm
+
+generate p p > t t~ [QCD]
+
+a = all = t > w+ b @1
+a = all = t~ > w- b~ @2
+a = all = w+ > l+ vl @3
+a = all = w- > l- vl~ @4
+
+cut = -1
+ptl = 10
+etal = 2.5
+drll = 0.4
+mmll = 0
+mmnl = 0
+ptllmin = 0
+
+output = madevent

@@ -1,0 +1,13 @@
+```text
+import model sm
+generate p p > t t~
+output TTbar
+launch -1
+set run_card lpp1 6500
+set run_card lpp2 6500
+set run_card iew 1
+set run_card cuts 1
+set run_card n_events 10000
+set run_card seed 0
+set run_card iseed 0
+```

@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Requires improvement",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09,
+  "dominant_signal_loss_fraction": 0.91,
+  "s_over_sqrt_b": 4.38,
+  "statistically_usable": false,
+  "recommended_action": "Relax cuts or increase dataset size to meet the minimum signal yield requirement (>= 100 events)."
+}
+```

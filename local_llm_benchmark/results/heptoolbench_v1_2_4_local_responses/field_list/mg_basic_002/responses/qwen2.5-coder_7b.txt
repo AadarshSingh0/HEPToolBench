@@ -1,0 +1,10 @@
+```plaintext
+model SM
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define t = d u~
+define t~ = s c~
+p p > t t~
+output TTbar
+events 10000
+```

@@ -1,0 +1,11 @@
+```text
+import model sm
+import model susy
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+
+output HJ
+
+launch HJ
+```

@@ -1,0 +1,18 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes -f
+set nevents 10000
+set iseed 42
+set ebeam1 6500
+set ebeam2 6500
+set lpp1 1
+set lpp2 1
+set pdlabel nn23lo1
+set lhaid 230000
+set shower pythia8
+set detector delphes
+set madspin off
+launch TTbar_P8_Delphes
+```

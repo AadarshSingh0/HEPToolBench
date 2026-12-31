@@ -1,0 +1,9 @@
+```text
+model: SM
+particles: u c d s u~ c~ d~ s~ j
+initial: g~ g~ u u~ c c~ d d~ s s~ j j
+final: H J
+beamenergies: 6500 6500
+directory: HJ
+events: 10000
+```

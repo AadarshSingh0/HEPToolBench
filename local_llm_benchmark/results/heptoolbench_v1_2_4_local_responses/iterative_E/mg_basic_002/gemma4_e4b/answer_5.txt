@@ -1,0 +1,72 @@
+```text
+#*********************************************************************
+#                       MadGraph5_aMC@NLO                            *
+#                                                                    *
+#                     run_card.dat MadEvent                          *
+#                                                                    *
+#*********************************************************************
+  tag_1     = ttbar_13TeV
+  10000 = nevents
+  0   = iseed
+
+     1        = lpp1
+     1        = lpp2
+     6500.0     = ebeam1
+     6500.0     = ebeam2
+
+     nn23lo1    = pdlabel
+     230000    = lhaid
+
+ False = fixed_ren_scale
+     False = fixed_fac_scale
+ 91.188  = scale
+ 91.188  = dsqrt_q2fact1
+ 91.188  = dsqrt_q2fact2
+ -1 = dynamical_scale_choice
+ 1.0  = scalefact
+
+  False     = gridpack
+  -1.0 = time_of_flight
+  average =  event_norm
+
+   0  = nhel
+   1  = sde_strategy
+
+  = custom_fcts
+  0.0  = dsqrt_shat
+15.0  = bwcutoff
+
+ 10.0  = ptl
+ -1.0  = ptlmax
+ {} = pt_min_pdg
+ {} = pt_max_pdg
+
+ 2.5  = etal
+ 0.0  = etalmin
+ {} = eta_min_pdg
+ {} = eta_max_pdg
+
+ 0.4 = drll
+ -1.0  = drllmax
+
+ 0.0   = mmll
+ -1.0  = mmllmax
+ {} = mxx_min_pdg
+ 0.0   = mmnl
+ -1.0  = mmnlmax
+
+ 0.0   = ptllmin
+ -1.0  = ptllmax
+
+ 0.0  = xptl
+ 0.0   = ptl1min
+ 0.0   = ptl2min
+ -1.0  = ptl1max
+ -1.0  = ptl2max
+
+ 4 = maxjetflavor
+
+   True  = use_syst
+systematics = systematics_program
+['--mur=0.5,1,2', '--muf=0.5,1,2', '--pdf=errorset'] = systematics_arguments
+```

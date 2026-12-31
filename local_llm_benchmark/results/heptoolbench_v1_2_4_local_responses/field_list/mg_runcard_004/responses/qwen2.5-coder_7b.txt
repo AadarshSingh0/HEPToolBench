@@ -1,0 +1,8 @@
+```text
+number_of_events = 10000
+random_seed = 42
+beam1能量 = 6500
+beam2能量 = 6500
+emin = 20
+etamax = 2.5
+```

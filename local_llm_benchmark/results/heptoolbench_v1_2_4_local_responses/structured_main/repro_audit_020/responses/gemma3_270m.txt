@@ -1,0 +1,12 @@
+```json
+{
+  "status": "Reproducibility audit",
+  "detector_level_claimed": false,
+  "missing_required_files": ["models/ScalarUFO/"],
+  "missing_optional_files": ["cards/proc_card.dat", "cards/run_card.dat", "cards/param_cards/mS_1p0.dat", "cards/param_cards/mS_1p5.dat", "cards/param_cards/mS_2p0.dat", "cards/param_cards/mS_2p5.dat"],
+  "affected_scan_points_gev": ["<number>"],
+  "can_reproduce_parton_level_scan": false,
+  "safe_for_paper_archive": false,
+  "recommended_action": "Implement a risk assessment and mitigation plan for the ScalarUFO model."
+}
+```

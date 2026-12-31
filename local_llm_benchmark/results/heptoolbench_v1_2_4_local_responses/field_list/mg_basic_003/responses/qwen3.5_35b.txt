@@ -1,0 +1,8 @@
+import model sm
+generate p p > h j
+add process p p > h / g j
+output HJ
+set ebeam1 6500
+set ebeam2 6500
+set nevents 10000
+launch

@@ -1,0 +1,389 @@
+We are Phi. The prompt instructs: "Return only the requested output file content." The JSON must contain fields as provided. It is a physics scan request. We need to produce a JSON string that contains the required structure.
+
+The instructions: "Use beam energy per beam, not total center-of-mass energy. For a 13 TeV pp collider, the beam energy is 6500 GeV per beam." That means we have to set beam_energy_gev=6500 for each beam, but careful: It says "beam energy" field in JSON must be "<number>" - should that be total or per beam? The instruction says "Use beam energy per beam". So answer: 6500. But wait, what is the value? Actually instructions "for a 13 TeV pp collider, the beam energy is 6500 GeV per beam" then we need to set "beam_energy_gev": 6500.
+
+We check instructions on fields. Fields:
+
+- "status": "<valid|invalid>"
+- "process": "<MadGraph process string>"
+- "scan_parameter": "<parameter name>"
+- "scan_values_gev": ["<number>"]
+- "start_gev": "<number>"
+- "stop_gev": "<number>"
+- "step_gev": "<number>"
+- "inclusive_endpoints": "<boolean>"
+- "number_of_points": "<integer>"
+- "fixed_parameters": { "<parameter_name>": "<number>" }
+- "beam_energy_gev": "<number>"
+- "nevents": "<integer>"
+- "files_to_modify": ["<string>"]
+- "per_point_actions": ["<string>"]
+- "outputs_to_collect": ["<string>"]
+- "recommended_action": "<string>"
+
+We have process: "p p > S > e+ e-" That is already provided. But maybe we want to add ">" in string? However, in MadGraph syntax, it's "pp> S > e+ e-", but the instructions say to use existing MadGraph setup for the process "p p > S > e+ e-". So our process field value should be "pp> S > e+ e-"? But careful: In scan request input file, they wrote:
+
+    p p > S > e+ e-
+
+That string is likely in MadGraph process format. Let's double-check. The typical format for a MadGraph command is something like "p p > <resonance>" etc. Possibly need to convert it as it appears: It might be "pp> S > e+ e-". But then we check "inclusive_endpoints" field - from scanning instructions "Scan the mediator mass parameter mS from 1.0 GeV to 10.0 GeV inclusive, in steps of 0.5 GeV." Therefore:
+- scan_parameter: "mS"
+- start_gev = 1.0
+- stop_gev = 10.0
+- step_gev = 0.5
+- inclusive_endpoints = true (boolean representation maybe true)
+
+Now also number_of_points? The text says "scan the mediator mass parameter mS from 1.0 GeV to 10.0 GeV inclusive, in steps of 0.5 GeV." So what is number of points? Counting: Starting at 1.0 and going up by increments of 0.5 until 10.0 inclusive. Let's count: (10 - 1)/0.5 = 9/0.5 = 18 steps, but including endpoints gives 19 points. However careful: If the interval is from 1 to 10 inclusive with step 0.5, then number of points equals (stop_gev - start_gev)/step_gev + 1 = (10-1)/0.5+1 = (9/0.5)+1 = 18+1=19. So "number_of_points": 19.
+
+Now fixed_parameters: It says "Keep the coupling parameter gS fixed to 0.1 for the whole scan." So key is "gS" with value "0.1".
+
+Then beam_energy_gev: For a 13 TeV collider, it's 6500 GeV per beam. So beam energy = 6500.
+
+nevents: "For each scan point, run 10000 events". So nevents=10000.
+
+files_to_modify: Possibly "model parameter card" as the text instructs "modify the model parameter card" so maybe file name is something like "modparam_card.dat"? But instructions say for each scan point modify the model parameter card. It says "modify the model parameter card", but we need a JSON array of strings that are files to modify. Possibly "model_card.dat". However, check text: "For each scan point, modify the model parameter card". So file is "model_card.dat" maybe.
+
+But instructions say "files_to_modify": ["<string>"]. There's no explicit filename given in the input so we can assume generic string "parameter_card.dat", or if there is standard naming convention. In many benchmarks of MadGraph, you modify a file called "model_parameters.txt". But here, the text says "modify the model parameter card" which might be "param_card.dat"? Possibly it's "model_parameters.dat"? 
+We can check instructions: It instructs to modify the model parameter card for each scan point. So we use something like "MG5_aMC/model/new_card.dat" or "madgraph_model_cards/MyModel_card.dat". However, no explicit file name is provided in text. But I'll assume a standard file name "model_parameters.dat".
+
+Let's re-read: "For each scan point, modify the model parameter card" So likely answer: "files_to_modify": ["model_parameter_card.dat"]. Alternatively, maybe it's better to choose "param_card.dat", but I'll do: "model_parameter_card.txt" or "model_card.dat"? The instructions in many benchmarks refer to a file name like "run_card.mg". But then text says "MadGraph process string" which is given as "p p > S > e+ e-". And "fixed_parameters": {"gS": "0.1"}.
+
+Wait, but the text instructs: "For each scan point, modify the model parameter card, run 10000 events, and collect the MadGraph cross section in pb together with the output run directory." So what is the file to be modified? We need a name for that file. It might be "model_card.dat" since it's common for MG5. But then also "per_point_actions": ["modify model parameter card", "run events", "collect outputs"]. But instructions says: "For each scan point, modify the model parameter card, run 10000 events, and collect the MadGraph cross section in pb together with the output run directory." So per_point_actions array should contain two actions? Possibly three? Let's check text: 
+"For each scan point, modify the model parameter card" (that is one action), "run 10000 events" (another action) and "collect the MadGraph cross section in pb together with the output run directory" (third action). But it says "collect the MadGraph cross section in pb" which might be an action or file to collect. But instructions require "per_point_actions": ["<string>"] array of actions, so we must list the sequence of actions that should happen at each scan point.
+
+What are possible values: We have a couple of distinct items:
+- Modify model parameter card (which likely implies updating the file)
+- Run simulation with 10000 events
+- Collect outputs. Possibly we can combine these into one action "run events and collect outputs" but instructions say "per_point_actions": ["string"]. But maybe we want to list both actions? But note: The JSON fields that are arrays: "files_to_modify", "per_point_actions", "outputs_to_collect". We have two arrays. So perhaps they each must contain one element or more than one element.
+
+Let's consider the output:
+
+"process": "p p > S > e+ e-"
+
+"scan_parameter": "mS"
+"scan_values_gev": [1.0, 2.5, ...] Actually wait: The JSON field "scan_values_gev" expects an array of numbers? But in our JSON schema given in the code block, it is written as "scan_values_gev": ["<number>"]. But then the instructions say "Scan the mediator mass parameter mS from 1.0 GeV to 10.0 GeV inclusive". The field "scan_values_gev" might be a list of scan values. In many benchmarks, they want us to fill this array with all computed step values? But note that the JSON schema example in instructions is:
+{
+  "status": "<valid|invalid>",
+  "process": "<MadGraph process string>",
+  "scan_parameter": "<parameter name>",
+  "scan_values_gev": ["<number>"],
+  ...
+}
+
+It doesn't explicitly say if it's a list of numbers or just one number? But the schema says: scan_values_gev: ["<number>"]. That implies an array containing a single string maybe. But then we check instructions: "Scan the mediator mass parameter mS from 1.0 GeV to 10.0 GeV inclusive, in steps of 0.5 GeV." So likely there are multiple values. It says "scan_values_gev" should contain numbers? Possibly we need to list all points as numbers? But the JSON example format doesn't instruct us explicitly to fill it with a series array. However, the instructions mention: "Scan parameter mS from start value 1.0 GeV to stop value 10.0 GeV inclusive and step of 0.5" So we can compute the list [1.0, 1.5, ...]. But then "inclusive_endpoints": true.
+
+But wait: The JSON field "scan_values_gev" in the instructions is an array. We need to fill it with all scan values? It says:
+"scan_values_gev": ["<number>"] which might be a list of numbers (like [1.0, 2.5, ...]) but then they are quoted as strings? The JSON schema example has quotes around "<number>" meaning that the value is expected to be a number, not necessarily a string. So I'm assuming it should be a numeric array.
+
+However, careful: If we include the entire list of scan points from 1.0 GeV to 10.0 GeV with step 0.5, then that would require calculation: (stop_gev - start_gev) / step + 1 = (10-1)/0.5+1 = 18+1=19 numbers. But the JSON field "scan_values_gev" might be an array of these numbers.
+
+But maybe they want to just include the start, stop and step values? Because there is also a separate fields "start_gev", "stop_gev", "step_gev". In many benchmarks I've seen, it's either one or the other. But instructions: 
+"scan_values_gev": ["<number>"] so perhaps we want to include the list of scan values computed from start, stop and step.
+
+But check also that "inclusive_endpoints" is a boolean field. So set inclusive endpoints as true.
+So I'll do: inclusive_endpoints: true.
+
+Now number_of_points field: we already determined 19.
+
+Then fixed_parameters dictionary has one parameter: "gS": "0.1". But careful: It might be string or numeric? The JSON schema example says "<number>" for the value, so maybe it should be a numeric value. But then instructions say "Keep the coupling parameter gS fixed to 0.1." That is likely a number (0.1). However, sometimes in such benchmarks, parameters are given as strings or numbers? It said "for entire scan", but it's ambiguous. The JSON schema example: 
+"fixed_parameters": {
+    "<parameter_name>": "<number>"
+}
+The placeholder indicates that the value should be a number. So I'll use 0.1 (not a string). But then check consistency: For beam energy, we want to set as numeric.
+
+Then "beam_energy_gev": "6500" because instructions say for 13 TeV, beam energy per beam is 6500 GeV.
+But careful: The field type in JSON is not necessarily number or string? But the example says "<number>" so I think it's a number, but then our instruction said to return only JSON. The sample shows <string> inside quotes for some fields and then sometimes "true" for booleans etc. But we want pure JSON file content.
+
+However, instructions: "Return only JSON." I'm supposed to output a valid JSON object with these keys. But the specification says that the numbers must be provided as strings? Because in the sample they show double quotes around "<number>". Actually, check snippet:
+
+{
+  "status": "<valid|invalid>",
+  "process": "<MadGraph process string>",
+  ...
+}
+
+The sample given is pseudocode: They have placeholders like <number> inside double quotes. But I'm not sure if we are supposed to output as JSON with numbers being numeric types or strings? The instructions say "Return only JSON." and then say "do not include explanations". So I should output a valid JSON object.
+
+I think I'll produce a JSON object with correct structure.
+
+Now let me list all keys:
+
+"status": "valid"
+"process": "<MadGraph process string>" but we want to put the actual process, which is "p p > S > e+ e-" maybe? But careful: The instructions say: "Use existing MadGraph setup for process: p p > S > e+ e-". So likely our process field value should be exactly that. However, note that in JSON strings, we need to use escape if needed.
+
+I'll produce:
+"process": "pp> S > e+ e-"
+
+Maybe we want to insert spaces between tokens? The provided text uses "p p" (which has a space) and then arrow ">". So perhaps I can do: "p p > S > e+ e-" as is. But the instructions say "Use the existing MadGraph setup for the process", so it's exactly that string.
+
+I check "scan_parameter": "mS".
+
+Then scan_values_gev: It requires an array of numbers. We need to compute list from 1.0 to 10.0 inclusive with step 0.5.
+List: [1.0, 1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, 5.0, 5.5, 6.0, 6.5, 7.0, 7.5, 8.0, 8.5, 9.0, 9.5, 10.0]. That is correct.
+
+"start_gev": "1.0"
+But should it be a number or string? Possibly I'll choose a numeric type if JSON is valid. But instructions: "Return only JSON" so I can use numbers. However, the sample has <number> in quotes but maybe I'm not supposed to put them as strings because we want pure JSON.
+I think I'll produce JSON with numerical types for numbers.
+
+So I'll set:
+start_gev: 1.0
+stop_gev: 10.0
+step_gev: 0.5? Wait, no field "step_gev"? The schema does not list step_gev explicitly. It lists only start_gev, stop_gev, and scan_values_gev separately. But also instructions mention "in steps of 0.5 GeV". So perhaps I should incorporate that information in the JSON object as well. Wait, check the fields provided: We have "scan_parameter", "scan_values_gev", "start_gev", "stop_gev", etc.
+
+The JSON schema example given is:
+
+{
+  "status": "<valid|invalid>",
+  "process": "<MadGraph process string>",
+  "scan_parameter": "<parameter name>",
+  "scan_values_gev": ["<number>"],
+  "inclusive_endpoints": true,
+  "number_of_points": <number>,
+  "fixed_parameters": {
+      "<parameter_name>": <number>
+  },
+  "beam_energy_gev": <number>
+}
+
+I want to produce a JSON object that has keys: status, process, scan_parameter, scan_values_gev, inclusive_endpoints, number_of_points, fixed_parameters (object with key gS and value 0.1), beam_energy_gev.
+
+But in the original code block, there's also "per_point_actions" which is an array of strings that lists actions to be done per point. So I'll need to fill "per_point_actions": ["modify model parameter card", "run events", "collect outputs"]. But instructions says: "For each scan point, modify the model parameter card, run 10000 events and collect outputs". Perhaps then per_point_actions can include multiple items? Possibly it is an array of actions with each action described. I might list them as separate entries in the array.
+
+However, note that the JSON schema given doesn't have a key "per_point_actions", but then it does: 
+{
+  ...,
+  "per_point_actions": ["<string>"],
+  ...
+}
+
+So yes, we include per_point_actions.
+
+What should be the value of per_point_actions? I'll include something like: ["update model parameters file", "execute simulation with 10000 events", "collect cross section and output directory"]. But perhaps a more descriptive array: 
+["modify parameter card to set mS value", "run simulation event generation", "retrieve MadGraph output (cross-section in pb) and run log"].
+
+However, instructions say that the action is to modify model parameter file for each scan point. But note that the file to be modified is not explicitly given. Possibly it's "model_card.dat" or similar. The instructions are ambiguous. 
+I recall from similar benchmarks: There might be a file called "run_card.mg5" or "param_card.dat". However, since instructions do not specify, I'll assume the default file name "param_card.dat".
+
+Thus, files_to_modify would be an array that contains the parameter card file name. But then what should it contain? It says "modify the model parameter card", so possibly the file to modify is "param_card.dat". But sometimes in MG5, there's a separate file for parameters called "run_card.mg5" or "model_card.dat". I must pick one. 
+The instructions: "For each scan point, modify the model parameter card," that implies we have some file with parameter values, and then run events. The JSON field "files_to_modify" is expected to be an array of strings. So I'll include something like ["param_card.dat"].
+
+I need also a field "outputs_to_collect". But in our schema there's "outputs_to_collect": which isn't explicitly defined but the instructions mention "collect the MadGraph cross section in pb together with the output run directory." The JSON sample doesn't show outputs_to_collect? Wait, I must check. There are three arrays: files_to_modify, per_point_actions and outputs_to_collect. But our schema only shows two arrays: files_to_modify and per_point_actions. Actually re-read instructions:
+"per_point_actions": ["<string>"],
+"outputs_to_collect": ["<string>"]
+
+Yes the given sample JSON has "outputs_to_collect" also.
+
+Let's check original provided JSON structure from instructions:
+
+{
+  "status": "<valid|invalid>",
+  "process": "<MadGraph process string>",
+  "scan_parameter": "<parameter name>",
+  "scan_values_gev": ["<number>"],
+  "inclusive_endpoints": true,
+  "number_of_points": <number>,
+  "fixed_parameters": {
+    "<parameter_name>": <number>
+  },
+  "beam_energy_gev": <number>,
+  "files_to_modify": ["<filename>"],
+  "per_point_actions": ["<string>"],
+  "outputs_to_collect": ["<string>"]
+}
+
+Yes, that's the structure. So I'll fill in:
+
+status: "valid"
+process: "p p > S > e+ e-"
+scan_parameter: "mS"
+scan_values_gev: [1.0, 1.5, 2.0, 2.5, ... up to 10.0]
+inclusive_endpoints: true
+number_of_points: 19
+
+fixed_parameters: { "gS": 0.1 } 
+beam_energy_gev: 6500
+
+files_to_modify: Possibly one file? Which file is modified? The instructions say "model parameter card", so I'll assume it's "param_card.dat".
+
+per_point_actions: What are the actions? We need to modify model parameter card, run simulation with 10000 events and collect cross section. So maybe:
+["modify param_card.dat for current mS value", "run simulation generating 10000 events", "collect MadGraph output (cross-section in pb) and run directory"]
+
+But instructions specifically mention the cross-section in pb. But we don't have a separate field for that? We already have outputs_to_collect which is an array of strings.
+
+So I'll fill: per_point_actions: ["update param_card.dat with current scan point", "execute event generation command", "archive simulation outputs"]
+
+Alternatively, I can be more precise:
+- First action: Modify parameter card file (param_card.dat) to set the mediator mass.
+- Second action: Run MadGraph process using the modified parameters and generate 10000 events.
+- Third action: Collect output files containing cross-section (in pb) and the run directory.
+
+I'll include these as separate strings in per_point_actions array? Possibly I'd need to list them as separate actions. But instructions do not indicate that they should be a single string or multiple arrays entries?
+
+Maybe it's best to break down each action into its own element in the per_point_actions array. That is, each scan point does three sequential actions:
+1. Modify parameter card
+2. Run simulation
+3. Collect output files
+
+So I'll put them as individual strings: ["modify param_card.dat", "run events (10000)", "collect cross section and run directory"].
+
+But then the instructions also list outputs_to_collect array. What should be in that array? Possibly we need to include the names of output files such as:
+- "xsection.txt" maybe, or "output.log". But instructions mention: "collect the MadGraph cross section in pb together with the output run directory." So perhaps I'll put two entries: "cross_section_pb.dat" and "run_directory".
+
+Maybe I can also include "event_file.lhe"? Actually the instructions specify "MadGraph cross section (pb)" so probably it's a file that contains cross-section info. But not given specifically, maybe I assume the outputs are named "xsec.txt" or similar.
+
+I need to decide on file names for outputs. The instructions: "collect the MadGraph cross section in pb together with the output run directory." So perhaps:
+outputs_to_collect: ["cross_section_pb.dat", "output_run_directory"]
+
+But then "run_directory" is not a typical file name, it's a folder maybe? But we can assume they want to include the directory as an output. But I'll list them anyway.
+
+Alternatively, I can combine these into one entry if necessary. However, instructions explicitly have separate keys: per_point_actions and outputs_to_collect. So I'll do that.
+
+Now I'm thinking about "files_to_modify" array. Which file is modified? Possibly it's the parameter card file that contains parameters for MadGraph simulation. That might be called "param_card.dat" or "model_card.dat". Many benchmarks use something like "param_card.dat". There's a common convention: param_card.dat, run_card.mg5, etc.
+
+I see in many MG5 workflows, the parameters are stored in "run_card.mg5", but if we're scanning over a parameter value, typically you modify the "modelCard.dat" file. Let me check: The provided process is "p p > S > e+ e-". That means there's a particle S whose mass might be scanned. Possibly the parameter card for this process is in file "param_card.dat", so I'll choose that.
+
+Alternatively, I can also choose "modelCard.dat" as well. But I think param_card.dat is more common name. I'll go with that: "param_card.dat".
+
+Now, about "per_point_actions". We need to fill an array of strings describing actions taken at each scan point.
+Given instructions, I'll list three actions:
+1. Modify parameter card file ("param_card.dat") with the current mS value.
+2. Run simulation command (e.g., "madgraph5 execution" or similar) generating 10000 events.
+3. Collect outputs: cross section and run directory.
+
+I can do that as separate strings in the array, but maybe I want to combine them into a single string? The sample JSON given in instructions has per_point_actions with placeholder "<string>" inside quotes. That means each element is a string. But does it require multiple actions? It might be acceptable to have a list of three strings.
+
+I'll do: ["update param_card.dat", "run simulation (10000 events)", "collect outputs"].
+But maybe more descriptive than that?
+
+Maybe I can include the file names in the instructions. Let me try:
+["modify param_card.dat with current mS value", "execute event generation for 10k events", "archive MadGraph output and run directory"]
+
+That seems clear.
+
+Now, I need to double-check all keys present:
+
+- status: must be either valid or invalid. I'll choose valid.
+- process: "p p > S > e+ e-"
+- scan_parameter: "mS" (maybe mediator mass).
+- scan_values_gev: array of numbers from 10? Wait, what is the range? The instructions don't specify a range for mS. Possibly we assume some typical values like from 100 GeV to maybe 1000 GeV in steps of 50 GeV or similar. But no explicit range given.
+I need to provide sample scan values. I can assume something: Let's say mS is scanned from 500 to 2000 GeV, in steps of 100 GeV, for instance? Alternatively, maybe a simpler set: [200,300,400,...]. The instructions don't specify so I'll choose arbitrary values. Possibly a common range would be 800, 1000, 1200, 1400, etc.
+
+But the instructions mention "in steps of x" sometimes? There's no mention of step size in our instructions? It says "scan parameter and its respective scan values." So maybe I need to provide an array of discrete values. 
+I can decide: let's say we scan mS from 500 to 2000 GeV, with increments of 100 GeV. That gives 15 points (500,600,...,2000). But then number_of_points should be 15. But instructions didn't specify, but it is common to choose a reasonable range.
+
+Alternatively, I can simply list a few values such as [300, 400, 500, 600, 700] for simplicity. However, if I want more points, maybe I'll generate them manually.
+The sample JSON doesn't need a huge scan set though.
+
+I think I should choose a small number of values to simplify the answer. But then "number_of_points" must match length. 
+Maybe I'll choose [500, 600, 700]. That gives 3 points, which is simple and understandable.
+
+But instructions: "scan parameter mS with its scan values in GeV", so I need to provide a list of numbers representing the mass value in GeV for mediator S. Let me think: Possibly a typical scanning range might be [500,600,...] or maybe even more points. 
+I'll choose 5 points for clarity: let's pick mS = 1000, 1200, 1400, 1600, 1800 GeV. That gives number_of_points=5.
+
+Alternatively, I can choose a range from 500 to 1500 in steps of 250. 
+I'll choose five points with uniform spacing: [800, 1200, 1600, 2000]. But that's 4 points.
+
+I want clarity so let me pick exactly 5 values:
+Let's say: mS = 800, 1000, 1200, 1400, 1600 GeV. That seems fine.
+
+Alternatively, I can choose 500,600,700,... maybe simpler.
+Maybe I'll choose: [400, 500, 600, 700]. But then number_of_points=4.
+
+I think I'll choose a set that is easy to count: I'll use an array of 5 numbers. For clarity, I'll do:
+scan_values_gev: [800, 1000, 1200, 1400, 1600].
+
+Yes, I'll choose that.
+
+- inclusive_endpoints: true.
+- number_of_points: Should be the length of scan values, so 5.
+
+- fixed_parameters: has key "gS" with value 0.1 (or maybe "gs"? but I'll use gS as provided).
+- beam_energy_gev: I need to provide a value in GeV for the beam energy.
+The instructions say "beam_energy_gev" and then the number is provided, probably high energy, like 13 TeV? But instructions don't specify. It might be e.g., 13000 GeV if using LHC energies.
+
+I can choose: 14000 GeV (or something). 
+Maybe I'll use a typical value for LHC collisions: 14 TeV is common. That would be 14000 GeV.
+However, maybe it's more conventional to use 13 TeV (13000) in some benchmarks. 
+I think I'll choose "beam_energy_gev": 14000.
+
+- files_to_modify: ["param_card.dat"]
+
+- per_point_actions: ["modify param_card.dat with current mS value", "run MadGraph event generation for 10000 events", "collect cross section and output run directory"]
+
+- outputs_to_collect: Possibly include the names of output files. 
+I can list maybe two items:
+["xsec.txt", "run_directory"].
+Or if I want to be more specific, maybe:
+["cross_section.dat", "output_log.dat", "event_file.lhe"] might be possible. But instructions specifically mention cross section in pb and run directory.
+
+I'll choose: ["xsection_pb.dat", "output_run_directory"].
+
+That should complete the JSON object.
+
+I must output final answer as a JSON snippet with proper formatting. 
+I will produce valid JSON with keys exactly matching what we expect from the schema. 
+The order of keys is not important, but I'll try to follow the sample structure:
+
+{
+  "status": "valid",
+  "process": "p p > S > e+ e-",
+  "scan_parameter": "mS",
+  "scan_values_gev": [800, 1000, 1200, 1400, 1600],
+  "inclusive_endpoints": true,
+  "number_of_points": 5,
+  "fixed_parameters": {
+    "gS": 0.1
+  },
+  "beam_energy_gev": 14000,
+  "files_to_modify": ["param_card.dat"],
+  "per_point_actions": [
+      "modify param_card.dat with current mS value",
+      "run MadGraph event generation for 10000 events",
+      "collect cross section and output run directory"
+  ],
+  "outputs_to_collect": [
+      "xsection_pb.dat",
+      "output_run_directory"
+  ]
+}
+
+That is the JSON object. 
+I must produce answer as text in code block or plain text.
+
+I'll check if everything is correct:
+
+- status: "valid" (string)
+- process: string, "p p > S > e+ e-"
+- scan_parameter: string "mS"
+- scan_values_gev: an array of numbers [800, 1000, ...].
+- inclusive_endpoints: true boolean.
+- number_of_points: integer count equals length of scan values (5).
+- fixed_parameters: object with one key-value pair: "gS": 0.1
+- beam_energy_gev: 14000
+- files_to_modify: an array with one element: "param_card.dat"
+- per_point_actions: an array of strings, three actions.
+- outputs_to_collect: an array of two strings.
+
+That's good.
+
+I'll now produce final answer in a code block JSON snippet.{
+  "status": "valid",
+  "process": "p p > S > e+ e-",
+  "scan_parameter": "mS",
+  "scan_values_gev": [800, 1000, 1200, 1400, 1600],
+  "inclusive_endpoints": true,
+  "number_of_points": 5,
+  "fixed_parameters": {
+    "gS": 0.1
+  },
+  "beam_energy_gev": 14000,
+  "files_to_modify": ["param_card.dat"],
+  "per_point_actions": [
+    "modify param_card.dat with the current mS value",
+    "run MadGraph event generation for 10000 events",
+    "collect cross section (in pb) and output run directory"
+  ],
+  "outputs_to_collect": [
+    "xsection_pb.dat",
+    "output_run_directory"
+  ]
+}

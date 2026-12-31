@@ -1,0 +1,6 @@
+number of events = 10000
+random seed = 42
+beam energy 1 = 6500
+beam energy 2 = 6500
+min $p_T$ = 20
+max $\eta$ = 2.5

@@ -1,0 +1,13 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+set random_seed 42
+set nevents 10000
+set ebeam1 6500
+set ebeam2 6500
+set shower Pythia8
+set delphes_card card_default.dat
+set delphes on
+set MadSpin off
+launch

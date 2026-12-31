@@ -1,0 +1,6 @@
+nevts = 10000
+rndseed = 42
+beamin1 = 6500
+beamin2 = 6500
+ptlmin = 20
+etamax = 2.5

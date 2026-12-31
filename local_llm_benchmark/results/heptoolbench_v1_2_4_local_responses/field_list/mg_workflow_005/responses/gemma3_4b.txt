@@ -1,0 +1,3 @@
+```text
+./mg5_run --mode prod --event $(seq 1 10000) --ncard 1 --gen draw p p > t t~ --io aout --output TTbar_P8_Delphes --model StandardModel --beam 6500 6500 --shower Pythia8 --detector Delphes --madspinsimple --seed 42
+```

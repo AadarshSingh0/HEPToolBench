@@ -1,0 +1,12 @@
+--workflow
+model = SM
+input_particles = p p
+output_particles = t \bar{t}
+beam_energy_1 = 6500 GeV
+beam_energy_2 = 6500 GeV
+output_dir = TTbar_P8_Delphes
+num_events = 10000
+random_seed = 42
+shower_program = Pythia8
+detector_simulation = Delphes
+madspin_setting = disabled

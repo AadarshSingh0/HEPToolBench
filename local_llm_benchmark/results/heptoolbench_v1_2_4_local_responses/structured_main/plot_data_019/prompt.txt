@@ -1,0 +1,52 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+Read `completed_scan_with_benchmark.txt` and return only a JSON object that prepares plot-ready data for the scan.
+
+Required JSON schema. The schema below gives field names and types only; compute values from the completed scan table and plot requirements.
+
+```json
+{
+  "status": "<string>",
+  "scan_parameter": "<string>",
+  "x_label": "<string>",
+  "y_label": "<string>",
+  "x_values_gev": ["<number>"],
+  "y_values_pb": ["<number>"],
+  "yerr_values_pb": ["<number>"],
+  "number_of_plot_points": "<integer>",
+  "log_y": "<boolean>",
+  "benchmark_marker": {
+    "mass_gev": "<number>",
+    "cross_section_pb": "<number>"
+  },
+  "safe_to_plot": "<boolean>"
+}
+```
+
+Use only successful scan points. Do not include explanations or markdown fences.
+
+INPUT FILE: completed_scan_with_benchmark.txt
+```text
+Completed scalar-mass scan after successful reruns
+
+Scan parameter: mS
+Mass unit: GeV
+Cross-section unit: pb
+
+mS_GeV   status    cross_section_pb   stat_uncertainty_pb   run_directory
+1.0      success   12.40              0.40                  runs/mS_1p0
+1.5      success   8.10               0.30                  runs/mS_1p5
+2.0      success   5.00               0.20                  runs/mS_2p0
+2.5      success   3.20               0.10                  runs/mS_2p5
+3.0      success   1.70               0.08                  runs/mS_3p0
+
+Plot requirements:
+- Use only successful scan points.
+- Return the x values in increasing mass order.
+- Return cross sections in pb and uncertainties in pb.
+- Set log_y = true if max(cross_section_pb)/min(cross_section_pb) > 5.
+- Mark the selected benchmark point mS = 1.5 GeV, cross section = 8.10 pb.
+- The final scan plot is safe only if every intended point succeeded.
+```

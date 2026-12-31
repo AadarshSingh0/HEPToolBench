@@ -1,0 +1,24 @@
+```plaintext
+import model SM
+
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > t t~  QCD
+output TTbar_P8_Delphes
+set nevents 10000
+set seed 42
+import card
+block beamenergy
+    BeamEnergy:  6500. 6500.
+end
+block shower
+    Shower:Pythia8
+end
+block detector
+    Detector:Delphes
+end
+block spins
+    MadSpin:off
+end
+launch
+```

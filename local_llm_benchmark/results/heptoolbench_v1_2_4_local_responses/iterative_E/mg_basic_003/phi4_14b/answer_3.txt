@@ -1,0 +1,12 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+
+output HJ
+
+launch HJ
+```
+
+**Note:** The import of the `susy` model has been removed since it was causing errors due to an invalid pathname. If you only need the Standard Model (SM) for Higgs plus jet production, the `susy` model is not required.

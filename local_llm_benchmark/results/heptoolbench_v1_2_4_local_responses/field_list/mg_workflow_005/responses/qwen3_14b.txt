@@ -1,0 +1,11 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+set beamenergy 1 6500
+set beamenergy 2 6500
+set nevents 10000
+set seed 42
+set shower pythia8
+set detector delphes
+set mdscale 0
+output TTbar_P8_Delphes

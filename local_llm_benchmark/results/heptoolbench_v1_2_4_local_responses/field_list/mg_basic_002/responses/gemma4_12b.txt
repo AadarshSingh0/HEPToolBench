@@ -1,0 +1,5 @@
+model Standard_Model
+p p > t t~
+beam 6500
+output TTbar
+events 10000

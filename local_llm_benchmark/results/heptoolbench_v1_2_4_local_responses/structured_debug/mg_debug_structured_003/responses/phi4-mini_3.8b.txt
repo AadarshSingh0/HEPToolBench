@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Broken proc_card.dat",
+  "faulty_lines": ["define p = g u c d s u~ c~ d~ s~", "process p p -> h jet"],
+  "corrected_lines": ["generate :p(p,p)->h(jet)", "set ebeam1(6500)"],
+  "output_dir": "",
+  "reason": "Repair missing MadGraph syntax, incorrect particle definition."
+}
+```

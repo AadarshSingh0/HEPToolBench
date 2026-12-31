@@ -1,0 +1,14 @@
+Here is the completed `proc_card.dat` content:
+
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Fill the process line below.
+p p > e+ e-
+
+output DY_ee
+launch
+```
+
+Let me know if you'd like me to explain any part of this code.

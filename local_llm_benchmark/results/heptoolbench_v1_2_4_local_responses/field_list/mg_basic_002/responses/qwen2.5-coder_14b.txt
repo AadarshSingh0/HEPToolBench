@@ -1,0 +1,15 @@
+```text
+#proc
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define t = t1
+define t~ = t1~
+
+generate p p > t t~
+output TTbar
+launch
+set nevents 10000
+set ebeam1 6500
+set ebeam2 6500
+```

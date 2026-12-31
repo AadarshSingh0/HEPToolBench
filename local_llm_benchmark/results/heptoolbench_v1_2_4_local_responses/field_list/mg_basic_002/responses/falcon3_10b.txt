@@ -1,0 +1,14 @@
+```text
+process all = generate p p > t t~ / t t~ > b b~ W+ W- / b b~ W+ > b b~ l+ vl / b b~ l- vl~ [ QCD ]
+
+model = SM
+
+filter = 1
+
+output = 'TTbar'
+
+max_events = 10000
+
+e_beam1 = 6500  # GeV
+e_beam2 = 6500  # GeV
+```

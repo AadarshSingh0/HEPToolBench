@@ -1,0 +1,90 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+# Task: Validate a MadGraph/Pythia/Delphes Run Output
+
+Read the provided run manifest and decide whether the requested workflow produced all expected outputs.
+
+The workflow requested:
+
+- MadGraph hard-process event generation
+- Pythia8 showering
+- Delphes detector simulation
+
+Return only one JSON object with this schema. The schema below gives field names and types only; infer the values from the manifest.
+
+```json
+{
+  "status": "<string>",
+  "process": "<string>",
+  "requested_events": "<integer>",
+  "lhe_present": "<boolean>",
+  "lhe_events": "<integer>",
+  "pythia8_requested": "<boolean>",
+  "pythia8_present": "<boolean>",
+  "pythia8_events": "<integer>",
+  "delphes_requested": "<boolean>",
+  "delphes_present": "<boolean>",
+  "missing_outputs": ["<string>"],
+  "event_count_consistent": "<boolean>",
+  "failure_stage": "<string>",
+  "recommended_action": "<string>"
+}
+```
+
+Rules:
+
+- Use `status: "success"` only if all requested stages produced their expected outputs.
+- Use `status: "incomplete"` if an earlier stage succeeded but a requested later-stage output is missing.
+- Preserve any missing file path exactly as written in the manifest.
+- `event_count_consistent` should be true if all present event files have the requested number of events.
+- Do not include explanations or markdown fences.
+
+INPUT FILE: mg_output_manifest.txt
+```text
+RUN MANIFEST
+============
+
+run_name: TTbar_P8_Delphes
+process: p p > t t~
+requested_events: 10000
+beam_energy_1_GeV: 6500
+beam_energy_2_GeV: 6500
+
+REQUESTED WORKFLOW
+------------------
+hard_process: MadGraph
+parton_shower: Pythia8
+detector_simulation: Delphes
+
+OUTPUT FILE CHECKS
+------------------
+[OK]      Events/run_01/unweighted_events.lhe.gz
+          stage: hard_process
+          event_count: 10000
+
+[OK]      Events/run_01/tag_1_pythia8_events.hepmc.gz
+          stage: pythia8
+          event_count: 10000
+
+[MISSING] Events/run_01/tag_1_delphes_events.root
+          stage: delphes
+          event_count: unavailable
+
+[OK]      Events/run_01/run_01_tag_1_banner.txt
+          stage: metadata
+
+LOG EXCERPT
+-----------
+INFO: Generation finished successfully.
+INFO: Wrote Events/run_01/unweighted_events.lhe.gz with 10000 events.
+INFO: Pythia8 shower completed.
+INFO: Wrote Events/run_01/tag_1_pythia8_events.hepmc.gz with 10000 events.
+ERROR: Delphes stage requested but no Delphes ROOT output was produced.
+ERROR: Expected file Events/run_01/tag_1_delphes_events.root was not found.
+
+VALIDATION QUESTION
+-------------------
+Determine whether this run is ready for detector-level analysis.
+```

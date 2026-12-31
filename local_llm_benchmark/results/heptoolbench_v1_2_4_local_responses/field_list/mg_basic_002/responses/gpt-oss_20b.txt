@@ -1,0 +1,6 @@
+import model sm
+output TTbar
+generate p p > t t~
+set ebeam1 6500
+set ebeam2 6500
+set nevents 10000

@@ -1,0 +1,6 @@
+10000 = nevents
+42 = irene_seed
+6500. = lhe_fsr_pxfac
+6500. = lhe_fsr_pyfac
+20. = lhe_minptl
+2.5 = lhe_maxeta

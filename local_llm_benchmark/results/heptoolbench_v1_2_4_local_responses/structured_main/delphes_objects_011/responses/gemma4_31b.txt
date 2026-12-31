@@ -1,0 +1,16 @@
+{
+  "status": "invalid",
+  "selected_leptons": 1,
+  "electron_count": 1,
+  "muon_count": 0,
+  "jet_count": 4,
+  "b_tagged_jet_count": 1,
+  "missing_et_gev": 52.4,
+  "lepton_requirement_passed": true,
+  "jet_requirement_passed": true,
+  "b_tag_requirement_passed": false,
+  "met_requirement_passed": true,
+  "missing_or_failed_requirements": ["minimum_b_tagged_jets"],
+  "failure_stage": "B-tagging",
+  "recommended_action": "Discard event"
+}

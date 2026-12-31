@@ -60,8 +60,8 @@ for ax, runs_c, mean_c, sd_c, canon_c in [
 axA.set_ylabel('Mean scorer score')
 axA.set_title('(a)  Mean score, five runs per deployment (mean $\\pm$ 1 s.d.)',
               loc='left', fontsize=9.2, fontweight='bold')
-axB.set_ylabel('Strict passes (of 28)')
-axB.set_title('(b)  Strict pass count, same five runs',
+axB.set_ylabel('Passes (of 28)')
+axB.set_title('(b)  Pass count, same five runs',
               loc='left', fontsize=9.2, fontweight='bold')
 axB.set_xticks(x)
 axB.set_xticklabels(R['disp'], rotation=32, ha='right', fontsize=7.6)

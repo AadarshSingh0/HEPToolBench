@@ -1,0 +1,8 @@
+```text
+nevents = 10000
+xseed = 42
+ebeam1 = 6500
+ebeam2 = 6500
+pt_min = 20
+etamax_max = 2.5
+```

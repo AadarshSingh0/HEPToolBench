@@ -1,0 +1,16 @@
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > t t~ [QCD]
+
+output TTbar_P8_Delphes
+set auto_save False
+set max_events 10000
+set nb_event 10000
+set seed 42
+set run_card colliders.ebeam1 = 6500
+set run_card colliders.ebeam2 = 6500
+set run_card shower = True
+set run_card delphes_on = True
+set run_card madspin_on = False

@@ -1,0 +1,15 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Process line
+p p > e+ e-
+
+output DY_ee
+launch
+
+# Beam energies
+beam:eCM = 13000.0
+beam:particle = p
+beam:energy = 6500.0
+```

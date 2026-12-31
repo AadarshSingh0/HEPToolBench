@@ -1,0 +1,18 @@
+import sys
+sys.path.append('/usr/local/MG5_v3_0_0_alpha/')
+
+generate p p > t t~
+set _global_flag = 1
+set run_mode = RunJob
+set job_variation = 0
+set job_name = TTbar_P8_Delphes
+set output_directory = TTbar_P8_Delphes
+set nevents = 10000
+set seed = 42
+set beam_energy_1 = 6500
+set beam_energy_2 = 6500
+define p = g u c d s u~ c~ d~ s~
+set model_name = SM
+set shower_program = Pythia8
+set delphes_enabled = 1
+set madspin_enabled = 0

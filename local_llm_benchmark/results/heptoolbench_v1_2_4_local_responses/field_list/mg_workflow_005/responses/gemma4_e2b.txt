@@ -1,0 +1,23 @@
+set nsseed 42
+set beamenergy 6500
+set process t t~
+set parton {g u c d s u~ c~ d~ s~}
+set loglevel 0
+set outputfile TTbar_P8_Delphes
+set events 10000
+set showering pthia8
+set detector pdelphes
+set madspin off
+set beamenergy 6500
+set process p p
+set t_min 0.01
+set t_max 13000
+set m_t 173
+set m_top 173
+set sparticle_masses {m_t}
+set_renormalization_scheme 0
+set scheme {SM}
+generate 1
+
+print(p_t)
+print(p_bar_t)

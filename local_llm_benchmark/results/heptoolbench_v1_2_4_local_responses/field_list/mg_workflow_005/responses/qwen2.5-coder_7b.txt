@@ -1,0 +1,34 @@
+```plaintext
+# MadGraph5 command script for inclusive top-pair production
+
+# Model
+model StandardModel
+
+# Initial-state particles
+define p = g u c d s u~ c~ d~ s~
+
+# Final-state particles
+p p > t t~
+
+# Beam energy per proton beam
+beam1能量 6500 GeV
+beam2能量 6500 GeV
+
+# Output directory
+输出目录 TTbar_P8_Delphes
+
+# Number of events
+生成事件数 10000
+
+# Random seed
+种子 42
+
+# Shower program
+ showers Pythia8
+
+# Detector simulation
+模拟探测器 Delphes
+
+# MadSpin
+MadSpin 禁用
+```

@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "invalid process command",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Replaced 'tbar' with correct MadGraph anti-top syntax 't~'."
+}
+```

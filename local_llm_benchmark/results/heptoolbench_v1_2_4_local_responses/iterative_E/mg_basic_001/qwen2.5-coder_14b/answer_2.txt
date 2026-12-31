@@ -1,0 +1,16 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Fill the process line below.
+generate p p > e+ e-
+
+output DY_ee
+launch
+
+# Fill the beam energies below for 13 TeV pp collisions.
+     1        = lpp1    ! beam 1 type 
+     1        = lpp2    ! beam 2 type
+     6500.0     = ebeam1  ! beam 1 total energy in GeV
+     6500.0     = ebeam2  ! beam 2 total energy in GeV
+```

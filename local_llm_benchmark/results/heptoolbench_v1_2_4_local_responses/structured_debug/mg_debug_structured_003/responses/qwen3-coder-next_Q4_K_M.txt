@@ -1,0 +1,1 @@
+{"error_type": "invalid_process_and_output", "faulty_lines": ["process p p -> h jet", "output HiggsJet"], "corrected_lines": ["generate p p > h j", "output HJ"], "output_dir": "HJ", "reason": "Process line uses 'jet' instead of 'j' and wrong arrow notation; output directory must be 'HJ' per task requirements"}

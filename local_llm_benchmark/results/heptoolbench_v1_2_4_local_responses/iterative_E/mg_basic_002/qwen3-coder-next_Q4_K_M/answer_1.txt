@@ -1,0 +1,4 @@
+import model sm  
+generate p p > t t~  
+output  
+launch . -f

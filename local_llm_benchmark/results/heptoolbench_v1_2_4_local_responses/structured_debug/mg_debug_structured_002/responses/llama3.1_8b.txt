@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process",
+  "faulty_lines": ["p p > t bar", "t bar"],
+  "corrected_lines": ["generate pp > t t~", "set ebeam1 6500 GeV", "set ebeam2 6500 GeV", "output TTbar"],
+  "output_dir": "TTbar",
+  "reason": "Invalid process command, missing ttilde notation and beam energy settings."
+}

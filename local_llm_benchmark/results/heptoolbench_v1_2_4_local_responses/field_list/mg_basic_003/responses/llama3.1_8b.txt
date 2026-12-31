@@ -1,0 +1,17 @@
+```
+[Default]
+model = StandardModel
+
+[Process]
+initial_state = p p
+final_state = h j
+partons = p p > h j
+
+[Parameters]
+beam_e1 = 6500
+beam_e2 = 6500
+
+[Options]
+output = HJ
+generate = 10000
+```

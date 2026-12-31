@@ -1,0 +1,6 @@
+10000 = NEV
+42 = RSEED
+6500. = BEAM1
+6500. = BEAM2
+20. = PTMIN
+2.5 = ETAymax

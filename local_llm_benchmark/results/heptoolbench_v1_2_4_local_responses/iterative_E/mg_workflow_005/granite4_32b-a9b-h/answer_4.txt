@@ -1,0 +1,3 @@
+generate p p > t t~ QED<=2 [all=QCD]
+output TTbar_P8_Delphes -f
+launch TTbar_P8_Delphes -f

@@ -1,0 +1,3 @@
+import model sm
+p p > t t~
+generate p p > t t~

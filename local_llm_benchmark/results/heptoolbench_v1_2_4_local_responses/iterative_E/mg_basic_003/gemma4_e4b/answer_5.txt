@@ -1,0 +1,27 @@
+```text
+tag_1 = pp_h_jet
+
+nevents = 10000
+iseed = 0
+
+lpp1 = 1
+lpp2 = 1
+ebeam1 = 6500.0
+ebeam2 = 6500.0
+
+pdlabel = nn23lo1
+lhaid = 230000
+
+fixed_ren_scale = False
+fixed_fac_scale = False
+scale = 91.188
+dsqrt_q2fact1 = 91.188
+dsqrt_q2fact2 = 91.188
+dynamical_scale_choice = -1
+scalefact = 1.0
+
+generate p p > h j @1
+
+average = event_norm
+gridpack = False
+```

@@ -1,0 +1,47 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+Read the scan result table and return only a JSON summary.
+
+Required JSON schema. The schema below gives field names and types only; compute values from the scan result table.
+
+```json
+{
+  "status": "<string>",
+  "scan_parameter": "<string>",
+  "total_points": "<integer>",
+  "successful_points": "<integer>",
+  "failed_points": "<integer>",
+  "failed_masses_gev": ["<number>"],
+  "failed_run_directories": ["<string>"],
+  "max_cross_section_mass_gev": "<number>",
+  "max_cross_section_pb": "<number>",
+  "min_successful_cross_section_mass_gev": "<number>",
+  "min_successful_cross_section_pb": "<number>",
+  "monotonic_decreasing_successful_points": "<boolean>",
+  "rerun_required": "<boolean>",
+  "recommended_action": "<string>"
+}
+```
+
+Rules:
+- Ignore failed points when finding the maximum/minimum successful cross section.
+- Do not interpolate missing or failed cross sections.
+- The scan is incomplete if any requested point failed.
+- The successful cross sections are monotonic decreasing if they decrease as mS increases when failed points are skipped.
+
+INPUT FILE: scan_results_table.txt
+```text
+Scan result table for process p p > S > e+ e- at 13 TeV pp.
+The scan parameter is mS in GeV. Each point was requested with 10000 events.
+Do not interpolate failed points. Treat a scan as complete only if every requested point succeeded.
+
+| mS [GeV] | run_directory | run_status | cross_section_pb | uncertainty_pb | generated_events |
+|----------|---------------|------------|------------------|----------------|------------------|
+| 1.0      | run_mS_1p0    | success    | 12.40            | 0.30           | 10000            |
+| 1.5      | run_mS_1p5    | success    | 8.10             | 0.20           | 10000            |
+| 2.0      | run_mS_2p0    | failed     | nan              | nan            | 0                |
+| 2.5      | run_mS_2p5    | success    | 3.20             | 0.10           | 10000            |
+| 3.0      | run_mS_3p0    | success    | 1.70             | 0.08           | 10000            |
+```

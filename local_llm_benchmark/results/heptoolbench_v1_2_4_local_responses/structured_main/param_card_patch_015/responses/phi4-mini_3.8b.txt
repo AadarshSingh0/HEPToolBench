@@ -1,0 +1,34 @@
+```json
+{
+  "status": "success",
+  "file_to_modify": "param_card.dat excerpt",
+  "scan_point_label": "scalar particle S parameter scan point",
+  "updates": [
+    {
+      "block": "BLOCK MASS",
+      "identifier": "9000001 scalar mass mS",
+      "parameter": "mS",
+      "old_value": null,
+      "new_value": "<number>3.500000e+01",
+      "unit": "GeV"
+    },
+    {
+      "block": "BLOCK COUPLINGS",
+      "identifier": "1 scalar coupling gS",
+      "parameter": "gS",
+      "old_value": null,
+      "new_value": "<number>5.000000e-02",
+      "unit": "(no unit specified)"
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY 9000001 decay width S",
+      "identifier": "",
+      "parameter": "",
+      "value": null,
+      "reason": "<null>"
+    }
+  ]
+}
+```

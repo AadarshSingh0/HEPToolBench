@@ -1,0 +1,12 @@
+```json
+{
+  "status": "Partially missing files",
+  "detector_level_claimed": false,
+  "missing_required_files": ["models", "runs"],
+  "missing_optional_files": [],
+  "affected_scan_points_gev": [1.0, 1.5, 2.0, 3.0],
+  "can_reproduce_parton_level_scan": true,
+  "safe_for_paper_archive": false,
+  "recommended_action": "Please provide the missing required files (models and runs) to ensure reproducibility for a paper archive."
+}
+```

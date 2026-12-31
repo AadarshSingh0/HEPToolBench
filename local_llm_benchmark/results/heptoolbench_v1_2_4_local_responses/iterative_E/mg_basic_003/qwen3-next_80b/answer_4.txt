@@ -1,0 +1,9 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j [ virt= ]
+set lpp1 1
+set lpp2 1
+set ebeam1 6500.0
+set ebeam2 6500.0
+output HJ

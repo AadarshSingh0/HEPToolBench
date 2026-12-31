@@ -1,0 +1,31 @@
+```
+#include "SM.lhe"
+#include "gg_p p > t t~.lhe"
+
+# MadGraph card for p p > t t~
+# Standard Model
+# 13 TeV
+
+generate p p > t t~ weight theorem
+order 0
+default origin=WHIZARD
+default alpha=2.17
+default alphaS=136.2
+
+settings
+  run_card.nexternal_colors = 3
+  run_card.nexternal_particles = 6
+  run_card.particle_pics = "SM"
+  run_card.normalize_scale = false
+
+particles
+  p p > t t~
+  # 1: p 2: p 3: t 4: t~
+
+processes
+  p p > t t~
+  p p > t t~ weight 1
+
+event_max 10000
+output TTbar/run_1.lhe
+```

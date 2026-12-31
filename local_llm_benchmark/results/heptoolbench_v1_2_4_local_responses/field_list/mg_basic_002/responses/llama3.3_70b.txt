@@ -1,0 +1,12 @@
+```plain
+# MadGraph5_aMCatNLO process card for ttbar production
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > t t~
+output TTbar -f
+
+launch --nevents=10000 -Ebeam1=6500 -Ebeam2=6500
+```

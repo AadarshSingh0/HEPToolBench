@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "<short label for the main error class>",
+  "faulty_lines": ["<line copied from the broken input card>", "<another faulty line if relevant>"],
+  "corrected_lines": ["<corrected MadGraph line>", "<another corrected line if relevant>"],
+  "output_dir": "HJ",
+  "reason": "The `proc_card.dat` file contains an invalid process command, which is causing the broken card to be resolved."
+}
+```

@@ -1,0 +1,12 @@
+```
+import model sm
+generate p p > h j
+set beampartons p, p
+set beamenergy1 = 6500
+set beamenergy2 = 6500
+set nevents = 10000
+set omp_nthreads = 1
+output HJ
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+```

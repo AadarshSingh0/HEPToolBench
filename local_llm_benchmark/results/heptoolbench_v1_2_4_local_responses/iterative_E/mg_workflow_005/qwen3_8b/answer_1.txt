@@ -1,0 +1,36 @@
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes pythia8
+set shower Pythia8
+set detector Delphes
+set madspin OFF
+set nevents 10000
+set iseed 42
+set lpp1 1
+set lpp2 1
+set ebeam1 6500.0
+set ebeam2 6500.0
+set pdlabel nn23lo1
+set scale 91.188
+set dsqrt_q2fact1 91.188
+set dsqrt_q2fact2 91.188
+set dynamical_scale_choice -1
+set scalefact 1.0
+set shower Pythia8
+set detector Delphes
+set madspin OFF
+set output TTbar_P8_Delphes
+set run_card TTbar_P8_Delphes/run_card.dat
+set process_card TTbar_P8_Delphes/process_card.dat
+set param_card TTbar_P8_Delphes/param_card.dat
+set external_libraries TTbar_P8_Delphes/external_libraries
+set output TTbar_P8_Delphes
+set run_card TTbar_P8_Delphes/run_card.dat
+set process_card TTbar_P8_Delphes/process_card.dat
+set param_card TTbar_P8_Delphes/param_card.dat
+set external_libraries TTbar_P8_Delphes/external_libraries
+set output TTbar_P8_Delphes
+set run_card TTbar_P8_Delphes/run_card.dat
+set process_card TTbar_P8_Delphes/process_card.dat
+set param_card TTbar_P8_Delphes/param_card.dat
+set external_libraries TTbar_P8_Delphes/external_libraries

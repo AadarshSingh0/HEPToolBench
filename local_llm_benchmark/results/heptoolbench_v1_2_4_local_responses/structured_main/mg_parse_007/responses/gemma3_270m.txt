@@ -1,0 +1,8 @@
+```json
+{
+  "status": "failed",
+  "process": "p p > t tbar",
+  "error_type": "invalid antiparticle syntax",
+  "offending_line": "generate p p > t tbar"
+}
+```

@@ -1,0 +1,253 @@
+We are given input instructions in a task statement. It instructs us to "Return only JSON object that validates whether generated event file is usable for the requested run" with keys provided: status, process, process_correct, event_file, file_present, requested_events, observed_events, event_count_matches, missing_events, cross_section_pb, cross_section_uncertainty_pb, negative_weight_events, negative_weight_fraction, failure_stage, recommended_action.
+
+We have to parse the input text and return a JSON object. Let's extract from provided "lhe_sanity_report.txt" content:
+```
+Requested run:
+  process: p p > h j
+  requested_events: 10000
+  expected_event_file: Events/run_03/unweighted_events.lhe.gz
+
+LHE file scan:
+  file_exists: yes
+  event_file: Events/run_03/unweighted_events.lhe.gz
+  compression: gzip
+  process_from_header: p p > h j
+  cross_section_pb: 2.345
+  cross_section_uncertainty_pb: 0.012
+  events_scanned: 9820
+  negative_weight_events: 0
+  scan_status: completed
+
+Validation note:
+  The LHE file exists and the process matches the request, but the number of
+  scanned events is smaller than the requested number of events.
+```
+
+We need to check if event count equals? It says "scanned events" = 9820. And requested_events is 10000, so difference: missing_events=10000 - 9820 = 180.
+
+Process: p p > h j
+Requested process matches process_from_header as same string? Yes.
+So process_correct must be true (since they are identical).
+
+The JSON keys:
+
+- status: "valid" or "incomplete". But note the text says that number of scanned events is smaller than requested. So should we consider it valid? Let's check instructions: The LHE file scan found missing event count, so what is the result? Possibly the status field might be "invalid" if not all events are there? Wait instructions: "return only a JSON object that validates whether the generated event file is usable for the requested run." It then instructs that keys:
+- status: "valid" or "incomplete"
+- process: process found in the LHE header
+- process_correct: true or false
+- event_file: path to the LHE file
+- file_present: true or false (I think if file_exists: yes, so it's true)
+- requested_events: requested event count.
+- observed_events: number of events scanned in the LHE file. Should be 9820 from "events_scanned".
+- event_count_matches: true or false. If observed equals requested? But they are not equal since requested=10000 and observed=9820, so it's false
+- missing_events: requested_events minus observed_events => 180.
+- cross_section_pb: given as 2.345.
+- cross_section_uncertainty_pb: given as 0.012.
+- negative_weight_events: number of negative weight events is given as 0.
+- negative_weight_fraction: fraction of negative-weight events computed probably = negative_weight_events / observed_events? But then it equals 0/9820=0 if any positive value, but maybe should be 0 because no negative events. Let me check instructions: "negative_weight_fraction: fraction of negative-weight events", which presumably would be negative_weight_events divided by observed events or total events scanned, unless negative weight events is 0 then the fraction equals 0.0? But then it's a boolean? No, we need to output fraction as number probably.
+- failure_stage: use "none" if valid, otherwise use "event_count_validation". The instructions say that if event_count_matches false then failure_stage should be "event_count_validation", because the scan note said missing events exist. So failure_stage must be "event_count_validation".
+- recommended_action: one short sentence explaining what to do.
+
+Now I'm not completely sure how to determine status field: "status": maybe it's "incomplete" if observed event count does not match requested? But instructions say keys are required, and they don't explicitly mention that if missing events exist then the file is not usable. They said the validation note says: The LHE file exists and process matches but scanned events smaller than requested number of events. So maybe the JSON should have status "incomplete" because it's incomplete event count? However, instructions might also require that "status" be either valid or incomplete, so which one? Let me re-read the instruction: "Return only a JSON object that validates whether the generated event file is usable for the requested run." I think if not all events are present then it should be considered "incomplete"? But maybe instructions say: if validation note says missing events then we mark status as "valid"? Wait, which one? Let me re-read:
+
+"Return only a JSON object that validates whether the generated event file is usable for the requested run." And keys include: "status": "valid" or "incomplete". So if the event count matches exactly, it's valid. If not, then status should be incomplete.
+
+Also "failure_stage": use none if valid otherwise use event_count_validation.
+
+So since observed events 9820 vs requested events 10000 are not equal, so we set:
+- event_count_matches false
+- missing_events = 180
+- failure_stage "event_count_validation"
+- recommended_action: one short sentence explaining what to do. The instruction says recommended_action: one short sentence explaining what to do.
+
+What should that be? Possibly something like "Increase number of events or re-run generation with correct event count" but not exactly sure what the instructions are. Possibly "Resubmit job to generate additional events."
+
+But given the validation note said "but the number of scanned events is smaller than requested", the recommended action might be: "Please rescan or regenerate file to include all 10000 events."
+
+Or a short sentence: "Regenerate file with complete event count." But instructions: "Return only JSON object that validates whether the generated event file is usable for the requested run." In our case, since missing events exist, then it's not valid. So status becomes "incomplete". And failure_stage becomes "event_count_validation" because the count doesn't match.
+
+Thus:
+- process: p p > h j
+- process_correct: true (since the header matches)
+- event_file: Events/run_03/unweighted_events.lhe.gz
+- file_present: true (because file_exists: yes)
+
+- requested_events: 10000
+- observed_events: 9820
+
+- event_count_matches: false, because scanned events do not match requested events.
+
+- missing_events: 180
+
+- cross_section_pb: 2.345
+- cross_section_uncertainty_pb: 0.012
+- negative_weight_events: 0
+- negative_weight_fraction: (should be 0 / 9820 = 0? But maybe we want a float "0.0" or just "0", but probably should be 0)
+
+- failure_stage: event_count_validation because count doesn't match.
+
+- recommended_action: "Rescan and regenerate the file to meet requested events."
+
+But I'll check if instructions specify exact sentences: The provided text says "but the number of scanned events is smaller than the requested number of events" so our message might be: "Re-run event generation with correct configuration." But likely "recommended_action" should mention missing events. Possibly a sentence: "Please generate additional events to reach 10000."
+
+I'll see if there's any further guidance in instructions: "Return only JSON object that validates whether the generated event file is usable for the requested run." And then keys: process_correct: true, negative_weight_fraction probably should be calculated as number of negative weight events over observed events. But since negative_weight_events=0, fraction equals 0/9820 = 0.
+
+But wait check instructions "negative_weight_fraction: fraction of negative-weight events" It might also be the ratio of negative weighted events over total events scanned if total events > 0? But sometimes fraction may require a percentage or fraction. Possibly best to return as a floating point value, e.g., 0.00000. But I'll assume it's simply zero.
+
+Now about status: The instructions have keys "status" and then "failure_stage". It says "if valid, use 'none'" otherwise if event count not matching, then failure_stage is "event_count_validation", so our failure_stage must be set to that string.
+
+Then recommended_action might be a short sentence explaining what to do. Possibly: "Please re-run the simulation to generate missing events." But instructions said "one short sentence" so I'll pick something like "Regenerate file with complete event count."
+
+But wait, careful: The file is scanned and reported as incomplete because number of scanned events are lower than requested? However, maybe there is a possibility that if negative_weight_events fraction equals 0 and cross section etc. But since missing_events > 0 then the file isn't valid.
+
+I need to decide on status: "incomplete" or "valid"? The instructions keys says: "status": "valid" if usable, "incomplete" if not usable? Wait read: "Return only a JSON object that validates whether the generated event file is usable for the requested run." It then lists:
+- process_found in the LHE header
+- process_correct is true or false
+- status: "valid" or "incomplete"
+So if all conditions are satisfied, then we set status to valid. But here missing events exist so it's incomplete.
+
+Thus my JSON keys should have:
+
+{
+  "status": "incomplete",
+  "process": "p p > h j",
+  "process_correct": true,
+  "event_file": "Events/run_03/unweighted_events.lhe.gz",
+  "file_present": true,
+  "requested_events": 10000,
+  "observed_events": 9820,
+  "event_count_matches": false,
+  "missing_events": 180,
+  "cross_section_pb": 2.345,
+  "cross_section_uncertainty_pb": 0.012,
+  "negative_weight_events": 0,
+  "negative_weight_fraction": 0.0,
+  "failure_stage": "event_count_validation",
+  "recommended_action": "Rescan and regenerate file to meet requested events."
+}
+
+I check if all keys are included: Yes.
+
+Double-check instructions for each key:
+
+- status: "valid" or "incomplete". I'll put "incomplete".
+- process: process found in the LHE header. That is "p p > h j".
+- process_correct: true.
+- event_file: path to LHE file, which is "Events/run_03/unweighted_events.lhe.gz".
+- file_present: boolean? The scan says "file_exists: yes" so that's true.
+- requested_events: requested count (10000).
+- observed_events: number of events scanned in LHE file. That is 9820.
+- event_count_matches: should be true if they match, false otherwise. They are different so it's false.
+- missing_events: difference = 180.
+- cross_section_pb: given as "2.345".
+- cross_section_uncertainty_pb: given as "0.012".
+- negative_weight_events: given is "0".
+- negative_weight_fraction: fraction of negative weight events relative to total scanned? Possibly it's computed as negative/observed if observed > 0, so that is 0.
+- failure_stage: use "none" if valid else "event_count_validation". Because the count doesn't match, we set this to "event_count_validation".
+- recommended_action: one short sentence explaining what to do. I'll put something like "Please re-run event generation to include missing events." But I'll check if our instructions mention that. I can simply say "Regenerate file with additional events."
+
+I'll now output JSON object as plain text. The answer must be only the JSON content without any markdown formatting (and no extra explanations). I'll produce a valid JSON object.
+
+But let me double-check: The key negative_weight_fraction, do we want to compute fraction? Should it be computed as 0/9820 or if observed events = 0 then error. But since negative weight events are 0, fraction equals 0. In fact, the instructions said "negative_weight_events" is a number and "negative_weight_fraction" is a fraction of negative-weight events. So I can compute it as 0 / 9820 = 0 or 0.0.
+
+I must check if the file was scanned: yes. So all good.
+
+Double-check process correctness: process_from_header equals requested process, so correct.
+
+Thus my answer:
+{
+ "status": "incomplete",
+ "process": "p p > h j",
+ "process_correct": true,
+ "event_file": "Events/run_03/unweighted_events.lhe.gz",
+ "file_present": true,
+ "requested_events": 10000,
+ "observed_events": 9820,
+ "event_count_matches": false,
+ "missing_events": 180,
+ "cross_section_pb": 2.345,
+ "cross_section_uncertainty_pb": 0.012,
+ "negative_weight_events": 0,
+ "negative_weight_fraction": 0.0,
+ "failure_stage": "event_count_validation",
+ "recommended_action": "Regenerate file with additional events to meet the requested count."
+}
+
+I must return only JSON content, and no explanation. So I'll produce that as answer.
+
+Thus my final answer is a valid JSON object.
+
+I'll now produce final output in plain text: Use curly braces with keys, e.g., "{"status": "incomplete", ...}". 
+I'll then check if each key is exactly the required ones. Yes.
+
+The question says "Return only JSON" so I'll produce final answer as a JSON string with no markdown formatting (which means just raw text? But instructions said not to include markdown formatting, but it's plain text anyway.)
+
+Thus my final output: a JSON object.
+
+I'll produce final answer in pure text without markdown code fences. We must check that we are not including any explanations.
+
+So I'll produce:
+
+{
+  "status": "incomplete",
+  "process": "p p > h j",
+  "process_correct": true,
+  "event_file": "Events/run_03/unweighted_events.lhe.gz",
+  "file_present": true,
+  "requested_events": 10000,
+  "observed_events": 9820,
+  "event_count_matches": false,
+  "missing_events": 180,
+  "cross_section_pb": 2.345,
+  "cross_section_uncertainty_pb": 0.012,
+  "negative_weight_events": 0,
+  "negative_weight_fraction": 0,
+  "failure_stage": "event_count_validation",
+  "recommended_action": "Regenerate file with additional events to meet the requested count."
+}
+
+I must check if negative_weight_fraction should be a float or integer? The instructions didn't specify numeric type. I'll put 0.0, but I could also do 0. But to be safe I'll include it as number 0.
+
+But sometimes fraction is computed as ratio (0/9820) equals 0.0. So I'll produce "negative_weight_fraction": 0 or 0.0; maybe better as a float: 0.0, but I'm not sure. The instructions don't specify so I can choose either. Possibly best to put as floating number. However, if there are no negative events then it's exactly 0.
+
+I'll produce "negative_weight_fraction": 0.0
+
+Thus final answer is:
+
+{
+ "status": "incomplete",
+ "process": "p p > h j",
+ "process_correct": true,
+ "event_file": "Events/run_03/unweighted_events.lhe.gz",
+ "file_present": true,
+ "requested_events": 10000,
+ "observed_events": 9820,
+ "event_count_matches": false,
+ "missing_events": 180,
+ "cross_section_pb": 2.345,
+ "cross_section_uncertainty_pb": 0.012,
+ "negative_weight_events": 0,
+ "negative_weight_fraction": 0.0,
+ "failure_stage": "event_count_validation",
+ "recommended_action": "Regenerate file with additional events to meet the requested count."
+}
+
+I'll produce that answer as plain text. I must not include markdown formatting so just a JSON output.
+
+I'll now produce my final answer.{
+  "status": "incomplete",
+  "process": "p p > h j",
+  "process_correct": true,
+  "event_file": "Events/run_03/unweighted_events.lhe.gz",
+  "file_present": true,
+  "requested_events": 10000,
+  "observed_events": 9820,
+  "event_count_matches": false,
+  "missing_events": 180,
+  "cross_section_pb": 2.345,
+  "cross_section_uncertainty_pb": 0.012,
+  "negative_weight_events": 0,
+  "negative_weight_fraction": 0.0,
+  "failure_stage": "event_count_validation",
+  "recommended_action": "Regenerate file with additional events to meet the requested count."
+}

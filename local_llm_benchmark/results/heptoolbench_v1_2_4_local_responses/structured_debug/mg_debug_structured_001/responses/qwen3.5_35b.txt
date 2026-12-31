@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process_syntax_and_missing_command",
+  "faulty_lines": ["p p > e+ e-", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > e+ e- [QCD]", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "DY_ee",
+  "reason": "The process command is missing the 'generate' keyword and uses incorrect arrow syntax, while beam energy commands use invalid names instead of standard MadGraph directives."
+}

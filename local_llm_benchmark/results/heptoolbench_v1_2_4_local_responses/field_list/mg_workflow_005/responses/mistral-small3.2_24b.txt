@@ -1,0 +1,14 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+set lhapdf 250000
+set pdflib luminosity=1
+set pdflib beam1 6500
+set pdflib beam2 6500
+set nevents 10000
+set seed 42
+set shower pythia8
+set detector delphes
+set madspin off
+launch

@@ -1,0 +1,18 @@
+```text
+# Define proton
+define p = g u c d s u~ c~ d~ s~
+
+# Initial-state particles
+init = 1 2 3 4 5 6 7 8
+
+# Final-state particles
+final = 9 10
+
+# Beam energies
+beam1 = 6500 GeV
+beam2 = 6500 GeV
+
+# MadGraph command
+MG5_aMC(SM) + p(p = p) 2 -> 2(10) -- 13 TeV -- beam1 6500 -- beam2 6500 -- outputdir TTbar_P8_Delphes -- numEvents 10000 -- randSeed 42 -- shower Pythia8 -- delphes True -- MadSpin False
+
+```

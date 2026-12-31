@@ -1,0 +1,10 @@
+```json
+{
+ "model": "SM",
+ "initial_state": ["p", "p"],
+ "final_state": ["t", "Tbar"],
+ "beam_energy_gev": 6500,
+ "output_dir": "TTbar",
+ "nevents": 10000
+}
+```

@@ -1,0 +1,1 @@
+{"error_type": "Command Syntax/Function Call", "faulty_lines": ["p p > e+ e-", "set beam1 6500", "set beam2 6500"], "corrected_lines": ["generate p p -> e+ e-", "set ebeam1 6500", "set ebeam2 6500"], "output_dir": "DY_ee", "reason": "The process generation line must use 'generate', and the beam energy definitions require the explicit 'ebeam' prefix."}

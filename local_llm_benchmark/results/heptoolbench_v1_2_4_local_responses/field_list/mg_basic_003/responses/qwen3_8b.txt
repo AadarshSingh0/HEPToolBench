@@ -1,0 +1,5 @@
+model sm
+process p p > h j
+beam_energy 6500
+output HJ
+events 10000

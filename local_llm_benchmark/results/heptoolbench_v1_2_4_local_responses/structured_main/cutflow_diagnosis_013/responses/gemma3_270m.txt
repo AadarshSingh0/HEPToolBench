@@ -1,0 +1,13 @@
+```json
+{
+  "status": "<string>",
+  "final_signal_events": 10000,
+  "final_background_events": 500000,
+  "dominant_signal_loss_cut": 1,
+  "dominant_signal_loss_step_efficiency": 0.5,
+  "dominant_signal_loss_fraction": 0.2,
+  "s_over_sqrt_b": 100,
+  "statistically_usable": true,
+  "recommended_action": "final_signal_events > 100"
+}
+```

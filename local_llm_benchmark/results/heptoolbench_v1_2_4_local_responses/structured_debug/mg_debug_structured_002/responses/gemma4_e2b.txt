@@ -1,0 +1,1 @@
+{"error_type": "Invalid particle state", "faulty_lines": ["p p > t tbar"], "corrected_lines": ["p p > t t~"], "output_dir": "TTbar", "reason": "The top-pair production process must use the anti-top notation (t~) instead of tbar for correct MadGraph syntax."}

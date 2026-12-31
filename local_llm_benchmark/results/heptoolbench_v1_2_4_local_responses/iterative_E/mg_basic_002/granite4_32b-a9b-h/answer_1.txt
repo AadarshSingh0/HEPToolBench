@@ -1,0 +1,39 @@
+# Process card for inclusive top-pair production
+
+# Process definition
+p p > t t~ [QCD]
+
+# Add decay chains
+a = all = t > w+ b @1
+a = all = t~ > w- b~ @2
+a = all = w+ > l+ vl @3
+a = all = w- > l- vl~ @4
+
+# Process cuts
+cut = -1
+ptl = 10
+etal = 2.5
+drll = 0.4
+mmll = 0
+mmnl = 0
+ptllmin = 0
+
+# Couplings
+QED = 2
+QCD = 2
+
+# Renormalization and factorization scales
+fixed_ren_scale = True
+fixed_fac_scale = True
+scale = 91.188
+dsqrt_q2fact1 = 91.188
+dsqrt_q2fact2 = 91.188
+
+# Collider parameters
+lpp1 = 1
+lpp2 = 1
+ebeam1 = 6500
+ebeam2 = 6500
+
+# Output settings
+output = madevent

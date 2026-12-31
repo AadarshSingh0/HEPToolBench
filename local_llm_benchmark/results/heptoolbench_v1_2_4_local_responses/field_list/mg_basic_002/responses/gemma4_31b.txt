@@ -1,0 +1,5 @@
+from sm
+generate p p > t t~
+output TTbar
+set beam_energy 6500
+set events 10000

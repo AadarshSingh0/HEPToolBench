@@ -1,0 +1,4 @@
+import model sm
+generate p p > t t~
+output proc_sm_ttbar_13TeV
+launch -f --name=ttbar_run_13TeV

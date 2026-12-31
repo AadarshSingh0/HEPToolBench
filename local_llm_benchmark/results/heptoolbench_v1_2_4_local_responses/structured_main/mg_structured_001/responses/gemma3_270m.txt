@@ -1,0 +1,12 @@
+```json
+{
+  "model": "madgraph-sdrell-yan",
+  "initial_state": ["proton-proton"],
+  "final_state": ["proton-proton"],
+  "beam_energy_gev": 13,
+  "output_dir": "prdng-2024-07-15",
+  "nevents": [
+    "proton-proton collisions at a total center-of-mass energy of 13 TeV"
+  ]
+}
+```

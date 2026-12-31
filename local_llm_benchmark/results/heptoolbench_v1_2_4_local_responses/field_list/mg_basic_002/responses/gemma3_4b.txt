@@ -1,0 +1,9 @@
+```text
+    Model TTbar
+    l Model TTbar
+    l InitialState  pp
+    l FinalState  tt
+    l BeamEnergy  13000
+    l OutputDir   TTbar
+    l Nevt        10000
+```

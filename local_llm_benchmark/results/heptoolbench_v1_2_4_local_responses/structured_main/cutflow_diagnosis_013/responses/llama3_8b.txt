@@ -1,0 +1,15 @@
+Here is the output:
+
+```json
+{
+  "status": "OK",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Exactly one isolated lepton",
+  "dominant_signal_loss_step_efficiency": 0.4961516217449354,
+  "dominant_signal_loss_fraction": 0.5038483782550646,
+  "s_over_sqrt_b": 2.46,
+  "statistically_usable": false,
+  "recommended_action": "Reconsider cuts to achieve a final signal yield >= 100 events"
+}
+```

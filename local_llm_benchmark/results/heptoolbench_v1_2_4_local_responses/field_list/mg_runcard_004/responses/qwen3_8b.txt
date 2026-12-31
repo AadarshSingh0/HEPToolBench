@@ -1,0 +1,6 @@
+value = nevents = 10000  
+value = seed = 42  
+value = ebeam1 = 6500  
+value = ebeam2 = 6500  
+value = pmin = 20  
+value = etamax = 2.5

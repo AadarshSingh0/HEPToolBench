@@ -1,0 +1,16 @@
+```json
+{
+  "status": "valid",
+  "number_of_events": 10000,
+  "seed_fixed": 42,
+  "seed_value": 42,
+  "isr_enabled": true,
+  "fsr_enabled": true,
+  "mpi_enabled": true,
+  "hadronization_enabled": true,
+  "hepmc_output_enabled": true,
+  "missing_or_wrong_settings": ["<string>"],
+  "failure_stage": "run_01/unweighted_events.lhe.gz",
+  "recommended_fix": "on"
+}
+```

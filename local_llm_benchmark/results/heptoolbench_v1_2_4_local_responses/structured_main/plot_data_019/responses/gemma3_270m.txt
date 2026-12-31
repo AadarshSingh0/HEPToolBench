@@ -1,0 +1,18 @@
+```json
+{
+  "status": "success",
+  "scan_parameter": "mS",
+  "x_label": "mS",
+  "y_label": " GeV",
+  "x_values_gev": ["12.40"],
+  "y_values_pb": ["0.40"],
+  "yerr_values_pb": ["0.30"],
+  "number_of_plot_points": 1,
+  "log_y": true,
+  "benchmark_marker": {
+    "mass_gev": "12.40",
+    "cross_section_pb": "0.40"
+  },
+  "safe_to_plot": true
+}
+```

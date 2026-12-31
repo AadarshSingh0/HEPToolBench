@@ -1,0 +1,18 @@
+```
+#
+# MadGraph process card for Higgs plus jet production
+#
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+model SM
+
+process p p > h j
+
+beam_1 6500. 6500. 13.
+beam_2 6500. 6500. 13.
+
+output HJ
+generate 10000
+```

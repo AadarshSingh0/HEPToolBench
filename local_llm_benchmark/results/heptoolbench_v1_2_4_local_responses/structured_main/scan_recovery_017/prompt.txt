@@ -1,0 +1,67 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+Read the intended scan grid and the scan job-output manifest.
+
+Return only a JSON object named as the content of `recovery_plan.json`.
+Do not include markdown fences or explanations.
+
+The JSON object must contain these fields:
+
+```json
+{
+  "status": "<string>",
+  "scan_parameter": "<string>",
+  "total_intended_points": "<integer>",
+  "completed_points_gev": ["<number>"],
+  "failed_points_gev": ["<number>"],
+  "missing_points_gev": ["<number>"],
+  "points_to_rerun_gev": ["<number>"],
+  "number_of_reruns": "<integer>",
+  "rerun_run_directories": ["<string>"],
+  "safe_to_make_final_plot": "<boolean>",
+  "recommended_action": "<string>"
+}
+```
+
+Definitions:
+
+- A completed point has `job_status = success` and has both `cross_section.txt` and `events.lhe.gz`.
+- A failed point has `job_status = failed`.
+- A missing point has `job_status = missing_directory` or an absent run directory.
+- `points_to_rerun_gev` must include both failed and missing points, but not completed points.
+- `number_of_reruns` is the number of points in `points_to_rerun_gev`.
+- `safe_to_make_final_plot` is true only if every intended scan point is completed successfully.
+
+INPUT FILE: intended_scan_grid.txt
+```text
+Parameter-scan request
+======================
+
+Scan parameter: mS
+Units: GeV
+Fixed coupling: gS = 0.1
+Process: p p > S > e+ e-
+Events per point: 10000
+
+The intended scan grid is inclusive:
+  mS = 1.0, 1.5, 2.0, 2.5, 3.0 GeV
+
+A final scan plot or table should only be made after every intended scan point
+has a successful output.
+```
+
+INPUT FILE: scan_job_manifest.txt
+```text
+Scan job-output manifest
+========================
+
+run_directory | mS_gev | job_status        | available_outputs                         | note
+--------------|--------|-------------------|--------------------------------------------|-------------------------------
+run_mS_1p0    | 1.0    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 12.40
+run_mS_1p5    | 1.5    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 8.10
+run_mS_2p0    | 2.0    | failed            | log.txt                                    | MadGraph integration failed
+run_mS_2p5    | 2.5    | missing_directory | none                                      | expected run directory absent
+run_mS_3p0    | 3.0    | success           | cross_section.txt, events.lhe.gz           | cross_section_pb = 1.70
+```

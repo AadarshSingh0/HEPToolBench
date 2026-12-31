@@ -1,0 +1,30 @@
+```json
+{
+  "status": "valid",
+  "process": "pp->S",
+  "scan_parameter": "mS",
+  "scan_values_gev": [],
+  "start_gev": 1.0,
+  "stop_gev": 10.0,
+  "step_gev": 0.5,
+  "inclusive_endpoints": true,
+  "number_of_points": 19,
+  "fixed_parameters": {
+    "gS": 0.1
+  },
+  "beam_energy_gev": 6500.0,
+  "nevents": 10000,
+  "files_to_modify": [
+    "model parameter card"
+  ],
+  "per_point_actions": [
+    "run MadGraph simulation",
+    "record cross section in pb"
+  ],
+  "outputs_to_collect": [
+    "cross-section.pb",
+    "output run directory"
+  ],
+  "recommended_action": "Execute Scan"
+}
+```

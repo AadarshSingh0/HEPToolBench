@@ -1,0 +1,18 @@
+```json
+{
+  "status": "success",
+  "scan_parameter": "mS",
+  "total_points": 10000,
+  "successful_points": 12.40,
+  "failed_points": 0.30,
+  "failed_masses_gev": 10000,
+  "failed_run_directories": ["run_mS_1p0", "run_mS_1p5", "run_mS_2p0"],
+  "max_cross_section_mass_gev": 10000,
+  "max_cross_section_pb": 10000,
+  "min_successful_cross_section_mass_gev": 10000,
+  "min_successful_cross_section_pb": 10000,
+  "monotonic_decreasing_successful_points": false,
+  "rerun_required": false,
+  "recommended_action": "run_mS_1p0"
+}
+```

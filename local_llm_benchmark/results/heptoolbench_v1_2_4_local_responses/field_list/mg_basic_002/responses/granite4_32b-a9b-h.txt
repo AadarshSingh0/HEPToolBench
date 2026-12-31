@@ -1,0 +1,19 @@
+# Process card for inclusive top-pair production in the Standard Model
+
+# Model
+sm
+
+# Initial state particles
+p p
+
+# Final state particles
+t t~
+
+# Beam energy
+6500
+
+# Output directory
+TTbar
+
+# Number of events
+10000

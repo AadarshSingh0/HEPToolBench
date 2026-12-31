@@ -1,0 +1,24 @@
+```json
+{
+  "status": "valid",
+  "process": "/path/to/mg5_a_mc@NLO/p-p_S-e+e- /p p > S > e+ e- at NLO -H MATHMOD=ME,SME --init = SM4 --no-hadronic-topologies --all-trees",
+  "scan_parameter": "mS",
+  "scan_values_gev": [1.0, 2.5, 3.99999],
+  "start_gev": 1,
+  "stop_gev": 10,
+  "step_gev": 0.5,
+  "inclusive_endpoints": false,
+  "number_of_points": null,
+  "fixed_parameters": {
+    "gS": 0.1
+  },
+  "beam_energy_gev": 6500,
+  "nevents": 10000,
+  "files_to_modify": ["/path/to/mg5_a_mc@NLO/p-p_S-e+e- /p p > S > e+ e- at NLO --init"],
+  "per_point_actions": [
+    "/path/to/run/simulation -n <point_number> -o run_<point_number>"
+  ],
+  "outputs_to_collect": ["run_dir/<point_number>", "<point_number>.sxt", "/path/to/mg5_a_mc@NLO/p-p_S-e+e- /p p > S > e+ e-/cmeth/sumptree"],
+  "recommended_action": "Modify the model parameter card for each point, run simulation and collect outputs."
+}
+```

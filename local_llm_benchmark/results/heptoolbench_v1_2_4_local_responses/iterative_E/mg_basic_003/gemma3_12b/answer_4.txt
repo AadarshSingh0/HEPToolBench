@@ -1,0 +1,13 @@
+```proc_card.dat
+!
+! MadGraph5_aMC@NLO process card
+!
+! p p > h j
+!
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+import model SM
+generate p p > h j
+```

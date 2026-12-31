@@ -1,0 +1,13 @@
+```json
+{
+  "status": "success",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09375,
+  "dominant_signal_loss_fraction": 0.90625,
+  "s_over_sqrt_b": 4.33,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal yield or reduce background contamination in the transverse-mass window cut."
+}
+```

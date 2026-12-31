@@ -1,0 +1,5 @@
+import model_v4
+generate p p > t t~
+define p = g u c d s u~ c~ d~ s~
+output TTbar_P8_Delphes
+launch TTbar_P8_Delphes --name=run10k --seed=42 --lpp1=1 --lpp2=1 --ebem1=6500.0 --ebem2=6500.0 shower=Pythia8 detector=Delphes

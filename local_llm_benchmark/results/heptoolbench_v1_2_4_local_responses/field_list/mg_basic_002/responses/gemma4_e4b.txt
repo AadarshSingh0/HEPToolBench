@@ -1,0 +1,8 @@
+```dat
+model=SM
+initial_particles=p p
+final_particles=t tbar
+beam_energy=6500
+out_dir=TTbar
+n_events=10000
+```

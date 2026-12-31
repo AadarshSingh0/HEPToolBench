@@ -1,0 +1,11 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ e-
+
+output DY_ee
+launch
+
+beam_energy = 6500
+beam_energy = 6500
+events = 10000

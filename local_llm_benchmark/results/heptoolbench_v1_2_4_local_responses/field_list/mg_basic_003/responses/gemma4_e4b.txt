@@ -1,0 +1,19 @@
+```text
+# MadGraph process card content for p p -> h j
+# Process: p p > h j
+# Model: Standard Model
+# Beam Energy: 6500 GeV (13 TeV / 2)
+# Output Directory: HJ
+# Number of Events: 10000
+
+# Since MadGraph processes typically assume definitions for the particles (h, j, p)
+# and the physics model is Standard Model, we specify the inputs.
+
+process p p > h j
+model SM
+initial_state_particles p p
+final_state_particles h j
+beam_energy 6500
+output_directory HJ
+number_of_events 10000
+```

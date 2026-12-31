@@ -1,0 +1,11 @@
+{
+  "error_type": "MadGraph syntax",
+  "faulty_lines": [
+    "import model sm"
+  ],
+  "corrected_lines": [
+    "generate p(p,13 TeV) > e(e+e-)"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "\"Use valid MadGraph beam-energy commands for protons.\""
+}

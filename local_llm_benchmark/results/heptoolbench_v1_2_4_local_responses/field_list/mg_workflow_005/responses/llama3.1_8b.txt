@@ -1,0 +1,14 @@
+```
+p p > t t~
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > t t~
+output: TTbar_P8_Delphes
+numberOfEvents = 10000
+randomSeed = 42
+beamEnergy[1] = 6500 GeV
+beamEnergy[2] = 6500 GeV
+showerLibrary = Pythia8
+detectorSimulation = Delphes
+useMadSpin = False
+```

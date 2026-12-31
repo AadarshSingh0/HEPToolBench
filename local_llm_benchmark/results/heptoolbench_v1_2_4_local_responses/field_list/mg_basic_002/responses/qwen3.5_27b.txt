@@ -1,0 +1,16 @@
+[run]
+nevents = 10000
+mode = full_analysis
+lhapdf = true
+lupdg = .true.
+[beam]
+p1 = p
+p2 = p
+EBeam1 = 6500.0
+EBeam2 = 6500.0
+[output]
+out_dir = TTbar
+[model]
+model = sm
+[process]
+add process p p > t t~

@@ -1,0 +1,2 @@
+import model sm
+generate p p > t t~ QCD=0 QED=0

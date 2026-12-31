@@ -1,0 +1,7 @@
+import model sm
+
+generate p p > t t~
+
+output TTbar_P8_Delphes
+
+launch --num_threads=4 --tag=run_01

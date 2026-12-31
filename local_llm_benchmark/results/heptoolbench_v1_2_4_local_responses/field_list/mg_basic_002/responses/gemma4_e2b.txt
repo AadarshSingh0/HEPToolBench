@@ -1,0 +1,9 @@
+model
+```text
+model = SM
+initial_state = p p
+final_state = t t t b
+beam_energy = 6500
+output_dir = TTbar
+num_events = 10000
+```

@@ -1,0 +1,8 @@
+```text
+# Task: Top-Pair MadGraph Card From Free-Form Instruction
+
+Write a complete MadGraph process card for inclusive top-pair production.
+
+```text
+p p > t t~
+```

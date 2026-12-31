@@ -1,0 +1,26 @@
+```json
+{
+  "status": "patch",
+  "file_to_modify": "param_card_excerpt.dat",
+  "scan_point_label": "mS = 3.5 GeV, gS = 0.1, decay width = 9000001",
+  "updates": [
+    {
+      "block": "mS = 3.5 GeV",
+      "identifier": "mS = 3.5 GeV",
+      "parameter": "mS = 3.5 GeV",
+      "old_value": "mS = 3.5 GeV",
+      "new_value": "mS = 3.5 GeV",
+      "unit": " GeV"
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "mS = 3.5 GeV",
+      "identifier": "mS = 3.5 GeV",
+      "parameter": "mS = 3.5 GeV",
+      "value": "mS = 3.5 GeV",
+      "reason": "The mS scalar mass is equal to the 3.5 GeV scalar coupling."
+    }
+  ]
+}
+```

@@ -1,0 +1,15 @@
+```json
+{
+  "status": "<string>",
+  "scan_parameter": "<string>",
+  "total_intended_points": 10000,
+  "completed_points_gev": ["run_mS_1p0", "run_mS_1p5"],
+  "failed_points_gev": ["run_mS_2p0", "run_mS_2p5"],
+  "missing_points_gev": ["run_mS_3p0"],
+  "points_to_rerun_gev": ["run_mS_1p0", "run_mS_1p5"],
+  "number_of_reruns": 1,
+  "rerun_run_directories": ["run_mS_1p0", "run_mS_1p5"],
+  "safe_to_make_final_plot": true,
+  "recommended_action": "run_mS_1p0"
+}
+```

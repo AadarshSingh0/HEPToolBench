@@ -1,0 +1,5 @@
+```
+import model /opt/MG5_aMC/models/SM/
+generate p p > t t~ QCD=4 @1
+output ttbar_run
+```

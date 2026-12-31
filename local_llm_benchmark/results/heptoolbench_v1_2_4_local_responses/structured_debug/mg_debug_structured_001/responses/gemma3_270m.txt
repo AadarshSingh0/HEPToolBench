@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "invalid process command",
+  "faulty_lines": ["<line copied from the broken input card>", "<another faulty line if relevant>"],
+  "corrected_lines": ["<corrected MadGraph line>", "<another corrected line if relevant>"],
+  "output_dir": "DY_ee",
+  "reason": "The problem is that the `p` command failed to generate a valid `beam1` or `beam2` command."
+}
+```

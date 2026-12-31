@@ -1,0 +1,8 @@
+```plaintext
+# proc_card.dat
+import model sm
+import model susy
+generate p p > t~ t
+output
+```
+

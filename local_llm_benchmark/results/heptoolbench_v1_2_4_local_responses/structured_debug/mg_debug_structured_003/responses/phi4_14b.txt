@@ -1,0 +1,17 @@
+```json
+{
+  "error_type": "process_command_missing_output",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "set ebeam1 6500",
+    "set ebeam2 6500",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "Fixed process command syntax, corrected beam commands, and output directory."
+}
+```

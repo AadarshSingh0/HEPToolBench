@@ -1,0 +1,31 @@
+```
+# MadGraph card for p p > h j
+
+# QCD Model
+import model QCD
+
+# Define initial and final state particles
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# Define the process
+generate p p > h j
+
+# Order of the process
+order 1
+
+# Random number seed
+random 12345
+
+# Print parameters in the output file
+print_parameters
+
+# Output directory
+export HJ
+
+# Number of events to generate
+number_events 10000
+
+# Beam energy (in GeV)
+lhe_prefix "13000:"
+```

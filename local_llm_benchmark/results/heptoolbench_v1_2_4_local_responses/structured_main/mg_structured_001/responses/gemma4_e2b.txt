@@ -1,0 +1,16 @@
+```json
+{
+  "model": "Drell-Yan",
+  "initial_state": [
+    "proton",
+    "proton"
+  ],
+  "final_state": [
+    "electron",
+    "positron"
+  ],
+  "beam_energy_gev": 6500,
+  "output_dir": "DY_ee",
+  "nevents": 10000
+}
+```

@@ -1,0 +1,14 @@
+{
+  "model": "SM",
+  "initial_state": [
+    "proton",
+    "proton"
+  ],
+  "final_state": [
+    "Higgs",
+    "jet"
+  ],
+  "beam_energy_gev": 6500,
+  "output_dir": "HJ",
+  "nevents": 10000
+}

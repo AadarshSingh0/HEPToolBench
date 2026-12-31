@@ -1,0 +1,10 @@
+```text
+10000 = nevents
+42 = iseed
+1 = lpp1
+1 = lpp2
+6500.0 = ebeam1
+6500.0 = ebeam2
+10.0 = ptl
+2.5 = etal
+```

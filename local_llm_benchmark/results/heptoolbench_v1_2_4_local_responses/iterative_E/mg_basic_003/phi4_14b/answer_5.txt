@@ -1,0 +1,15 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j QCD^2==2
+
+output HJ
+
+launch HJ
+```
+
+**Explanation:**
+
+- The error occurred because the `QCD=4` was interpreted as `QCD<=4`, which might not have been sufficient to generate the necessary diagrams. 
+- By specifying `QCD^2==2`, we are explicitly asking for diagrams with exactly two QCD vertices, which should generate the desired diagrams for the Higgs plus jet process.

@@ -1,0 +1,12 @@
+```text
+generate p p > t t~ QCD=2
+set PDF CTEQ6L1
+set LHEF TTbar_P8_Delphes/events.lhe
+set MADGRAPH_FLAG do_pythia8 True
+set MADGRAPH_FLAG do_delphes True
+set MADGRAPH_FLAG use_madsspin False
+set EVT_LIST 10000
+set BEAM_ENERGIES 6500 6500
+set MADGRAPH_CARD_PARAMS random_seed=42
+launch
+```

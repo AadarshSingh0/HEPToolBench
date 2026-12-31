@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Analysis cutflow",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Missing ET > 30 GeV",
+  "dominant_signal_loss_step_efficiency": 0.1,
+  "dominant_signal_loss_fraction": 0.9,
+  "s_over_sqrt_b": 4.58,
+  "statistically_usable": false,
+  "recommended_action": "Increase the Missing ET > 30 GeV cut threshold"
+}
+```

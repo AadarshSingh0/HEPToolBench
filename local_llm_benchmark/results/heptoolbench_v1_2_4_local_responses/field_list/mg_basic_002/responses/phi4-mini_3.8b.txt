@@ -1,0 +1,21 @@
+```text
+# Top-Pair Production at 13 TeV
+
+# Model
+cmst:sm:SM
+
+# Initial State Particles
+initial-particles: p p
+
+# Final State Particles
+final-particles: t t~ bar
+
+# Beam Energy
+beam-energy: 6500
+
+# Output Directory
+output-directory: TTbar
+
+# Number of Events
+number-of-events: 10000
+```

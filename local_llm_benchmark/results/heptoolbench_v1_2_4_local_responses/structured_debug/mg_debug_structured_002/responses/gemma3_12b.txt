@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process definition and anti-particle",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p > t t~"],
+  "output_dir": "TTbar",
+  "reason": "The process definition was incorrect, using 'tbar' instead of 't~' for the anti-top and requiring a generate command."
+}
+```

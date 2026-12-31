@@ -1,0 +1,68 @@
+Here is the completed MadGraph5 script content:
+
+```text
+import model p p > t t~
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > t t~
+output TTbar_P8_Delphes
+set nevents=10000
+set iseed=42
+set lpp1=1
+set lpp2=1
+set ebeam1=6500.0
+set ebeam2=6500.0
+set pdlabel=nn23lo1
+set lhaid=230000
+set scale=91.188
+set dsqrt_q2fact1=91.188
+set dsqrt_q2fact2=91.188
+set gridpack=False
+set time_of_flight=-1.0
+set event_norm=average
+
+# Parton level cuts definition
+set dsqrt_shat=15.0
+set ptl=10.0
+set ptlmax=-1.0
+set pt_min_pdg={6: 100, 25: 50}
+set pt_max_pdg={6: 100, 25: 50}
+
+# Maximum and minimum absolute rapidity
+set etal=2.5
+set etalmin=0.0
+set eta_min_pdg={6: 2.5, 23: 5}
+set eta_max_pdg={6: 2.5, 23: 5}
+
+# Minimum and maximum DeltaR distance
+set drll=0.4
+set drllmax=-1.0
+
+# Minimum and maximum invariant mass for pairs
+set mmll=0.0
+set mmllmax=-1.0
+set mxx_min_pdg={6:250}
+set mxx_only_part_antipart=False
+
+# Minimum and maximum invariant mass for all letpons
+set mmnl=0.0
+set mmnlmax=-1.0
+
+# Minimum and maximum pt for 4-momenta sum of leptons / neutrino
+set ptllmin=0.0
+set ptllmax=-1.0
+
+# Inclusive cuts
+set xptl=0.0
+
+# Control the pt's of leptons sorted by pt
+set ptl1min=0.0
+set ptl1max=-1.0
+set ptl2min=0.0
+set ptl2max=-1.0
+
+# maximal pdg code for quark to be considered as a light jet
+set maxjetflavor=4
+```
+
+Please note that you may need to adjust the `nevents` and `iseed` settings depending on your specific needs.

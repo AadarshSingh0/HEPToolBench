@@ -1,0 +1,7 @@
+Here is the corrected `proc_card.dat` content:
+
+```
+import model SM
+define p = u~ u~ d~ d~ c~ c~ s~ s~ b~ b~
+p p > t~ t~
+```

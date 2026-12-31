@@ -62,6 +62,11 @@ It reads these files:
 
 **Rerunning the scoring and the classification is not possible from this package.** `score_E.py` and `classify_E.py` need `raw/`, which holds the model responses, MadGraph logs and kept cards and is not released. Both stop if it is absent. `classify_E.py` also reads the hand-review file, whose content is the `class` and `reason` columns of `classes_E.csv`. With the authors' local copies of these files, the released scripts reproduce `records_E.csv` and `classes_E.csv` byte for byte. The run driver, which made the model calls, is not included; the first run's driver was not released either.
 
+**The answers themselves have been public since v1.2.4.** They are in `../../heptoolbench_v1_2_4_local_responses/iterative_E/`.
+- 468 of the 476 answers are released. The other 8 are listed, with the reason, in that folder's `not_released.csv`.
+- `rescore_public_responses.py` there reproduces the official and tolerant score, pass and failure-mode columns of `records_E.csv`.
+- S1, S2 and the MadGraph columns need the MadGraph logs, so they cannot be checked from the release.
+
 ## Frozen record
 
 Run in this folder, `grep -v '^#' FREEZE_E.txt | sha256sum -c` checks 57 lines:

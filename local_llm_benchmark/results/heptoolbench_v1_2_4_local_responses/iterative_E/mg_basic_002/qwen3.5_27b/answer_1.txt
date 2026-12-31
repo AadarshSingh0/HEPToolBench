@@ -1,0 +1,4 @@
+import model sm
+define p = g u u~ c c~ d d~ s s~ b b~
+generate p p > t t~
+output top_pair_13tev

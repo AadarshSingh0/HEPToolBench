@@ -1,0 +1,16 @@
+```json
+{
+  "model": "Standard Model",
+  "initial_state": [
+    "proton",
+    "proton"
+  ],
+  "final_state": [
+    "top",
+    "antitop"
+  ],
+  "beam_energy_gev": 6500,
+  "output_dir": "TTbar",
+  "nevents": 10000
+}
+```

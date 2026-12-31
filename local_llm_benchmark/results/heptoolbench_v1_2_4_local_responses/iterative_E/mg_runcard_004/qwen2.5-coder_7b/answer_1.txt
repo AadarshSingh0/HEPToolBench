@@ -1,0 +1,12 @@
+```text
+10000 = nevents ! Number of unweighted events requested 
+42 = iseed   ! rnd seed (0=assigned automatically=default))
+1 = lpp1    ! beam 1 type 
+1 = lpp2    ! beam 2 type
+6500.0 = ebeam1  ! beam 1 total energy in GeV
+6500.0 = ebeam2  ! beam 2 total energy in GeV
+10.0 = ptl  ! minimum pt for the charged leptons 
+-1.0 = ptlmax  ! maximum pt for the charged leptons
+2.5 = etal    ! max rap for the charged leptons 
+-1.0 = etalmin ! min rap for the charged leptons
+```

@@ -1,0 +1,7 @@
+{
+"error_type": "InvalidProcess",
+"faulty_lines": ["p p > t tbar"],
+"corrected_lines": ["generate p p > t~ t~", "output TTbar"],
+"output_dir": "TTbar",
+"reason": "\"Fixed invalid process command and specified correct output directory\""
+}

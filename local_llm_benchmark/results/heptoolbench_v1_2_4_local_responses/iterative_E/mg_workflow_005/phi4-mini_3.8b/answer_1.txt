@@ -1,0 +1,47 @@
+```
+# MadGraph5_aMC@NLO run_card.dat file
+
+# Tag name for the run (one word)                                    *
+  run_tag = TTbar_P8_Delphes 
+
+# Number of events and rnd seed                                      *
+  nevents = 10000 
+  iseed = 0 
+
+# Collider type and energy                                           *
+  lpp1 = 1 
+  lpp2 = 1 
+  ebeam1 = 6500.0 
+  ebeam2 = 6500.0 
+
+# Phase-Space Optimization strategy (basic options)
+  sde_strategy = 1 
+
+# Standard Cuts                                                      *
+  ptl = 10.0 
+  pt_max_pdg = {6: 100, 25: 50} 
+  pt_min_pdg = {6: 0, 23: 0} 
+  etal = 2.5 
+  etalmin = 0.0 
+  eta_min_pdg = {6: 2.5, 23: 5} 
+  eta_max_pdg = {6: 5, 23: 2.5} 
+  drll = 0.4 
+  mmll = 0.0 
+  mmllmax = 1.0 
+  ptllmin = 0.0 
+  ptllmax = 1.0 
+
+# Detector simulation settings                                   *
+  delphes = ON 
+  pythia8 = ON 
+
+# MadSpin settings                                                 *
+  madspin = OFF 
+
+# Output settings                                               *
+  output_mode = standalone 
+  output_dir = TTbar_P8_Delphes 
+
+# Shower/hadronization settings                                   *
+  shower = Pythia8 
+```

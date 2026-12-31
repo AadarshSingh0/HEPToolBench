@@ -1,0 +1,17 @@
+```
+define p = g u c d s ~u ~c ~d ~s
+define e = ~e e~ ve~ vmu~ vm~ vtau~ vt~
+
+import model sm
+
+# model: sm
+# beam energy: 6500
+# initial-state particles: p p
+# final-state particles: t t~
+# output directory: TTbar
+# number of generated events: 10000
+
+generate p p > t t~
+output TTbar
+launch
+```

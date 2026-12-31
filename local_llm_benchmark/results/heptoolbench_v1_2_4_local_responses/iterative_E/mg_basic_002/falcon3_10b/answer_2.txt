@@ -1,0 +1,4 @@
+import model SM
+generate p p > t t~ QCD=2
+output run_card.dat
+launch run_tag -f

@@ -1,0 +1,28 @@
+Here is the JSON object describing the patch that should be applied to `param_card.dat`:
+
+```json
+{
+  "status": "OK",
+  "file_to_modify": "param_card.dat",
+  "scan_point_label": "New scalar particle S",
+  "updates": [
+    {
+      "block": "BLOCK MASS",
+      "identifier": "9000001",
+      "parameter": "mS",
+      "old_value": 1.0,
+      "new_value": 3.5,
+      "unit": "GeV"
+    },
+    {
+      "block": "BLOCK COUPLINGS",
+      "identifier": "1",
+      "parameter": "gS",
+      "old_value": 5e-2,
+      "new_value": 0.1,
+      "unit": null
+    }
+  ],
+  "unchanged": []
+}
+```

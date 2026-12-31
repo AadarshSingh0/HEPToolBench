@@ -1,0 +1,1 @@
+{"error_type": "Process/Output Mismatch", "faulty_lines": ["process p p -> h jet", "output HiggsJet"], "corrected_lines": ["process p p -> h j", "output HJ"], "output_dir": "HJ", "reason": "The process command used the literal 'jet' instead of the required multiparticle label 'j', and the output directory name was incorrect."}

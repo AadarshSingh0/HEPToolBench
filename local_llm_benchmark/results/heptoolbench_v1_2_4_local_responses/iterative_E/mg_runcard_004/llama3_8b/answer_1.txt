@@ -1,0 +1,14 @@
+Here are the relevant `run_card.dat` assignment lines:
+
+```
+10000 = nevents
+42 = iseed
+6500.0 = ebeam1
+6500.0 = ebeam2
+20 = ptl
+2.5 = etal
+0.4 = drll
+0.0 = mmll
+```
+
+Let me know if you need anything else!

@@ -1,0 +1,12 @@
+```text
+generate p p > t t~
+output TTbar_P8_Delphes
+launch
+set ebeam1 6500
+set ebeam2 6500
+set nevents 10000
+set iseed 42
+set shower Pythia8
+set detector Delphes
+set MadSpin off
+```

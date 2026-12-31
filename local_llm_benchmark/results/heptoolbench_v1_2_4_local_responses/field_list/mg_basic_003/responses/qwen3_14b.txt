@@ -1,0 +1,7 @@
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+model sm
+beamenergy 6500
+output HJ
+nevents 10000

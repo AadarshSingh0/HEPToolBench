@@ -1,0 +1,9 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ e-
+output DY_ee
+launch beam_energies=6500,6500
+generate 10000
+```

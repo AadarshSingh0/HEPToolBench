@@ -1,0 +1,15 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ e-
+
+output DY_ee
+launch
+
+# Fill the beam energies below for 13 TeV pp collisions.
+set ebeam = 6500.
+set ibeam = 1
+set npyth = 0
+set nevents = 10000
+```

@@ -1,0 +1,6 @@
+The issue seems to be that the `define` command is not being executed correctly. Here is a revised version of the `proc_card.dat` file that should fix the problem:
+
+```
+import model SM
+p p > t~ t~
+```

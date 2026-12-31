@@ -1,0 +1,18 @@
+```json
+{
+  "status": "success",
+  "process": "hard_process",
+  "requested_events": 10000,
+  "lhe_present": false,
+  "lhe_events": 10000,
+  "pythia8_requested": false,
+  "pythia8_present": false,
+  "pythia8_events": 10000,
+  "delphes_requested": false,
+  "delphes_present": false,
+  "missing_outputs": ["<string>"],
+  "event_count_consistent": true,
+  "failure_stage": "hard_process",
+  "recommended_action": "double_check"
+}
+```

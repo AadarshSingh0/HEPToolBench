@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "invalid_process_syntax",
+  "faulty_lines": ["define p = g u c d s u~ c~ d~ s~", "p p > t tbar"],
+  "corrected_lines": [
+    "generate p p > t t~",
+    "set ebeam1 = 6500",
+    "set ebeam2 = 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "\"tbar\" is invalid; use \"t~\", and remove unnecessary beam definitions while fixing syntax to standard MadGraph format."
+}
+```

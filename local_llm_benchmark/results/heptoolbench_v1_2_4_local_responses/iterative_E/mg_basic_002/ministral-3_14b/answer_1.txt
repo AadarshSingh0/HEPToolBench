@@ -1,0 +1,11 @@
+```
+import model SM
+
+define p = g u u~ d d~ s s~ c c~ b b~
+
+generate p p > t t~ QCD=4 @1
+
+output run_tag
+
+launch
+```

@@ -1,0 +1,10 @@
+```
+import model sm
+set beam1 p
+set beam2 p
+generate p p > t t~
+set ebeam1 6500
+set ebeam2 6500
+set output TTbar
+set nevts 10000
+```

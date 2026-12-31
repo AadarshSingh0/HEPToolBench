@@ -1,0 +1,17 @@
+```python
+import os
+import re
+
+try:
+    # Example: Assuming you have a file named 'my_file.txt'
+    file_content = 'my_file.txt'
+    try:
+        with open('my_file.txt', 'r') as file:
+            file_content = file.read()
+    except FileNotFoundError:
+        print("Error: 'my_file.txt' not found.")
+        return None
+    print(file_content)
+except Exception as e:
+    print(f"An error occurred: {e}")
+```

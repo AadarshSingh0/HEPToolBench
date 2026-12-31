@@ -1,0 +1,10 @@
+```text
+model = SM
+p = p
+p = p
+h = h
+j = j
+beam_energy = 6500
+output_dir = HJ
+num_events = 10000
+```

@@ -2,8 +2,8 @@ cff-version: 1.2.0
 message: "If you use HEPToolBench, please cite this software and the associated paper."
 title: "HEPToolBench"
 type: software
-version: "1.2.3"
-date-released: 2026-12-30
+version: "1.2.4"
+date-released: 2026-12-31
 authors:
   - family-names: "Singh"
     given-names: "Aadarsh"
@@ -13,9 +13,9 @@ authors:
     affiliation: "Indian Institute of Science"
 abstract: >-
   HEPToolBench is a deterministic benchmark for evaluating language models
-  on high-energy-physics software workflows. Version 1.2.3 contains 31 tasks,
+  on high-energy-physics software workflows. Version 1.2.4 contains 31 tasks,
   artifact-based validators and scorers, model runners, curated results,
-  and reproducibility metadata.
+  the answers of the locally served models, and reproducibility metadata.
 keywords:
   - high-energy physics
   - large language models

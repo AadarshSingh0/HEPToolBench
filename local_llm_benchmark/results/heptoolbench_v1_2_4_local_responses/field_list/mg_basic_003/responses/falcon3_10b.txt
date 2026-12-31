@@ -1,0 +1,21 @@
+```text
+process all = h j 
+
+parameters = mt 91.1876 mtau 17.7684 mU 4.2 GeV mC 1.273 GeV mD 4.658 GeV mS 95 MeV me 0.510999 GeV mH 125 GeV mp 938.272 MeV mpi 249.080 MeV mP 139.57018 GeV meff 6500 GeV 
+
+initial-state q: p 
+initial-state q: p 
+
+final-state q: h 
+final-state q: j 
+
+lhco 
+
+directory HJ 
+
+noshow 
+
+nohist 
+
+run 10000 
+```

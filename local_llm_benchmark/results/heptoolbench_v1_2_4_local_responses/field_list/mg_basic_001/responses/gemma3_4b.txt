@@ -1,0 +1,12 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+# Fill the process line below.
+p p > e+ e-
+
+output DY_ee
+launch
+beam 13000
+events 10000
+```

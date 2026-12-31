@@ -3,7 +3,7 @@
 This directory contains selected, curated result artifacts distributed with
 HEPToolBench for reproducibility.
 
-## HEPToolBench v1.2.3 (B1_W1_S1R_C2)
+## HEPToolBench v1.2.4 (B1_W1_S1R_C2)
 
 [`heptoolbench_v1_2_2/`](heptoolbench_v1_2_2/) contains the archived v1.2.1
 responses rescored with the v1.2.2 scorers (rules A, B and C1 to C9): the
@@ -18,6 +18,13 @@ adds [`iterative_E/`](heptoolbench_v1_2_2/iterative_E/), run E (the
 documentation-and-feedback study on 30 local deployments), and changes nothing
 else in the package. v1.2.2 supersedes v1.2.1 below, which remains for
 reproducibility.
+
+v1.2.4 adds [`heptoolbench_v1_2_4_local_responses/`](heptoolbench_v1_2_4_local_responses/):
+the 1,308 answers of the 30 locally served deployments to the 23 structured
+tasks, the field-list ablation and run E. Its `rescore_public_responses.py`
+rescores them, and the 240 native answers, with the public scorers. Hosted-model
+answers are excluded. In the package, v1.2.4 rewords two Paper A figure labels
+and corrects the README lines about response text.
 
 ## HEPToolBench v1.2.1 (B1_W1_S1R)
 

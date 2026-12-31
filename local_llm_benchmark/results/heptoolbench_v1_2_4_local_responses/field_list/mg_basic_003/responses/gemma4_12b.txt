@@ -1,0 +1,5 @@
+model SM
+p p > h j
+beam 6500
+output HJ
+lons 10000

@@ -1,0 +1,13 @@
+```json
+{
+  "status": "cutflow diagnosed",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Exactly one isolated lepton",
+  "dominant_signal_loss_step_efficiency": 0.62,
+  "dominant_signal_loss_fraction": 0.38,
+  "s_over_sqrt_b": 0.01,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal yield to meet statistical usability criteria."
+}
+```

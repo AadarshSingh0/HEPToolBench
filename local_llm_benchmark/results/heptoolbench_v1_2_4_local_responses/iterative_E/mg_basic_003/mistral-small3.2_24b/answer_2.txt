@@ -1,0 +1,7 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j QCD=1
+output HJ -f
+```

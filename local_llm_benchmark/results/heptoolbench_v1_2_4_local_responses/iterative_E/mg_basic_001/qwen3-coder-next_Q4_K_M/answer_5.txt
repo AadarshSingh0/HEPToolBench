@@ -1,0 +1,9 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > e+ e- [QED]
+
+output DY_ee
+launch DY_ee --name=run1 -f
+
+# Note: Beam energies (6500.0 GeV each) are set by default in run_card.dat for pp@13 TeV and do not need explicit setting.

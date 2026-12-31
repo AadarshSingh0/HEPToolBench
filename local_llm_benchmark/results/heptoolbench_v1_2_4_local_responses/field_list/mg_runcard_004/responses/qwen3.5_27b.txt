@@ -1,0 +1,6 @@
+10000 = nevents
+42 = istop_event
+6500.0 = ebeam1
+6500.0 = ebeam2
+20.0 = ptll
+2.5 = etall

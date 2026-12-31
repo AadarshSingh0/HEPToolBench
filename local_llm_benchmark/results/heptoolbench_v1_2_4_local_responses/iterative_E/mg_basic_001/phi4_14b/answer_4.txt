@@ -1,0 +1,17 @@
+```plaintext
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > e+ e-
+
+output DY_ee
+launch
+
+set nevents 10000
+set iseed 0
+
+6500.0 = ebeam1
+6500.0 = ebeam2
+```
+
+This version includes the necessary commands to generate the process and set the number of events and random seed. It also corrects the syntax for setting beam energies.

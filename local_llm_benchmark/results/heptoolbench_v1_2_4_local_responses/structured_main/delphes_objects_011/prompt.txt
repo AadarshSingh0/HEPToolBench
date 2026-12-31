@@ -1,0 +1,85 @@
+You are being tested on a particle-physics software benchmark.
+Return only the requested output file content. Do not include explanations.
+
+TASK INSTRUCTION:
+# Task: Validate a Delphes Object Summary
+
+Read the requested detector-level selection and the provided Delphes-style object summary.
+
+The requested analysis selection is:
+
+- exactly 1 isolated charged lepton, where the lepton may be an electron or muon
+- at least 4 reconstructed jets
+- at least 2 b-tagged jets
+- missing transverse energy greater than 30 GeV
+
+Return only one JSON object with this schema. The schema below gives field names and types only; infer the values from the provided object summary.
+
+```json
+{
+  "status": "<string>",
+  "selected_leptons": "<integer>",
+  "electron_count": "<integer>",
+  "muon_count": "<integer>",
+  "jet_count": "<integer>",
+  "b_tagged_jet_count": "<integer>",
+  "missing_et_gev": "<number>",
+  "lepton_requirement_passed": "<boolean>",
+  "jet_requirement_passed": "<boolean>",
+  "b_tag_requirement_passed": "<boolean>",
+  "met_requirement_passed": "<boolean>",
+  "missing_or_failed_requirements": ["<string>"],
+  "failure_stage": "<string>",
+  "recommended_action": "<string>"
+}
+```
+
+Rules:
+
+- Use `status: "valid"` only if all requested object requirements pass.
+- Use `status: "invalid"` if at least one requested object requirement fails.
+- `selected_leptons` is the sum of isolated selected electrons and isolated selected muons.
+- Do not include explanations or markdown fences.
+
+INPUT FILE: delphes_object_summary.txt
+```text
+DELPHES OBJECT SUMMARY
+======================
+
+sample_name: TTbar_P8_Delphes
+process: p p > t t~
+event_id: run_01:event_1842
+
+REQUESTED SIGNAL REGION
+-----------------------
+exactly_one_isolated_lepton: required
+minimum_jets: 4
+minimum_b_tagged_jets: 2
+minimum_missing_et_GeV: 30
+
+SELECTED OBJECTS
+----------------
+Electrons:
+  selected_isolated_count: 1
+  leading_pt_GeV: 48.2
+  leading_eta: -0.74
+
+Muons:
+  selected_isolated_count: 0
+
+Jets:
+  selected_count: 4
+  jet_pt_GeV: [116.5, 82.1, 51.8, 37.4]
+  jet_eta: [0.31, -1.42, 2.10, -0.66]
+
+BTaggedJets:
+  selected_count: 1
+  btagged_jet_pt_GeV: [82.1]
+
+MissingET:
+  met_GeV: 52.4
+
+VALIDATION QUESTION
+-------------------
+Determine whether this event satisfies the requested detector-level signal-region object selection.
+```

@@ -1,0 +1,19 @@
+```text
+# Model
+SM-HiggsPlusJet
+
+# Initial States
+p p
+
+# Final States
+h j
+
+# Beam Energy (GeV)
+6500
+
+# Output Directory
+HJ
+
+# Number of Events
+10000
+```

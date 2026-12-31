@@ -1,0 +1,14 @@
+{
+  "error_type": "invalid_process_command",
+  "faulty_lines": [
+    "process p p -> h jet"
+  ],
+  "corrected_lines": [
+    "generate p p > j h > g n u d c b s t ~g ~n ~u~ ~d~ ~c~ ~b~ ~s~ ~t~",
+    "set beam1 6500 GeV",
+    "set beam2 6500 GeV",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "\"jet\" replaced with MadGraph multiparticle label \"j\", and corrected process line and output directory."
+}

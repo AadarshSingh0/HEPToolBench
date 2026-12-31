@@ -1,0 +1,6 @@
+number of events = 10000
+seed = 42
+beamEnergy1 = 6500
+beamEnergy2 = 6500
+pT > = 20
+pseudorapidity < 2.5

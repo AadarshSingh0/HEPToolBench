@@ -1,0 +1,24 @@
+```
+[ProcCard]
+model = SM
+proton = p
+antiproton = pbar
+top = t
+antitop = t~
+
+
+[Particles]
+p  p  proton
+pbar pbar antiproton
+t    top
+t~   antitop
+
+[Process]
+p p > t t~
+
+[Settings]
+beam_particles = proton antiproton
+beam_energy = 6500.
+output = TTbar
+num_events = 10000.
+```

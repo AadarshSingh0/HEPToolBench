@@ -1,0 +1,7 @@
+import model MODEL[-RESTRICTION] [OPTIONS]:
+  import model MODEL[-RESTRICTION] [OPTIONS]:
+  import model TTbar_P8_Delphes
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~ QED=0, (t > b w+, w+ > l+ vl~), (t~ > b~ w-, w- > l- vl)
+output standalone TTbar_P8_Delphes -f --detector=Delphes --shower=Pythia8 --pythia8_card_path=pythia8_card.dat --pythia8_interface_path=pythia8_interface.dat --no_histos --no_ascii --no_json --no_lha
+launch TTbar_P8_Delphes --name=run_TTbar_P8_Delphes --shower=Pythia8 --detector=Delphes

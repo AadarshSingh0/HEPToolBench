@@ -1,0 +1,4 @@
+```text
+define p = g u u~ c c~ d d~ s s~ b b~
+p p > t t~
+```

@@ -1,0 +1,52 @@
+```text
+#*********************************************************************
+#                       MadGraph5_aMC@NLO                            *
+#                                                                    *
+#                     run_card.dat MadEvent                          *
+#                                                                    *
+#  This file is used to set the parameters of the run.               *
+#*********************************************************************
+
+#*********************************************************************
+# Tag name for the run (one word)                                    *
+#*********************************************************************
+  tag_1     = pp_h_jet   ! name of the run 
+#*********************************************************************
+# Number of events and rnd seed                                      *
+#*********************************************************************
+  10000 = nevents ! Number of unweighted events requested 
+  0   = iseed   ! rnd seed 
+#*********************************************************************
+# Collider type and energy                                           *
+#*********************************************************************
+     1        = lpp1    ! beam 1 type (proton)
+     1        = lpp2    ! beam 2 type (proton)
+     6500.0     = ebeam1  ! beam 1 total energy in GeV (13 TeV / 2)
+     6500.0     = ebeam2  ! beam 2 total energy in GeV (13 TeV / 2)
+#*********************************************************************
+# PDF CHOICE:                                                          *
+#*********************************************************************
+     nn23lo1    = pdlabel     ! PDF set 
+     230000    = lhaid     ! lhapdf number
+#*********************************************************************
+# Renormalization and factorization scales                           *
+#*********************************************************************
+ False = fixed_ren_scale  ! Use fixed ren scale
+     False = fixed_fac_scale  ! Use fixed fac scale
+ 91.188  = scale            ! fixed ren scale
+ 91.188  = dsqrt_q2fact1    ! fixed fact scale for pdf1
+ 91.188  = dsqrt_q2fact2    ! fixed fact scale for pdf2
+ -1 = dynamical_scale_choice ! Dynamic scale choice
+ 1.0  = scalefact        ! scale factor for event-by-event scales
+
+#*********************************************************************
+# Process Definition Block: p p -> h j
+#*********************************************************************
+generate p p > h j @1
+
+#*********************************************************************
+# Standard run settings
+#*********************************************************************
+  average =  event_norm
+  False     = gridpack
+```

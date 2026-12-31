@@ -1,5 +1,50 @@
 # Changelog
 
+## [1.2.4] - 2026-12-31
+
+Publishes the answers of the 30 locally served deployments in
+`local_llm_benchmark/results/heptoolbench_v1_2_4_local_responses/`. This
+changes the rule of v1.2.2 and v1.2.3 that no response text is released, for
+the locally served deployments only. No score, scorer, prompt, task or result
+CSV changed, and no model was called.
+
+- **1,308 answers.** Each is the answer that was scored, copied byte for byte:
+  - 600 answers to the 20 structured main-suite tasks;
+  - 90 answers to the 3 structured debugging tasks;
+  - 150 answers to the 5 field-list tasks;
+  - 468 of the 476 answers of run E.
+- **Other files in the folder:** the prompts of the 23 structured tasks,
+  `manifest.csv`, `not_released.csv`, `known_differences.csv`,
+  `rescore_public_responses.py` and `CHECKSUMS.sha256`.
+- **8 answers of run E are not released.** They contain a local file path
+  that the model copied from the MadGraph feedback.
+- **Still private:** hosted-model answers, MadGraph logs, run folders, the run E
+  feedback messages and thinking text.
+- **`rescore_public_responses.py`** rescores these answers and the 240 native
+  answers with the public scorers and compares them with the published CSVs.
+  - Every score and pass value is reproduced.
+  - In 99 rows of the main CSV the failure modes do not describe the scored
+    answer. All of them are answers from a targeted repair, a full rerun or a
+    full run added to the roster. `known_differences.csv` lists them. Scores
+    and passes are not affected.
+- **Paper A figure labels:**
+  - Figure 1's legend says `Pass fraction` instead of `Strict pass fraction`.
+  - Figure 5's panel (b) says `Passes (of 28)` and `(b)  Pass count, same five
+    runs` instead of `Strict passes (of 28)` and `(b)  Strict pass count, same
+    five runs`.
+  - `fig1.py` and `fig5.py` were changed and run again, and their four figure
+    files were regenerated. The plotted values are unchanged.
+- **READMEs:** the sentences that said no response text is released are
+  corrected where they are no longer true. This applies to the package
+  `README.md` and `iterative_E/README.md`.
+- **Other changed files:** the version and metadata files only. These are this
+  changelog, `CITATION.cff`, `local_llm_benchmark/VERSION`, `MANIFEST.sha256`,
+  the package `CHECKSUMS.sha256`, and the current-release lines of `README.md`,
+  `local_llm_benchmark/README.md` and `local_llm_benchmark/results/README.md`.
+  `.gitignore` also gets an exception so that the new folder can be committed.
+
+v1.2.3, v1.2.2, v1.2.1, v1.2 and their tags are preserved unchanged.
+
 ## [1.2.3] - 2026-12-30
 
 Adds run E, the documentation-and-feedback study, in

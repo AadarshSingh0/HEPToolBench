@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Unusable",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Row 5 (Transverse-mass window)",
+  "dominant_signal_loss_step_efficiency": 0.09,
+  "dominant_signal_loss_fraction": 0.91,
+  "s_over_sqrt_b": 4.37,
+  "statistically_usable": false,
+  "recommended_action": "Review the sequence of cuts or increase sample size to achieve statistical usability."
+}
+```

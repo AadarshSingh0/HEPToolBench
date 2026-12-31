@@ -1,0 +1,7 @@
+generate p p > h j
+  JCOUP = 3
+  QED <= 2
+  QCD >= 1
+  QCD <= 2
+@1
+

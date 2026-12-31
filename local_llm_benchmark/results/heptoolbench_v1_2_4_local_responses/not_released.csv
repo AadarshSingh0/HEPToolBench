@@ -1,0 +1,9 @@
+set,task_id,model,answer,reason
+D,mg_runcard_004,gemma3:270m,2,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_runcard_004,gemma3:270m,3,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_runcard_004,gemma3:270m,4,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_runcard_004,gemma3:270m,5,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_workflow_005,phi4-mini:3.8b,2,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_workflow_005,phi4-mini:3.8b,3,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_workflow_005,phi4-mini:3.8b,4,contains a local file path copied from the MadGraph output in the feedback message
+D,mg_workflow_005,phi4-mini:3.8b,5,contains a local file path copied from the MadGraph output in the feedback message

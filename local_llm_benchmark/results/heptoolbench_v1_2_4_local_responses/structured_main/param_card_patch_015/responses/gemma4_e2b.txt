@@ -1,0 +1,34 @@
+```json
+{
+  "status": "success",
+  "file_to_modify": "param_card.dat",
+  "scan_point_label": "scalar mass and coupling scan",
+  "updates": [
+    {
+      "block": "BLOCK MASS",
+      "identifier": "9000001",
+      "parameter": "mS scalar mass",
+      "old_value": 1.0,
+      "new_value": 3.5,
+      "unit": "GeV"
+    },
+    {
+      "block": "BLOCK COUPLINGS",
+      "identifier": "1",
+      "parameter": "gS scalar coupling",
+      "old_value": 0.05,
+      "new_value": 0.1,
+      "unit": null
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY",
+      "identifier": "9000001",
+      "parameter": "width_S",
+      "value": 1.000000e-03,
+      "reason": "Decay width must not be changed as per request."
+    }
+  ]
+}
+```

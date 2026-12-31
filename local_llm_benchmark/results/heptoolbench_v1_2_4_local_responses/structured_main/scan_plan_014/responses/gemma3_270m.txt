@@ -1,0 +1,22 @@
+```json
+{
+  "status": "valid",
+  "process": "p p > S > e+ e-",
+  "scan_parameter": "mS",
+  "scan_values_gev": ["1.0 GeV"],
+  "start_gev": "1.0 GeV",
+  "stop_gev": "10.0 GeV",
+  "step_gev": "0.5 GeV",
+  "inclusive_endpoints": ["1.0 GeV", "10.0 GeV"],
+  "number_of_points": 10000,
+  "fixed_parameters": {
+    "mS": "1.0 GeV"
+  },
+  "beam_energy_gev": "6500 GeV per beam",
+  "nevents": ["p", "p"],
+  "files_to_modify": ["sd1", "sd2"],
+  "per_point_actions": ["sd1", "sd2"],
+  "outputs_to_collect": ["sd1", "sd2"],
+  "recommended_action": "sd1"
+}
+```

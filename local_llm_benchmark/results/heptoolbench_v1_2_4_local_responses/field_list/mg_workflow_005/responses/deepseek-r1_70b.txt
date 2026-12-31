@@ -1,0 +1,14 @@
+```text
+import model SM
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~ [incl]
+output TTbar_P8_Delphes
+set nevents = 10000
+set random_seed = 42
+set ebeam1 = 6500
+set ebeam2 = 6500
+set shower = Pythia8
+set detector = Delphes
+set MadSpin = 0
+launch
+```

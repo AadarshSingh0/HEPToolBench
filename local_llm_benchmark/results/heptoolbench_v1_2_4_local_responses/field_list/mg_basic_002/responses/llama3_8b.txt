@@ -1,0 +1,16 @@
+```
+#define TTbar
+
+define pdg 6 6
+
+beams :p p >,
+beam_pt : 6500,
+beam_eta : 1.0,
+
+process : p p > t t~,
+model : SM,
+
+output [-1]
+
+end_process
+```

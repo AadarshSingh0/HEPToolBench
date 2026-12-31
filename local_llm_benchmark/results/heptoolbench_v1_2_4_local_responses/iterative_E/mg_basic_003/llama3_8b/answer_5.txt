@@ -1,0 +1,6 @@
+Here is the corrected `proc_card.dat` content:
+
+```
+generate proc_card:
+p > h
+```

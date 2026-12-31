@@ -1,0 +1,10 @@
+```json
+{
+  "model": "Higgs Plus Jet",
+  "initial_state": ["13 TeV"],
+  "final_state": ["13 TeV"],
+  "beam_energy_gev": 6500,
+  "output_dir": "production",
+  "nevents": 10000
+}
+```

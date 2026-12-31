@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "generate_command",
+  "faulty_lines": [
+    "p p > e+ e-"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The process line lacked the 'generate' command required by MadGraph syntax."
+}
+```

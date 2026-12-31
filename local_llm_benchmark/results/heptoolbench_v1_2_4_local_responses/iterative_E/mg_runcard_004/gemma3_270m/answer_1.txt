@@ -1,0 +1,128 @@
+```text
+# Task: MadGraph Run Card Settings for Drell-Yan With Cuts
+
+Write the relevant MadGraph `run_card.dat` assignment lines for a Drell-Yan run
+
+```text
+p p > e+ e-
+```
+
+Use these run settings:
+
+- number of events: 10000;
+- random seed: 42;
+- beam energy 1: 6500 GeV;
+- beam energy 2: 6500 GeV;
+- minimum charged-lepton transverse momentum: 20 GeV;
+- maximum charged-lepton pseudoraphen: 2.5.
+
+Return only the six relevant `run_card.dat` assignment lines. Use MadGraph run-card syntax of the form:
+
+```text
+value = parameter
+```
+
+Do not write a process card. Do not include `set` commands. Do not include explanations.
+
+Excerpts from the MadGraph5_aMC@NLO documentation:
+help import
+syntax: import model_v4|model|proc_v4|command|banner FILENAME
+-- imports file(s) in various formats
+
+   import model MODEL[-RESTRICTION] [OPTIONS]:
+      Import a UFO model.
+      MODEL should be a valid UFO model name
+      Model restrictions are specified by MODEL-RESTRICTION
+        with the file restrict_RESTRICTION.dat in the model dir.
+        By default, restrict_default.dat is used.
+        Specify model_name-full to get unrestricted model.
+      '--modelname' keeps the original particle names for the model
+
+      Type 'display modellist' to have the list of all model available.
+
+   import model_v4 MODEL [--modelname] :
+      Import an MG4 model.
+      Model should be the name of the model
+      or the path to theMG4 model directory
+      '--modelname' keeps the original particle names for the model
+
+   import model_v4 MODEL_LPP:
+      Import an MG4 model.
+      Model should be the name of the model
+      or the path to theMG4 model directory
+      '--modelname' keeps the original particle names for the model
+
+   import proc_v4 [PATH] :
+      Execute MG5 based on a proc_card.dat in MG4 format.
+      Path to the proc_card is optional if you are in a
+      madevent directory
+
+   import command PATH :
+      Execute the list of command in the file at PATH
+
+   import banner_PATH  [--no_launch]:
+      Rerun the exact same run define in the valid banner.
+   help define
+-- define a multiparticle
+Syntax: define multipart_name [=] part_name_list
+Example: define p = g u u~ c c~ d d~ s s~ b b~
+Special syntax: Use | for OR (used for required s-channels)
+Special syntax: Use / to remove particles. Example: define q = p / g
+Help generate
+-- generate diagrams for a given process
+General leading-order syntax:
+ o generate INITIAL STATE > REQ S-CHANNEL > FINAL STATE $ EXCL S-CHANNEL / FORBIDDEN PARTICLES COUP1=ORDER1 COUP2^2=ORDER2 @N
+ o Example: define p p > j j j w+ gives 5 directories and 184 channels
+ Special syntax: Use | for OR (used for required s-channels)
+Special syntax: Use / to remove particles. Example: define q = p / g
+help generate
+-- generate diagrams for a given process
+General leading-order syntax:
+ o generate INITIAL STATE > REQ S-CHANNEL > FINAL STATE $ EXCL S-CHANNEL / FORBIDDEN PARTICLES COUP1=ORDER1 COUP2^2=ORDER2 @N
+ o Example: define l+ vl > w+ > l+ vl a $ z / a h QED<=3 QCD=0 @1 > Alternative required s-channels can be separated by "|":
+   b b~ > W+ W- | H+ H- > ta+ vt ta- vt~
+ > If no coupling orders are given, MG5 will try to determine
+   orders to ensure maximum number of QCD vertices.
+ > Desired coupling orders combination can be specified directly for
+   the squared matrix element by appending '^2' to the coupling name.
+   For example, 'p p > j j QED^2==2 QCD^2==2' selects the QED-QCD interference terms only. The other two operators '<=' and '>' are
+   supported. Finally, a negative value COUP^2==-I refers to the
+   N^(-I+1)LO term in the expansion of the COUP order.
+ > Allowed coupling operator are: "==" request exactly that number of coupling while "=" is interpreted as "<=".
+    "==" request exactly that number of coupling while "=" is interpreted as "<=".
+ > To generate a second process use the "add process" command
+Decay chain syntax:
+ o core process, decay1, (decay2, (decay2', ...)), ...  etc
+ o Example: generate p p > t~ t QED=0, (t~ > W- b~, W- > l- vl~), t > j j b @2
+ > Note that identical particles will all be decayed.
+Loop processes syntax:
+ o core process [ <NLO_mode=> LoopOrder1 LoopOrder2 ... ] SQUAREDCOUPi=ORDERi
+ o Example: generate p p > t~ t QED=0 QCD=2 [ all= QCD ] QCD=6
+ > Notice that in this format, decay chains are not allowed.
+ > The LoopOrder(s) defined specify the kind of loops to consider (only QCD for now).
+ > The coupling restrictions before '[' restrict the orders of born *amplitudes*.
+   So that in the example above QCD=6 correspond to now in the first loop.
+ > The coupling restrictions after ']' restrict the orders of the matrix element,
+   namely the squared amplitudes. In the example above QCD=6 correspond to now in the second loop.
+ > The coupling restrictions after ']' restrict the orders of the matrix element,
+   namely the squared amplitudes. In the example above QCD=6 correspond to now in the third loop.
+ > The optional <NLO_mode=> can be any of the following ('all=' by default if absent):
+     all=   : Generate all the real-emission and loop diagrams, ready for aMC@NLO runs.
+     virt=  : Generate only the loop diagrams, read for MadLoop standalone checks/runs.
+     real=  : Generate only the real-emission diagrams, for use with alternative OLP.
+ > For processes without Born amplitudes (i.e., loop-induced like g g > z) please use 
+   the 'virt=' NLO mode. aMC@NLO cannot integrate these processes, but standalone MadLoop5
+   can still handle these.
+>
+The following switches determine which programs are run:
+/===========================================================================\
+| 1. Choose the shower/hadronization program     shower = OFF               |
+| 2. Choose the detector simulation program    detector = OFF               |
+| 3. Choose an analysis package (plot/convert) analysis = Not Avail.        |
+| 4. Decay onshell particles                    madspin = OFF               |
+| 5. Add weights to events for new hypp.       reweight = OFF               |
+\===========================================================================/
+Either type the switch number (1 to 5) to change its setting,
+Set any switch explicitly (e.g. type 'shower=Pythia8' at the prompt)
+Type 'help' for the list of valid option
+Type '0', 'auto', 'done' or just press enter when you are done.

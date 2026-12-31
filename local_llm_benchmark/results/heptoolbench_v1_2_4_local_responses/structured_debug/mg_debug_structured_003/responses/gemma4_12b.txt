@@ -1,0 +1,7 @@
+{
+  "error_type": "syntax_and_parameter_mismatch",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "output HJ", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "HJ",
+  "reason": "Fixed process syntax, beam energy command names, and output directory."
+}

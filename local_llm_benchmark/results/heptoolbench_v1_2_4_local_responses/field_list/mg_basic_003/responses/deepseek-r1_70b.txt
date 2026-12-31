@@ -1,0 +1,18 @@
+```text
+# p p > h j
+# Process definition
+process : p p > h j
+# Model
+model : sm
+# Initial state
+define p = g u c d s u~ c~ d~ s~
+# Final state
+define j = g u c d s u~ c~ d~ s~
+# Beam energy
+ebeam1 : 6500
+ebeam2 : 6500
+# Output directory
+output : HJ
+# Number of events
+10000
+```

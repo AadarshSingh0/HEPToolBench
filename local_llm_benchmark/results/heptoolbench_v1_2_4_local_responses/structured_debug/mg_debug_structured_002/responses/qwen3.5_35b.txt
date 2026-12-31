@@ -1,0 +1,16 @@
+{
+  "error_type": "invalid_process_syntax_and_beam_command",
+  "faulty_lines": [
+    "p p > t tbar",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~",
+    "output TTbar",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "The process command used invalid 't bar' syntax instead of 't~', and beam energy commands incorrectly specified as 'beam1/beam2' instead of the required MadGraph format."
+}
