@@ -1,0 +1,13 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch
+set nevents 10000
+set iseed 42
+set ebeam1 6500
+set ebeam2 6500
+set shower 1
+set delphes_card /path/to/Delphes/cards/delphes_card_CMS.tcl
+set delphes 1
+set madspin 0

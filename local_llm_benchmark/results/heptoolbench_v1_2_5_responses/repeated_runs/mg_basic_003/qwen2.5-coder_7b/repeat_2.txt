@@ -1,0 +1,12 @@
+```plaintext
+# MadGraph process card for Higgs plus jet production
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+import model sm
+generate p p > h j, order(QCD QED)
+output HJ
+
+# End of proc_card.dat
+```

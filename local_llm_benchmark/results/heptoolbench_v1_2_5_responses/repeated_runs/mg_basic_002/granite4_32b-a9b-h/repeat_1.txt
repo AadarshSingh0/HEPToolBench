@@ -1,0 +1,24 @@
+# Process : p p > t t~
+# Computed variables 
+compute uB1 = sqrt((p2+p3)*(p2+p4))
+compute vA1 = sqrt((p5+p6)*(p5+p7))
+# Parameter cards to be used (add one per line)
+param card param_card.dat
+madspin card madspin_card.dat
+# Define a few useful PDG codes for the process
+define t = t:t~
+define W+ = w+:w~+
+define W- = w-:w~- 
+define l+ = e+[mumu]+ mu[mumu]+ ta[tautau]+
+define vl = nu[e][munuta] nu[mu][enumut] nu[tau][tanuta]
+# Cuts on the final particles
+cuts = ptj > 20.0 & etaj < 5.0 # jet cuts
+cuts += ptb > 25.0 & etab < 2.5 
+cuts += mll > 10.0 # lepton pair mass cut (to avoid photon singularity)
+# Tag decay mode and branching ratio to use for the generation.
+decay t > b w+
+decay t~ > b~ w-
+decay W+ > l+[mumu]+ vl
+decay W- > l-[munu] vl~
+nbodies = 4 
+nbodies = 5

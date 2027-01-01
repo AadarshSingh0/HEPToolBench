@@ -1,0 +1,19 @@
+p p > t t~
+beam_energy 6500.0
+pdfset lhapdf
+use_lhapdf 1
+generate p p > t t~
+output top_pair_13tev
+mode 2
+decays 1
+do_born 1
+do_susy 0
+do_sud 1
+do_ew 1
+do_qed 1
+do_qcd 1
+do_born 1
+do_sud 1
+do_ew 1
+do_qed 1
+do_qcd 1

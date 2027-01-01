@@ -1,0 +1,15 @@
+{
+  "error_type": "Syntax and command error",
+  "faulty_lines": [
+    "p p > t tbar",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Corrected the process syntax to use t~ instead of tbar, added the generate keyword, and fixed the beam energy command names."
+}

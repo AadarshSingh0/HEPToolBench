@@ -1,0 +1,3 @@
+p p > t t~
+beamenergies 6500. 6500.
+model sm

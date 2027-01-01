@@ -1,0 +1,8 @@
+# proc_card.dat file for MadGraph5_aMC@NLO
+import model sm
+add process p p > t t~
+define g = gg Z W+ H A -W- 
+set lheap 0
+set massless_light_leptons True
+set decay_chains False
+launch

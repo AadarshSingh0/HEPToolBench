@@ -1,0 +1,35 @@
+```plaintext
+# MadGraph5_aMC@NLO configuration file
+
+# Process card for inclusive top-pair production in pp collisions at 13 TeV
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# Set up the process
+generate p p > t t~
+
+# Set the energy scale
+set energy_scale 6500.0
+
+# Run card for showering and PDFs
+output inclusive_top_pair
+
+run_card.dat
+{
+   # Shower parameters
+   ptj = 10.
+   ptd = 2.
+
+   # PDF choice
+   pdlabel = MSTW2008lo80.CTEQ6L1
+
+   # Collider setup
+   lhe_file_output = LHEF
+
+   # Number of events
+   nevents = 10000
+}
+
+# End proc_card.dat
+```

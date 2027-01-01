@@ -1,0 +1,7 @@
+{
+  "error_type": "syntax_error",
+  "faulty_lines": ["process p p -> h jet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "HJ",
+  "reason": "Fixed invalid process syntax and beam energy commands to match MadGraph requirements."
+}

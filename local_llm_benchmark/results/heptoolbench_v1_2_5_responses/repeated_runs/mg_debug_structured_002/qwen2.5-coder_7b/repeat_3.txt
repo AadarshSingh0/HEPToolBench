@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid process command",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p > ttbar"],
+  "output_dir": "TTbar",
+  "reason": "Incorrect particle notation and missing `~` for anti-top"
+}

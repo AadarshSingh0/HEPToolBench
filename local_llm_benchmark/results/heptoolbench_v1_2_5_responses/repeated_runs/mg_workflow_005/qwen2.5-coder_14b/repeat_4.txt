@@ -1,0 +1,26 @@
+```bash
+import os
+
+# Set the output directory
+output_dir = 'TTbar_P8_Delphes'
+os.makedirs(output_dir, exist_ok=True)
+
+# Initialize MadGraph
+generate p p > t t~
+set nevents 10000
+set iseed 42
+set ebeam1 6500
+set ebeam2 6500
+
+# Enable Pythia8 showering and Delphes detector simulation
+launch --shower=Pythia8 --detector=Delphes
+
+# Disable MadSpin
+remove process MadSpin
+
+# Run the generation
+run
+
+# Save the output to the specified directory
+output $output_dir
+```

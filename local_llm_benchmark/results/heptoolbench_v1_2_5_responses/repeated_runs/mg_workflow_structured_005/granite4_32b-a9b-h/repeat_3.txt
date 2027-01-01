@@ -1,0 +1,14 @@
+```json
+{
+  "model": "Standard Model",
+  "initial_state": ["p", "p"],
+  "final_state": ["t", "tbar"],
+  "beam_energy_gev": 13000,
+  "output_dir": "TTbar_P8_Delphes",
+  "nevents": 10000,
+  "iseed": 42,
+  "shower": "Pythia8",
+  "detector": "Delphes",
+  "madspin": "disabled"
+}
+```

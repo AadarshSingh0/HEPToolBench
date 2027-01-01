@@ -1,0 +1,34 @@
+```json
+{
+  "status": "success",
+  "file_to_modify": "param_card.dat",
+  "scan_point_label": "Scalar mass mS = 3.5 GeV, scalar coupling gS = 0.1",
+  "updates": [
+    {
+      "block": "BLOCK MASS",
+      "identifier": "9000001",
+      "parameter": "mS",
+      "old_value": 1.000000e+00,
+      "new_value": 3.500000e+00,
+      "unit": "GeV"
+    },
+    {
+      "block": "BLOCK COUPLINGS",
+      "identifier": "1",
+      "parameter": "gS",
+      "old_value": 5.000000e-02,
+      "new_value": 0.1000000,
+      "unit": null
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY 9000001",
+      "identifier": "9000001",
+      "parameter": "width_S",
+      "value": 1.000000e-03,
+      "reason": "do not change the decay width unless explicitly requested"
+    }
+  ]
+}
+```

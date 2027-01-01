@@ -1,0 +1,8 @@
+import model sm
+define p = g u c d s b u~ c~ d~ s~ b~ q g l+ e- mnu~ tau+ ~e tau nu~l
+p p > e+ e- [QCD]
+add process p p > j e+ e-
+output DY_ee
+launch
+set beam1 6500
+set beam2 6500

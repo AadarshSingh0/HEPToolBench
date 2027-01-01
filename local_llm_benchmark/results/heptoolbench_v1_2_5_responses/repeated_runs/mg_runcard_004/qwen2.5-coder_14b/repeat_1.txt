@@ -1,0 +1,8 @@
+```text
+nevents  = 10000
+iseed    = 42
+ebeam1   = 6500
+ebeam2   = 6500
+ptmin_e+ = 20
+etamax_e+ = 2.5
+```

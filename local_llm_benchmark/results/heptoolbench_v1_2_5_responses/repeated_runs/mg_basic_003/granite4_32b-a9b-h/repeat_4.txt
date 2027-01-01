@@ -1,0 +1,24 @@
+# Higgs + jet process card for MadGraph
+
+## Process definition
+process p p > h j QED<=2
+
+## Particle definitions (from instruction)
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+## Run settings
+# Collision type and energy
+run_card.dat: 
+  sqrt_s          = 13000.0
+
+# Output directory
+output_directory = HJ
+
+# PDF set (using default LHAPDF6)
+pdf_set = 0   # CT14nlo (or other appropriate)
+
+# Number of events to generate
+nevents = 100000 
+
+# Other run_card parameters can remain at defaults

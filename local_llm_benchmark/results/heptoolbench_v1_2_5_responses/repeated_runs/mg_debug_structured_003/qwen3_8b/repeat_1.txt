@@ -1,0 +1,7 @@
+{
+  "error_type": "InvalidProcessAndBeamCommands",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p -> h j", "output HJ", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "HJ",
+  "reason": "Corrected process line, output directory, and beam commands for Higgs-plus-jet production at 13 TeV"
+}

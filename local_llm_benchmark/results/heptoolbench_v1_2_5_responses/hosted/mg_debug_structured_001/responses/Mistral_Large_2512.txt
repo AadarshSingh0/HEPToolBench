@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_beam_commands",
+  "faulty_lines": ["set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > e+ e-", "set ebeam1 6500", "set ebeam2 6500", "output DY_ee"],
+  "output_dir": "DY_ee",
+  "reason": "Replaced invalid beam commands with correct ebeam1/ebeam2 settings and ensured the generate line is present."
+}

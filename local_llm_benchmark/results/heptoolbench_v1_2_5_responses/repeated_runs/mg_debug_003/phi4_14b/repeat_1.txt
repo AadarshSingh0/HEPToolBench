@@ -1,0 +1,17 @@
+```text
+# MadGraph5_aMC@NLO Configuration File
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > h j
+
+output HJ
+
+launch
+
+set beam1 6500
+set beam2 6500
+```

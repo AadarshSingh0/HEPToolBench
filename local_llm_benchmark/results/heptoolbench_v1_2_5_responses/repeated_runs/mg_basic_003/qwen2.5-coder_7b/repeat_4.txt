@@ -1,0 +1,21 @@
+```plaintext
+# proc_card.dat
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > h j
+output HJ
+
+# Parameters for the Higgs plus jet process
+@Higgs boson mass
+Higgs_M = 125.0 GeV
+
+@Proton beam energy
+beam_energy_1 = 6500 GeV
+beam_energy_2 = 6500 GeV
+
+@Additional parameters can be added here if needed
+```

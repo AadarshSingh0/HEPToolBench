@@ -1,0 +1,25 @@
+# proc_card.dat for top-pair production in Standard Model at 13 TeV
+
+## Collision type and energy setup
+1: p p > t t~ QCD=2 QED=1 NP=0 @1
+2: p p > t t~ QCD=2 QED=1 NP=0 @2
+
+# Beam information (proton-proton collisions at 13 TeV)
+9000 'beam1' = proton
+9000 'beam2' = proton
+
+# Collision energy in GeV for each beam
+6500 'ebeam1'
+6500 'ebeam2'
+
+# Process definition
+proc_ttpair:
+    # Final state particles
+    t t~ 
+    # Initial states, with appropriate parton distribution functions (PDFs)
+    p p 
+
+end proc_ttpair
+
+# Renormalization and factorization scales set to the top mass by default.
+scale 172.5

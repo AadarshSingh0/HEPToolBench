@@ -1,0 +1,7 @@
+{
+  "error_type": "SyntaxError",
+  "faulty_lines": ["p p > t tbar", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > t t~"], 
+  "output_dir": "TTbar",
+  "reason": "Corrected process command and removed invalid beam commands."
+}

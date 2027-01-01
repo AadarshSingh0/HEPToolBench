@@ -1,0 +1,9 @@
+```text
+nevents = 10000
+seed = 42
+E_beam1 = 6500
+E_beam2 = 6500
+pTmin_chargeds = 20
+ymin_chargeds = -2.5
+ymax_chargeds = 2.5
+```

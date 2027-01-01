@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process",
+  "faulty_lines": ["process p p -> h jet"],
+  "corrected_lines": ["generate p p > h j"],
+  "output_dir": "HiggsJet",
+  "reason": "Invalid particle label 'jet' in process; corrected to MadGraph syntax"
+}

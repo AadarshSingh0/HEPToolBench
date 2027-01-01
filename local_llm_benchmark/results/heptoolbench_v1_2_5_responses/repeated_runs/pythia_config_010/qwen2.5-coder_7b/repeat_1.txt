@@ -1,0 +1,16 @@
+```json
+{
+  "status": "invalid",
+  "number_of_events": 10000,
+  "seed_fixed": true,
+  "seed_value": 42,
+  "isr_enabled": false,
+  "fsr_enabled": false,
+  "mpi_enabled": true,
+  "hadronization_enabled": false,
+  "hepmc_output_enabled": true,
+  "missing_or_wrong_settings": ["PartonLevel:ISR", "PartonLevel:FSR", "HadronLevel:all"],
+  "failure_stage": "configuration file",
+  "recommended_fix": "Enable ISR, FSR, and hadronization"
+}
+```

@@ -1,0 +1,8 @@
+```plaintext
+Nevent = 10000
+Random = 42
+BeamEnergy1 = 6500
+BeamEnergy2 = 6500
+CtauMin = 20
+RapMax = 2.5
+```

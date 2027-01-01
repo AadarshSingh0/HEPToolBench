@@ -1,0 +1,6 @@
+[MODEL] = SM
+[PRODUCTION] = p p > t t~
+[BEAM] = 6500
+[TARGET] = pp
+[PY_EXT] = off
+[PY_DIR] = off

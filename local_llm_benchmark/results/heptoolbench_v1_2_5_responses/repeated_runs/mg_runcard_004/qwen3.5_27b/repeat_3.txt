@@ -1,0 +1,5 @@
+nevents 10000
+iseed42
+beamenergy16500GeV
+beamenergy26500GeV
+ptlmin20GeVisetau2p5maxchargedleptonpseudorapidity2point5

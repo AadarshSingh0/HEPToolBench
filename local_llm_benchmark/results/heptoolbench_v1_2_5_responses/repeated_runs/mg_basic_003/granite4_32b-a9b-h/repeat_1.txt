@@ -1,0 +1,22 @@
+```text
+# process card for Higgs plus jet production
+
+# multiparticle definitions
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# process definition and parameters
+p p > h j QED<=2 QCD<=1 [QCD]
+
+# model
+sm
+
+# run card settings
+run_card.dat
+
+# beam energies (per beam)
+6500 6500
+
+# output directory
+HJ
+```

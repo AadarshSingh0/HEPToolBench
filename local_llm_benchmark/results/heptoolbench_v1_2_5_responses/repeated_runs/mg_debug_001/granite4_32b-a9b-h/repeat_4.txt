@@ -1,0 +1,6 @@
+```text
+import model sm
+generate p p > e+ e- [QCD]
+output DY_ee
+launch
+```

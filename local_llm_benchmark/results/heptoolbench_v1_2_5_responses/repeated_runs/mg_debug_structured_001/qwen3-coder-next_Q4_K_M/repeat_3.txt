@@ -1,0 +1,1 @@
+{"error_type": "invalid process command format", "faulty_lines": ["p p > e+ e-"], "corrected_lines": ["generate p p > e+ e-"], "output_dir": "DY_ee", "reason": "MadGraph requires 'generate' keyword before the process definition line"}

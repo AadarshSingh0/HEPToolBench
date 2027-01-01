@@ -1,0 +1,12 @@
+```text
+import model sm
+define p = g u c d s b u~ c~ d~ s~ b~
+p p > t t~
+output TTbar
+launch
+set LHC_run=False
+set lhaid 25411
+run_card.dat:
+   sqrt_s = 13000.
+```
+```

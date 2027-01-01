@@ -1,0 +1,15 @@
+```plaintext
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = Z Higgs W+
+define vl~ = Z Higgs W-
+
+generate p p > t t~, t t~ > b b~
+
+output Ttbar
+
+# End of file
+```

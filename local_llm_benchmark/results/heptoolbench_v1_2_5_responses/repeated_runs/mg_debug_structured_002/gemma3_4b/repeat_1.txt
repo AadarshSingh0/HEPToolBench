@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "syntax",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p -> t~ t~"],
+  "output_dir": "TTbar",
+  "reason": "Corrected process command and added beam energy settings."
+}
+```

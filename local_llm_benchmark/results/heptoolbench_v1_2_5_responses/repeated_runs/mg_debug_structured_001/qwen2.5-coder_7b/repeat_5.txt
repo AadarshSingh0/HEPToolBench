@@ -1,0 +1,7 @@
+{
+  "error_type": "SyntaxError",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate p p > e+ e-"],
+  "output_dir": "DY_ee",
+  "reason": "Incorrect process command syntax"
+}

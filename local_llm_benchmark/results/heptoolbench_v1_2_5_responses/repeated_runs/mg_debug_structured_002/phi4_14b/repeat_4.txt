@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "process_syntax",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~ @13TeV"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Replaced incorrect process syntax with inclusive Standard Model top-pair production and updated center-of-mass energy."
+}
+```

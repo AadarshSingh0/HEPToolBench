@@ -1,0 +1,13 @@
+```plaintext
+Nevent = 10000
+Random = 42
+Beams: p p > e+ e-
+# beam energies
+Beam1E = 6500.0
+Beam2E = 6500.0
+
+# cuts on outgoing particles
+Cut = pt(e-,20.) * pt(e+,20.)
+Cut = abseta(e-) < 2.5
+Cut = abseta(e+) < 2.5
+```

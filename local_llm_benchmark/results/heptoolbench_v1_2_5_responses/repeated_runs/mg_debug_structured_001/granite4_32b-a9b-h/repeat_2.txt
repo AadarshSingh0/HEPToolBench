@@ -1,0 +1,7 @@
+{
+  "error_type": "missing_process_syntax",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate p p > e+ e-"],
+  "output_dir": "DY_ee",
+  "reason": "Added generate command to correctly specify the process"
+}

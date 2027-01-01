@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Missing Process Command",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate p p -> e+ e-"],
+  "output_dir": "DY_ee",
+  "reason": "The process command was missing, so it's added."
+}
+```

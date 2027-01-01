@@ -1,0 +1,9 @@
+generate p p > t t~ at p p with e=13000
+output TTbar_P8_Delphes
+set nevents 10000
+set seed 42
+define p = g u c d s u~ c~ d~ s~
+launch
+run
+done
+exit

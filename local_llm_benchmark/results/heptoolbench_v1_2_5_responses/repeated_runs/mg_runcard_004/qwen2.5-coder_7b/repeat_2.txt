@@ -1,0 +1,8 @@
+```text
+beams__beammass_1 = 6500 GeV
+beams__beammass_2 = 6500 GeV
+events__number_of_events = 10000
+random__seed = 42
+cut__min_pT_lepton = 20 GeV
+cut__max_eta_lepton = 2.5
+```

@@ -1,0 +1,10 @@
+set group_subprocesses Auto
+set ignore_six_quark_processes False
+set loop_optimized_model True
+set complex_mass_scheme False
+import model sm
+generate p p > t t~
+output top_pair_production
+launch
+set ebeam1 6500
+set ebeam2 6500

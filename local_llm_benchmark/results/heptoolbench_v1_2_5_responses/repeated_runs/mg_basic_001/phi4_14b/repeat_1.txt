@@ -1,0 +1,13 @@
+```plaintext
+p p > e+ e-
+
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+process p p > e+ e-
+
+output DY_ee
+launch
+
+beam e : 6500.000000 6500.000000
+```

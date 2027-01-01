@@ -1,0 +1,64 @@
+run_cards/mg5_configuration.txt
+```plaintext
+# Task: MadGraph Workflow Script With Pythia8 and Delphes
+
+p p > t t~
+
+# Output directory
+output_dir = TTbar_P8_Delphes
+
+# Number of events
+nevents = 10000
+
+# Random seed
+random_seed = 42
+
+# Beam energy
+beam1能量 = 6500 GeV
+beam2能量 = 6500 GeV
+
+# Pythia8 showering
+pythia8 showers enabled
+
+# Delphes detector simulation
+delphes enabled
+
+# MadSpin disabled
+madsim disabled
+
+# Proton definition
+define p = g u c d s u~ c~ d~ s~
+```
+
+Cards/proc_card_mg5.dat
+```plaintext
+import model sm
+
+generate p p > t t~
+
+output TTbar_P8_Delphes
+
+launch
+```
+
+Cards/run_card.madspin
+```plaintext
+# MadSpin disabled
+use madsim = no
+```
+
+Cards/set.pdf
+```plaintext
+# Settings for Delphes detector simulation
+Detector: Delphes
+Delphes: Pythia8
+Delphes: Output Root file
+```
+
+Cards/param_card.dat
+```plaintext
+# Standard Model parameters
+Mass of top quark = 172.5 GeV
+Mass of W boson = 80.4 GeV
+Mass of Z boson = 91.2 GeV
+```

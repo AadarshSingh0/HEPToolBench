@@ -5,7 +5,7 @@ This folder holds the text of the answers that the 30 locally served deployments
 **The files are unedited model output.** Nothing was corrected or normalised. An answer may be wrong or malformed, and it may contain Markdown, explanations or reasoning text.
 
 **Only the locally served deployments are included.** These are not released:
-- the answers of the hosted models (GPT-4.1, Gemini, Mistral API, Sarvam and GitHub Models);
+- the answers of the hosted models (GPT-4.1, Gemini, Mistral API, Sarvam and GitHub Models); these were released later, in v1.2.5, in [`../heptoolbench_v1_2_5_responses/`](../heptoolbench_v1_2_5_responses/);
 - MadGraph logs and run folders;
 - the conversation files of run E, its feedback messages and the thinking text returned by the server.
 

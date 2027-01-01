@@ -1,0 +1,23 @@
+```text
+# MadGraph process card for inclusive top-pair production in proton-proton collisions
+
+# Process definition
+p p > t t~
+
+# Model and parameters
+model sm
+
+# Cuts (none specified, using default)
+cut 0
+
+# Renormalization and factorization scales
+scale 6500.0
+
+# Beam energies
+ebeam1 6500.0
+ebeam2 6500.0
+
+# Output file name
+output top_pair_production
+
+```

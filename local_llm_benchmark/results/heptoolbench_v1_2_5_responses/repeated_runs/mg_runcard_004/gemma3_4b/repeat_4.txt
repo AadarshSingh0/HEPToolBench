@@ -1,0 +1,8 @@
+```text
+number_of_events = 10000
+random_seed = 42
+beam_energy_1 = 6500
+beam_energy_2 = 6500
+min_charged_lptau = 20
+max_charged_lptau = 2.5
+```

@@ -1,6 +1,6 @@
 # Context-window sensitivity (B1 audit and B2 rerun)
 
-Counts, scores and labels only. No model response is included.
+Counts, scores and labels only; no model response is included in this folder. The 124 answers of the B2 rerun are in `../../heptoolbench_v1_2_5_responses/context_rerun/` (added in v1.2.5).
 
 ## B1: context audit (`context_audit.csv`)
 

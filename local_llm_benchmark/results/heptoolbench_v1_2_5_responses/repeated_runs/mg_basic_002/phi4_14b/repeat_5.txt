@@ -1,0 +1,9 @@
+```plaintext
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+# beam type and energies
+beam: e p p > t t~
+    6500*1000 GeV
+```

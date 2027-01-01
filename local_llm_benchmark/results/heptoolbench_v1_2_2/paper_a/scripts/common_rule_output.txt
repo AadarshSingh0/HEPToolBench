@@ -1,0 +1,18 @@
+Table 5
+  Drell--Yan process native: 10/42 (0.583)  structured: 35/42 (0.904)
+  Higgs+jet process native: 9/42 (0.517)  structured: 36/42 (0.933)
+  MG5+P8+Delphes workflow native: 0/42 (0.408)  structured: 25/42 (0.854)
+  Run-card cuts native: 6/41 (0.353)  structured: 38/41 (0.929)
+  Top-pair process native: 7/41 (0.415)  structured: 35/41 (0.906)
+  All five native: 32/208 (0.456)  structured: 169/208 (0.905)
+Table 11
+  small 25 native: 4/125 (0.315)  structured: 87/125 (0.858)
+  large 9 native: 11/43 (0.603)  structured: 42/43 (0.969)
+  undisclosed 8 native: 17/40 (0.740)  structured: 40/40 (0.982)
+Table 6
+  mg_basic_001 native: 5/33 (0.522)  field list: 5/33 (0.542)  structured: 26/33 (0.886)
+  mg_basic_002 native: 4/32 (0.352)  field list: 7/32 (0.427)  structured: 26/32 (0.889)
+  mg_basic_003 native: 6/33 (0.475)  field list: 6/33 (0.458)  structured: 27/33 (0.920)
+  mg_runcard_004 native: 3/32 (0.251)  field list: 4/32 (0.295)  structured: 29/32 (0.915)
+  mg_workflow_005 native: 0/33 (0.342)  field list: 0/33 (0.385)  structured: 16/33 (0.822)
+  All five native: 18/163 (0.390)  field list: 22/163 (0.422)  structured: 124/163 (0.886)

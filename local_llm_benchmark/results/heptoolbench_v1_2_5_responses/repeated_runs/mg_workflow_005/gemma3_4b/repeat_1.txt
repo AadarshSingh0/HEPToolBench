@@ -1,0 +1,3 @@
+```text
+./mg5_run --mode prod --event $(seq 1 10000) --ncpp 10000 --output TTbar_P8_Delphes --genalg pythia8 --delphes --proton define p = g u c d s u~ c~ d~ s~ --filter '!QCD' --beam 6500 6500 --seed 42
+```

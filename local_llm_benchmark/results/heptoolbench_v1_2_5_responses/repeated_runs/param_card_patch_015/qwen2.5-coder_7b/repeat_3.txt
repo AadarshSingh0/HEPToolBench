@@ -1,0 +1,33 @@
+```json
+{
+  "status": "success",
+  "file_to_modify": "param_card_excerpt.dat",
+  "scan_point_label": "scalar_mass_3.5GeV_scalar_coupling_0.1",
+  "updates": [
+    {
+      "block": "MASS",
+      "identifier": "9000001",
+      "parameter": "mS",
+      "old_value": 1.000000e+00,
+      "new_value": 3.500000e+00,
+      "unit": "GeV"
+    },
+    {
+      "block": "COUPLINGS",
+      "identifier": "1",
+      "parameter": "gS",
+      "old_value": 5.000000e-02,
+      "new_value": 0.1
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY",
+      "identifier": "9000001",
+      "parameter": "width_S",
+      "value": 1.000000e-03,
+      "reason": "explicitly requested not to change"
+    }
+  ]
+}
+```

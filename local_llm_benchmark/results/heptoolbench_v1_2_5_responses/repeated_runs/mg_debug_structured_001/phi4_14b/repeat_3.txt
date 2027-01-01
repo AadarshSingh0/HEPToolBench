@@ -1,0 +1,17 @@
+```json
+{
+  "error_type": "process and energy commands",
+  "faulty_lines": [
+    "p p > e+ e-",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "Corrected the process command and beam-energy settings to match MadGraph syntax."
+}
+```

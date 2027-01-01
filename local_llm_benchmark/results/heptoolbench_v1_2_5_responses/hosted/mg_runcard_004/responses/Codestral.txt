@@ -1,0 +1,6 @@
+10000 = nevents
+42 = iseed
+6500.0 = beam_1
+6500.0 = beam_2
+20.0 = ptj
+2.5 = etaj

@@ -1,0 +1,7 @@
+{
+  "error_type": "Incorrect process command",
+  "faulty_lines": ["process p p -> h jet"],
+  "corrected_lines": ["generate p p > h j"],
+  "output_dir": "HJ",
+  "reason": "The process line should use MadGraph syntax with '>' and the jet multiparticle label 'j'."
+}

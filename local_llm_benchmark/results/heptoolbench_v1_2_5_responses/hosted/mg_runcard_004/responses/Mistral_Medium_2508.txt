@@ -1,0 +1,8 @@
+```
+10000 = nevents
+42 = iseed
+6500 = ebeam1
+6500 = ebeam2
+ptj > 20
+abseta(j) < 2.5
+```

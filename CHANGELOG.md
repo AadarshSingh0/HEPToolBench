@@ -1,5 +1,61 @@
 # Changelog
 
+## [1.2.5] - 2027-01-01
+
+Publishes the answers behind the hosted-model results, the stability study and
+the B2 context rerun in
+`local_llm_benchmark/results/heptoolbench_v1_2_5_responses/`, and adds the
+script for the common-rule figure and tables of the revised paper. With this
+release, the scores in the paper can be recomputed from public files, except
+those of three Sarvam-105B answers that were never saved, eight run E answers
+that repeat a local file path, and the first ten-model iterative study. This
+changes the v1.2.4 rule that hosted-model answers are not released. No score,
+scorer, prompt, task or result CSV changed, and no model was called.
+
+- **2,043 answers.** Each is the answer that was scored, copied byte for byte:
+  - 369 of the 372 answers of the 12 hosted deployments on all 31 tasks;
+  - all 1,550 answers of the ten-model, five-repeat stability runs;
+  - 124 answers of the B2 context rerun (4 local deployments at `num_ctx`
+    32768).
+- **Other files in the folder:** `manifest.csv`, `not_released.csv`,
+  `repeated_native_common_rule.csv`, `rescore_public_responses.py`,
+  `README.md` and `CHECKSUMS.sha256`.
+- **3 answers are not released:** the 3 Sarvam-105B answers that were never
+  saved (`benchmark_recommendation_018`, `mg_basic_002`, `mg_runcard_004`).
+- **Still private:** the 8 run E answers with a local file path, MadGraph logs,
+  run folders, feedback messages, thinking text, raw API responses and the
+  answers of the first ten-model iterative study.
+- **`rescore_public_responses.py`** rescores the new answers with the public
+  scorers and compares them with the main CSV, the stability CSV,
+  `b2_context_rerun_records.csv` and `symmetric_records.csv`. It also rescores
+  the strict view of the 300 matched local answers released earlier, and
+  reproduces the matched-unit totals in the strict, tolerant and benchmark
+  views.
+  - Every score and pass value is reproduced.
+  - For 202 hosted answers the main CSV has empty failure modes where the
+    scorer reports some. The script lists them; the CSV is not changed. Scores
+    and passes are not affected.
+- **`repeated_native_common_rule.csv`:** the 250 repeated answers of the five
+  matched native tasks, scored officially and with the unchanged
+  `extract_native()`: 9 pass under the benchmark rule and 11 under the tolerant
+  view.
+- **`paper_a/scripts/make_common_rule.py`** prints Tables 5, 6 and 11 and draws
+  Fig. 5 of the revised paper (`paper_a/figures/fig2_interface_effect_common_rule.png`),
+  with both forms cleaned in the same way. Its output is saved as
+  `paper_a/scripts/common_rule_output.txt`. `fig2.py` and its figure are
+  unchanged; `fig2.py` uses the benchmark rule.
+- **READMEs:** the sentences that said hosted answers or model responses are
+  not released are corrected where this release makes them untrue, in the
+  package `README.md`, `context/README.md`, the v1.2.4 folder's `README.md`
+  (its `CHECKSUMS.sha256` is updated) and `local_llm_benchmark/results/README.md`.
+- **Other changed files:** the version and metadata files only. These are this
+  changelog, `CITATION.cff`, `local_llm_benchmark/VERSION`, `MANIFEST.sha256`,
+  the package `CHECKSUMS.sha256`, and the current-release lines of `README.md`,
+  `local_llm_benchmark/README.md` and `local_llm_benchmark/results/README.md`.
+  `.gitignore` also gets an exception so that the new folder can be committed.
+
+v1.2.4, v1.2.3, v1.2.2, v1.2.1, v1.2 and their tags are preserved unchanged.
+
 ## [1.2.4] - 2026-12-31
 
 Publishes the answers of the 30 locally served deployments in

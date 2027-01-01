@@ -1,0 +1,20 @@
+```plaintext
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+output HJ
+
+beams p p
+begin
+  13 : pp, ecm(13000.)
+end
+
+process p p > h j
+
+run madgraph5_aMC@NLO
+
+eventnumber 1000000
+
+```

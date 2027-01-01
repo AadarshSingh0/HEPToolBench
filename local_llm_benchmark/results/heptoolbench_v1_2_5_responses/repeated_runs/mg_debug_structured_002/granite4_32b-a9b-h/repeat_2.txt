@@ -1,0 +1,11 @@
+{
+  "error_type": "missing_process_syntax",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Correct missing anti-top syntax and generate command."
+}

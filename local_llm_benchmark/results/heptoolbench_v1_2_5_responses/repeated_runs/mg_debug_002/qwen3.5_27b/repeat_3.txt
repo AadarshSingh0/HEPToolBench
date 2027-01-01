@@ -1,0 +1,8 @@
+generate p p > t t~
+output TTbar
+launch
+set lpp1 1
+set lpp2 1
+set ecm 13000
+define p = g u c d s u~ c~ d~ s~
+import model sm

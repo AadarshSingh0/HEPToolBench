@@ -1,0 +1,7 @@
+{
+  "error_type": "syntax_errors",
+  "faulty_lines": ["p p > t tbar", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > t t~", "set ebeam1 9190", "set ebeam2 9190"],
+  "output_dir": "TTbar",
+  "reason": "Corrected process syntax, beam commands, and energies for 13 TeV collision"
+}

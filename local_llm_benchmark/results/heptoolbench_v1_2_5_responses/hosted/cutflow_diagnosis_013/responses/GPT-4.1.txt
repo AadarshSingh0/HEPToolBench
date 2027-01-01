@@ -1,0 +1,11 @@
+{
+  "status": "Dominant signal loss identified",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09230769230769231,
+  "dominant_signal_loss_fraction": 0.9076923076923077,
+  "s_over_sqrt_b": 4.38,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal efficiency or relax cuts to achieve at least 100 signal events"
+}

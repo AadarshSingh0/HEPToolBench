@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "invalid process command",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~ @13TeV"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Replaced invalid process syntax 't tbar' with correct 't t~' and specified energy '@13TeV'."
+}
+```

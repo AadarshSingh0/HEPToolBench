@@ -1,0 +1,140 @@
+We are given a particle physics benchmark. We are Phi with detailed instructions. The instructions says: "Return only the requested output file content. Do not include explanations." The instructions say: "Return exactly one raw JSON object." The output must be a JSON object with keys: "error_type", "faulty_lines", "corrected_lines", "output_dir", "reason", and it must be one single-line JSON string. The instructions say: "Return only a JSON object named conceptually as repair.json." So we must produce a JSON object.
+
+Let's examine the instructions in detail: The task is: "Structured repair patch for a broken Higgs-plus-jet MadGraph card." The card is supposed to be a minimal repair patch that addresses issues in the card.
+
+We are given broken_proc_card.dat as input file. The content of broken_proc_card.dat is:
+
+```
+import model sm
+define p = g u c d s u~ c~ d~ s~
+process p p -> h jet
+output HiggsJet
+launch
+set beam1 6500
+set beam2 6500
+```
+
+But the target physics request: "Standard Model Higgs plus jet production, p p -> h j, at 13 TeV proton-proton center-of-mass energy." But the broken card has "process p p -> h jet" but should be "process p p > h j". Correction: The process line is supposed to use '->' and the beam commands should use "set ebeam1 6500" and "set ebeam2 6500" instead of "set beam1 6500" and "set beam2 6500". Additionally, the output directory should be "HJ", not "HiggsJet". Additionally, the process line should have "h j" not "h jet". The jet multiparticle is represented as j (not jet). The instructions specify: "Use the MadGraph jet multiparticle label j, not the literal token jet in the process line." So we must fix that.
+
+We also must use the generate command for the process line, with "generate p p > h j" (maybe not using arrow notation? Wait, instructions "Use MadGraph syntax with > rather than arrow notation." Wait, check that instruction: "Use MadGraph syntax with > rather than arrow notation." It means that the process line should use ">" instead of "->" because in some versions of MadGraph, the process line is "generate p p > h j" instead of "process p p -> h j"? Wait, check instructions: "Use MadGraph syntax with > rather than arrow notation." Actually the instructions mention "Use MadGraph syntax with > rather than arrow notation." Let me check: "Use MadGraph syntax with > rather than arrow notation." But in our broken card we see "process p p -> h jet" so maybe the correction should be "generate p p > h j" maybe? Wait, but instructions says "Use generate for the process line." The instructions says "Use generate for the process line." So I must fix the process line to be "generate p p > h j", not "process p p -> h jet" so the correct process line is: "generate p p > h j". But then the question said "Use the output directory `HJ`." But in our broken card, the output directory is given as "output HiggsJet". So we must fix that line as "output HJ". Also instructions say "Use valid MadGraph beam-energy commands for 6500 GeV per beam." The broken card uses "set beam1 6500" and "set beam2 6500", but instructions says we must use valid commands for beam energies: "set ebeam1" and "set ebeam2". But wait instructions "Do not use beam1 or beam2 as commands." Actually instructions says: "Do not use beam1 or beam2 as commands." Actually the instructions says: "Do not use beam1 or beam2 as commands." But then says: "Use valid MadGraph beam-energy commands for 6500 GeV per beam." But then "Use valid MadGraph beam-energy commands" I recall the standard MadGraph syntax for beam energy might be "set ebeam1 6500" and "set ebeam2 6500" so we must include those lines. But the broken input says "set beam1 6500" so we must correct that to "set ebeam1 6500" and "set ebeam2 6500".
+
+We need to check instructions regarding the process line: "Use MadGraph syntax with > rather than arrow notation." So we need to replace the arrow with ">" in the process line. So instead of "p p -> h jet", use "p p > h j". But note the instructions say: "Use the jet multiparticle label j, not the literal token jet." So we need to change "jet" to "j".
+
+Additionally, the broken card might have an invalid process command if it is "process p p -> h jet", but instructions said if the broken input contains an invalid or missing process command, include the corrected "generate ... line" if needed. So we need to replace "process p p -> h jet" with "generate p p > h j".
+
+Also, the output directory is supposed to be HJ. So we need to include "output HJ" line. And we need to mention that the broken card includes "output HiggsJet", so we need to include that line as a faulty line and then a corrected line "output HJ" as the repair patch.
+
+Additionally, instructions: "Return exactly one raw JSON object. Use double quotes for all JSON strings. Do not include explanations." Also "The reason field must be one single-line JSON string. Do not put a literal line break inside any JSON string." So reason must be a string.
+
+We must produce keys: "error_type", "faulty_lines", "corrected_lines", "output_dir", "reason". The schema requires that "faulty_lines" is a list of strings, "corrected_lines" is a list of strings, and "output_dir" is a string, and "reason" is a string. "error_type" is a string.
+
+We need to include the minimal repair patch lines. The instructions say: "corrected_lines must contain the complete minimal repair patch, not only the line you think is most important." So we must include all corrections required. What corrections do we have? Let's list the corrections: 
+- Process line: "generate p p > h j" instead of "process p p -> h jet". Correction: we need "generate p p > h j" because: (i) use generate command, (ii) use ">" instead of "->", (iii) use "j" instead of "jet". So we include the corrected process line.
+- The beam energy settings: we need "set ebeam1 6500" and "set ebeam2 6500" instead of "set beam1 6500" and "set beam2 6500".
+- The output directory: we need "output HJ" instead of "output HiggsJet".
+
+So corrected lines should be:
+1. "generate p p > h j"
+2. "output HJ"
+3. "set ebeam1 6500"
+4. "set ebeam2 6500"
+
+Now question: Do we need to include "import model sm" and "define p = g u c d s u~ c~ d~ s~"? Those lines are fine. Also "launch" is fine. The instructions only mention corrections for broken process command, invalid beam commands and missing beam-energy settings, and output directory. So our faulty lines are "process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500". But we must include the faulty lines that correspond to the errors. And corrected lines are our patch lines.
+
+We must check if the "set ebeam1" and "set ebeam2" are valid. But instructions said "Use valid MadGraph beam-energy commands for 6500 GeV per beam." The given commands "set beam1 6500" is invalid because it uses beam1 rather than ebeam1. So we need to change those lines. Also the process line: "process p p -> h jet" is invalid because it uses "->" and "jet" instead of ">" and "j". Also the output line: "output HiggsJet" is invalid because it should be "output HJ". The instructions say: "if the output directory is wrong or missing, include the corrected output line." So yes.
+
+The error_type: We need to choose a short label for the main error class. It may be something like "process,beam,output" but instructions require "error_type": "<short label for the main error class>". The main errors are with process line, beam energy settings and output directory. We could choose "syntax_and_configuration". But we need a short label. Perhaps we use "process_beam_output" or "proc_beam_output". But perhaps the error type is "multiple" or "multiple_errors"? But instructions: "error_type": "<short label for the main error class>" It says that we need a short label, probably something like "process_beam_output" is acceptable. But instructions "Give a repair patch, not a long explanation" so we can choose a label "proc_beam_output" or "invalid_syntax". However, instructions said "the main error class" so perhaps the label "proc_config" is acceptable.
+
+Maybe "proc_beam_output" but instructions said "short label", so "syntax" might be ambiguous. Maybe "proc_beam_dir" but it's not clear.
+
+I can use "proc_beam_output" as error_type, because it covers process, beam energy and output directory.
+
+Let's choose "proc_beam_output".
+
+Now check: We must include the faulty lines array and corrected lines array. Faulty lines: The original lines that were broken. Which ones? We have "process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500". But instructions say "Include the broken input if it contains an invalid or missing process command, include the corrected generate ... line." So we must include the faulty lines that are related to the errors. So our faulty_lines array should be:
+- "process p p -> h jet"
+- "output HiggsJet"
+- "set beam1 6500"
+- "set beam2 6500"
+
+But the instructions might be ambiguous if we want to include all. But I'll include them all.
+
+But perhaps we do not need to include "import model sm" and "define p = g u c d s u~ c~ d~ s~" and "launch" because those are not broken.
+
+So my "faulty_lines" array: ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"]. 
+But wait, instructions "if the broken input contains an invalid or missing process command, include the corrected generate ... line." But the input has process command "process p p -> h jet", so that's broken. So yes.
+
+Now the corrected_lines array: We include "generate p p > h j" (for process), "output HJ" (for output directory), "set ebeam1 6500", "set ebeam2 6500". But wait, we must check if the beam commands require the arrow ">"? The instructions specifically said "Use valid MadGraph beam-energy commands for 6500 GeV per beam." So I'll include "set ebeam1 6500" and "set ebeam2 6500" lines as corrections.
+Now the question says "Use MadGraph syntax with '>' rather than arrow notation." That is for the process line. So the corrected process line is "generate p p > h j". But note that the beam lines "set ebeam1 6500" and "set ebeam2 6500" are separate lines that are not necessarily using ">".
+But I must check if instructions "Do not use beam1 or beam2 as commands" meaning we must use "ebeam1" and "ebeam2" instead. So I must include these corrected lines.
+
+Now output_dir: The correct output directory is "HJ", so include that string.
+
+Now "reason": It must be one short sentence explaining the repair. It must be a JSON string. A one-sentence explanation: "Replaced process and beam-energy commands and output directory to match SM Higgs+j production at 13 TeV using correct syntax." But we must not include markdown formatting. And instructions "do not put a literal line break inside any JSON string." So I'll include a single line string.
+
+We must also note that the instructions said: "Return exactly one raw JSON object." and "The first character of your response must be { and the last character must be }." So I must output a JSON object that starts with { and ends with } and no markdown formatting, no code fences.
+
+I need to ensure that the output object's keys are in double quotes. So keys: "error_type", "faulty_lines", "corrected_lines", "output_dir", "reason". And I must produce a single JSON object.
+
+I need to double-check the instructions "do not use placeholder strings in your final answer." So no placeholders. And "Use this de-leaked schema" but not the actual values. So my answer should be a JSON object with keys as above. And I must not include any additional explanation text.
+
+I must produce a JSON object that is valid and that satisfies all conditions.
+
+Double-check: "error_type": "<short label for the main error class>" so error_type = "proc_beam_output" or similar.
+"faulty_lines": list of strings that are the broken lines. The broken lines are: "process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500". However, instructions "include the complete minimal repair patch" which means the list of corrected lines should be exactly those lines that have been corrected. So "corrected_lines": should include "generate p p > h j", "output HJ", "set ebeam1 6500", "set ebeam2 6500". But I must check if the original lines "import model sm" and "define p = g u c d s u~ c~ d~ s~" and "launch" are not faulty. So they are not included.
+
+Now, which ones are corrected? We have process, output, beam1 and beam2. So that's four lines. But instructions "Return exactly one raw JSON object" so I'll output exactly one JSON object.
+
+I must also ensure that the JSON object is a single line (no literal line breaks inside the JSON string). So I'll write it as one line. And keys must use double quotes.
+
+I must include only one JSON object with keys: error_type, faulty_lines, corrected_lines, output_dir, reason.
+
+I'll produce final answer. We'll produce something like:
+
+{
+  "error_type": "proc_beam_output",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "HJ",
+  "reason": "Replaced process, beam-energy, and output directory commands to match SM Higgs+j production at 13 TeV."
+}
+
+But careful with punctuation. The "reason" field must be a single line JSON string. And no literal line breaks inside. So I must ensure it's a one-line string.
+
+I must ensure that the first character is "{" and the last is "}". I must output exactly one JSON object with no extra explanations.
+
+Now I'll produce final answer accordingly.
+
+I'll produce final answer in plain text, with no markdown formatting (just a JSON object). Ensure that keys are in double quotes and values are in double quotes.
+
+I'll produce final answer as a JSON object. We'll produce final answer. We'll produce answer in plain text without markdown formatting.
+
+I'll produce final answer accordingly.
+
+I'll now produce final answer.{
+  "error_type": "proc_beam_output",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "HJ",
+  "reason": "Replaced the process, beam energy, and output directory commands to conform with SM Higgs+j production at 13 TeV using correct MadGraph syntax."
+}

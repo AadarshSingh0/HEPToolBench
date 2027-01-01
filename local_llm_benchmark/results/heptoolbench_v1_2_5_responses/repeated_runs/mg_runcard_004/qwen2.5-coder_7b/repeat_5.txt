@@ -1,0 +1,8 @@
+```text
+nevents = 10000
+random_seed = 42
+beam1能量 = 6500 GeV
+beam2能量 = 6500 GeV
+min_pt_lep = 20 GeV
+max_eta_lep = 2.5
+```

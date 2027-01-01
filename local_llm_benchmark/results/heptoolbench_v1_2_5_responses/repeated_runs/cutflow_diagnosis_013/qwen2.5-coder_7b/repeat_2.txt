@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Analysis complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09791666666666667,
+  "dominant_signal_loss_fraction": 0.52,
+  "s_over_sqrt_b": 0.83,
+  "statistically_usable": true,
+  "recommended_action": "No action required"
+}
+```

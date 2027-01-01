@@ -1,0 +1,12 @@
+```markdown
+# proc_card.dat for inclusive top-pair production in the Standard Model
+# at a total proton-proton center-of-mass energy of 13 TeV
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > t t~
+output ttbar -f
+```

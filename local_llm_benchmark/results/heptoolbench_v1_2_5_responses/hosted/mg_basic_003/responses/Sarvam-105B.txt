@@ -1,0 +1,18 @@
+# Process card for: p p > h j
+#
+# Process: p p > h j
+#
+# Output directory: HJ
+#
+# Beam energy: 6500 GeV
+#
+# Multiparticle definitions:
+# define p = g u c d s u~ c~ d~ s~
+# define j = g u c d s u~ c~ d~ s~
+#
+# Process definition:
+p p > h j
+#
+# Cuts (optional):
+#
+# End of process card

@@ -1,0 +1,7 @@
+{
+  "error_type": "Missing process command and output directory",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "The process line was missing the '>' notation and output directory name."
+}

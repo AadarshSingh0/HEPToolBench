@@ -1,0 +1,11 @@
+{
+  "status": "Analysis complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "At least two b-tagged jets",
+  "dominant_signal_loss_step_efficiency": 0.07384615384615384,
+  "dominant_signal_loss_fraction": 0.9261538461538462,
+  "s_over_sqrt_b": 4.38,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal efficiency at the last cut or relax the cut to retain more signal events for statistical significance."
+}

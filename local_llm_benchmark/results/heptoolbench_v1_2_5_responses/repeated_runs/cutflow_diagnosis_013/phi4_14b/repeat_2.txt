@@ -1,0 +1,13 @@
+```json
+{
+  "status": "complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "At least four jets",
+  "dominant_signal_loss_step_efficiency": 0.5,
+  "dominant_signal_loss_fraction": 0.5,
+  "s_over_sqrt_b": 2.32,
+  "statistically_usable": false,
+  "recommended_action": "Improve selection criteria to increase final signal yield."
+}
+```

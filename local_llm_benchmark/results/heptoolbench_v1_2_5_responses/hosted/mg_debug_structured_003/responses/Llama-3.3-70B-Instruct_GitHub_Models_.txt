@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid process and beam commands",
+  "faulty_lines": ["process p p -> h jet", "set beam1 6500", "set beam2 6500", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j", "set ebeam1 6500", "set ebeam2 6500", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "The process command was incorrect and beam commands were not in the standard MadGraph format."
+}

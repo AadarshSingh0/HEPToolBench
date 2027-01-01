@@ -1,0 +1,27 @@
+```text
+import model sm
+output HJ
+
+begin hard
+  2 * p > h j
+end hard
+
+beam particle1: e-,particle2: e+
+```
+
+```text
+block beam:
+   beam:e+  E:6500.000000
+   beam:e-  E:6500.000000
+end block
+```
+
+```text
+import model sm
+run sm_card.dat
+sm loop sm_ewcouplings
+
+generate p p > h j /subprocesses:1/
+output HJ
+launch
+```

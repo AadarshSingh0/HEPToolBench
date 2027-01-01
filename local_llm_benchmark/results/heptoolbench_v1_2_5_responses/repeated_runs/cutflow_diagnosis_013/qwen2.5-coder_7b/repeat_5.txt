@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Analysis complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Missing ET > 30 GeV",
+  "dominant_signal_loss_step_efficiency": 0.9615,
+  "dominant_signal_loss_fraction": 0.0385,
+  "s_over_sqrt_b": 0.74,
+  "statistically_usable": false,
+  "recommended_action": "Increase the missing ET threshold"
+}
+```

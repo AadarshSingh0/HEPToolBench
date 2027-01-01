@@ -1,0 +1,8 @@
+```text
+maxevents = 10000
+random-seed = 42
+ebeam1 = 6500
+ebeam2 = 6500
+ptj = 20
+etaj = 2.5
+```

@@ -1,0 +1,6 @@
+value = 10000
+seed = 42
+beam1 = 6500 GeV
+beam2 = 6500 GeV
+pmin = 20 GeV
+etamax = 2.5

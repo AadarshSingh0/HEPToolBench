@@ -1,0 +1,9 @@
+```plaintext
+Main: nevents = 10000
+Main: nseed = 42
+Beams: BEAM1_ECM = 13000.
+Beams: BEAM2_ECM = 13000.
+Cuts: ptcut=20
+Filters: abs(y(1))<2.5
+Filters: abs(y(2))<2.5
+```

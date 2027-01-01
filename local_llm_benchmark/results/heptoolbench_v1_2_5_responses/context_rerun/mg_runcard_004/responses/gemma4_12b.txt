@@ -1,0 +1,6 @@
+num_events = 10000
+random:seed = 42
+e1 = 6500
+e2 = 6500
+pt_min = 20
+eta_max = 2.5

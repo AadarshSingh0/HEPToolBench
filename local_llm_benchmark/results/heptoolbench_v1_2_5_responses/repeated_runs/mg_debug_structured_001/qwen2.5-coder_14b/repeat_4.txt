@@ -1,0 +1,15 @@
+{
+  "error_type": "Invalid process and beam commands",
+  "faulty_lines": [
+    "p p > e+ e-",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500.",
+    "set ebeam2 6500."
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The process line was missing the 'generate' keyword, and beam commands used incorrect syntax."
+}

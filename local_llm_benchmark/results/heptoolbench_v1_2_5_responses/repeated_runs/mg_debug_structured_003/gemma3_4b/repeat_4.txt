@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process Command Error",
+  "faulty_lines": ["process p p -> h jet"],
+  "corrected_lines": ["generate p p -> h j"],
+  "output_dir": "HJ",
+  "reason": "Corrected the process command to use the correct MadGraph syntax and added the jet multiparticle label."
+}
+```

@@ -1,0 +1,7 @@
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+set ebeam 6500
+set random_seed 42
+set nb_events 10000
+launch TTbar_P8_Delphes --pythia8 --delphes

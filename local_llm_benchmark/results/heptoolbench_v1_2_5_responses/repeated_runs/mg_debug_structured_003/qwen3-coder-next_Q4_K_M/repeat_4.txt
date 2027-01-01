@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process_and_output",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Process uses 'jet' instead of MadGraph's 'j' multiparticle label and output directory must be 'HJ'; also process arrow notation must use '>'"
+}

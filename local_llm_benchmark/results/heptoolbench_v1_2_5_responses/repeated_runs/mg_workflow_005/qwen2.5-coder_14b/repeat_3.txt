@@ -1,0 +1,31 @@
+```bash
+import os
+
+# Change to the desired output directory
+os.chdir('TTbar_P8_Delphes')
+
+# Initialize MadGraph with a new model and generate events for top-pair production
+generate p p > t t~
+
+# Import Pythia8 showering, Delphes detector simulation, and disable MadSpin
+import pythia8
+import delphes
+set madspin.default_unset off
+
+# Set the center-of-mass energy
+set ebeam1 6500.
+set ebeam2 6500.
+
+# Define proton as g u c d s u~ c~ d~ s~
+define p = g u c d s u~ c~ d~ s~
+
+# Generate 10,000 events with random seed 42
+generate_events 10000
+set iseed 42
+
+# Output the events to a file named unweighted_events.lhe.gz
+output unweighted_events.lhe.gz
+
+# Quit MadGraph
+quit
+```

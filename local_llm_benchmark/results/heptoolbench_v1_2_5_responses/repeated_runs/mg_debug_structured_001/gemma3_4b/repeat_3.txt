@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process and Beam Command",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate pythonsm DrellYan 13TeV"],
+  "output_dir": "DY_ee",
+  "reason": "Added generate command for the process and corrected beam energies."
+}
+```

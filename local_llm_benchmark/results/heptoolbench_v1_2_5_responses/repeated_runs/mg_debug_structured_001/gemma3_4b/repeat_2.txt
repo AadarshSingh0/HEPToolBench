@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process and Beam Command",
+  "faulty_lines": ["p p > e+ e-", "output DY_ee", "launch", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate s s DrellYan DY_ee #13TeV", "output DY_ee", "launch", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "DY_ee",
+  "reason": "Added generate line with process and output directory, corrected beam energy commands."
+}
+```

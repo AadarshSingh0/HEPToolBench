@@ -1,0 +1,6 @@
+nevt=10000
+iseed=42
+Ecm1=6500
+Ecm2=6500
+ptl=20
+etalmax=2.5

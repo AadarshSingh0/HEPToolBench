@@ -1,0 +1,13 @@
+```json
+{
+  "status": "analysis_completed",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "At least two b-tagged jets",
+  "dominant_signal_loss_step_efficiency": 0.2096774193548387,
+  "dominant_signal_loss_fraction": 0.7903225806451613,
+  "s_over_sqrt_b": 4.38,
+  "statistically_usable": false,
+  "recommended_action": "increase integrated luminosity or optimize b-tagging selection"
+}
+```

@@ -1,0 +1,1 @@
+{"error_type": "syntax_errors", "faulty_lines": ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"], "corrected_lines": ["process p p -> h j", "output HJ", "set ebeam1 6500", "set ebeam2 6500"], "output_dir": "HJ", "reason": "Process uses 'jet' instead of 'j', output directory wrong, beam energy commands missing 'e' prefix"}

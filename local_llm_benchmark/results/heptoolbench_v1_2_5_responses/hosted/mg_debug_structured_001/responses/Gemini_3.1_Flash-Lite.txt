@@ -1,0 +1,16 @@
+{
+  "error_type": "Syntax and configuration error",
+  "faulty_lines": [
+    "p p > e+ e-",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500",
+    "set ebeam2 6500",
+    "output DY_ee"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The process line requires the generate keyword and beam energy settings must use the ebeam1/ebeam2 syntax."
+}

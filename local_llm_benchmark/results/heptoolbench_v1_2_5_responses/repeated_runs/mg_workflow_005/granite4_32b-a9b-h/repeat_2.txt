@@ -1,0 +1,28 @@
+#!/bin/sh
+
+# Output directory
+output TTbar_P8_Delphes
+
+# Random seed and number of events
+set EVIDENCE 42
+set nevents 10000
+
+# Beam energy
+sqrt_s = 13000.
+
+# Proton definition
+define p = g u c d s u~ c~ d~ s~
+
+# Process declaration
+generate p p > t t~ [QCD]
+
+# Pythia8 settings (showering enabled, MadSpin disabled)
+import model sm-pythia
+pythia8_on_mode 1
+set madspin off
+
+# Delphes simulation
+add process MG5_aMC@NLO/Delphes
+
+# Launch the event generation with specified settings
+launch

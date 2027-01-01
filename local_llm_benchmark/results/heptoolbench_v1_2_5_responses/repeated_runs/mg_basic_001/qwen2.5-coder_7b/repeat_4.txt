@@ -1,0 +1,10 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ e-
+
+output DY_ee
+set energy 6500.0
+launch
+```

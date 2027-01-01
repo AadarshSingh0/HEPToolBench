@@ -1,0 +1,18 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_13TeV
+launch
+set ebeam1 6500
+set ebeam2 6500
+set nevents 10000
+set iseed 12345
+set lpp1 1
+set lpp2 1
+set pdlabel lhapdf
+set lhaid 260000
+set fixed_ren_scale True
+set fixed_fac_scale True
+set scale 172.5
+set dsqrt_q2fact1 172.5
+set dsqrt_q2fact2 172.5

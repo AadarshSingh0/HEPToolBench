@@ -1,0 +1,76 @@
+```plaintext
+import model sm
+
+generate p p > t t~
+
+outputdir output/TTbar_P8_Delphes
+
+set nevents 10000
+set random seed 42
+
+import lesHouchesFiles
+
+launch
+```
+
+```plaintext
+initialize.py
+
+define p = g u c d s u~ c~ d~ s~
+```
+
+```plaintext
+run_card.dat
+
+# Pythia8 settings
+pythia8=ON
+pythia8SUSY=OFF
+
+# Beam energies in GeV
+BeamEnergy1 6500.
+BeamEnergy2 6500.
+
+# Set the random seed
+Random:setSeed 42
+```
+
+```plaintext
+param_card.dat
+
+# Delphes settings
+Delphes decay: t t~ > W+ b W- b~
+
+# Other parameters
+run=10000
+maxEvents=10000
+```
+
+```plaintext
+delphes_card.tcl
+
+# Path to the Delphes configuration file
+import sys
+sys.argv.append("config/Tevatron/Oct2011/tev_delphes.tcl")
+```
+
+```plaintext
+read run_card.dat
+read param_card.dat
+run madgraph
+launch
+```
+
+```plaintext
+import model sm
+
+generate p p > t t~
+
+outputdir output/TTbar_P8_Delphes
+
+set nevents 10000
+set random seed 42
+
+import lesHouchesFiles
+
+launch
+```

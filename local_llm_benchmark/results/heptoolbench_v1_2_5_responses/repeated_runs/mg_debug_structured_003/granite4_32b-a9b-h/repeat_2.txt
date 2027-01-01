@@ -1,0 +1,7 @@
+{
+  "error_type": "missing_process_and_output_dir",
+  "faulty_lines": ["process p p -> h jet"],
+  "corrected_lines": ["generate p p > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Added generate command for process and corrected output directory"
+}

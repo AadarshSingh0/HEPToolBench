@@ -1,0 +1,20 @@
+Given that the total proton-proton center-of-mass energy is 13 TeV, and the instruction specifies to use **6500 GeV (6.5 TeV) per beam**, we proceed with this value for the beam energy.
+
+---
+
+### Key Points:
+
+- **Total center-of-mass energy (sqrt(s))**: 13 TeV
+- **Beam energy per proton (E)**: 6.5 TeV
+- **Number of protons per beam**: Not specified, but typically used in collider physics.
+- **Collision type**: Proton-proton collider, so the protons are moving in opposite directions with equal beam energies.
+
+---
+
+### Final Answer:
+
+$$
+\boxed{6500\ \text{GeV}}
+$$
+
+This is the energy per proton beam used in the collider to achieve the specified center-of-mass energy of 13 TeV.

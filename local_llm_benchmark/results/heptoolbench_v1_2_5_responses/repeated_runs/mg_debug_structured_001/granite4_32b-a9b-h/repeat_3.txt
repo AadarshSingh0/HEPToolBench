@@ -1,0 +1,1 @@
+{"error_type":"invalid_process_command","faulty_lines":["p p > e+ e-"],"corrected_lines":["generate p p > e+ e-"],"output_dir":"DY_ee","reason":"Correct process command"}

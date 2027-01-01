@@ -1,0 +1,14 @@
+import model sm
+generate p p > t t~ [QCD]
+output top_pair_prod
+launch top_pair_prod
+set ebeam1 6500
+set ebeam2 6500
+set nevents 1000
+set ptj 20
+set etaj 5.0
+set ptl 10
+set etal 2.5
+set mtxmin 0
+set mtxmax 0
+done

@@ -1,0 +1,10 @@
+```plaintext
+import model sm
+
+generate p p > t t~ ME FC=5
+
+set run_folder = .
+set output = top_pair
+
+launch
+```

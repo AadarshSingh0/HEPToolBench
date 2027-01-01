@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Analysis Completed",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Missing ET > 30 GeV",
+  "dominant_signal_loss_step_efficiency": 0.7931034482758621,
+  "dominant_signal_loss_fraction": 0.20689655172413793,
+  "s_over_sqrt_b": 1.76,
+  "statistically_usable": false,
+  "recommended_action": "Increase initial signal events or optimize cuts to preserve more signal."
+}
+```

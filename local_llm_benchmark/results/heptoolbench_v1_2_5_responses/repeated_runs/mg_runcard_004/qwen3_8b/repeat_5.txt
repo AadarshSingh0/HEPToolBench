@@ -1,0 +1,6 @@
+value = nevent = 10000  
+value = seed = 42  
+value = beam1 = 6500 GeV  
+value = beam2 = 6500 GeV  
+value = pthcut = 20 GeV  
+value = etacut = 2.5

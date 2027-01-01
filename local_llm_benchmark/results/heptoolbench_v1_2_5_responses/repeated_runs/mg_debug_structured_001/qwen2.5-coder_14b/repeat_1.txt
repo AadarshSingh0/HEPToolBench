@@ -1,0 +1,13 @@
+{
+  "error_type": "Invalid beam commands",
+  "faulty_lines": [
+    "p p > e+ e-"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e- / QCD=0",
+    "set ebeam1 6500.",
+    "set ebeam2 6500."
+  ],
+  "output_dir": "DY_ee",
+  "reason": "Invalid process command and beam commands. Corrected generate line and set beam energies to 6500 GeV per beam."
+}

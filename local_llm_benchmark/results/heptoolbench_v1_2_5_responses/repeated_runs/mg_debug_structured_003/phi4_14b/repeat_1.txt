@@ -1,0 +1,17 @@
+```json
+{
+  "error_type": "syntax_mistake",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "set ebeam1 6500.0",
+    "set ebeam2 6500.0",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "Fixed process line syntax and output directory name; corrected beam energy settings."
+}
+```

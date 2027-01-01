@@ -1,0 +1,19 @@
+```plaintext
+# MadGraph configuration file
+
+# Set up the model
+model SM
+
+# Input parameters
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# Process definition
+process p p > h j
+
+# Beam energies in GeV
+energy 6500
+
+# Output directory
+output HJ
+```

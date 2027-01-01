@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process_definition",
+  "faulty_lines": ["p p > t tbar", "launch"],
+  "corrected_lines": ["generate p p > t t~"],
+  "output_dir": "TTbar",
+  "reason": "Corrected process line to use generate and t~ for anti-top"
+}

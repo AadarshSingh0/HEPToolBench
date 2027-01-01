@@ -1,0 +1,22 @@
+```markdown
+# Import the Standard Model
+import model sm
+
+# Define the protons in terms of their constituent quarks and gluons
+define p = g u c d s u~ c~ d~ s~
+
+# Define the process: proton-proton collision producing an electron-positron pair
+process p p > e+ e-
+
+# Specify the output directory for the process
+output DY_ee
+
+# Launch the MadGraph process
+launch
+
+# Set the energy of the first beam (in GeV)
+set beam1 6500
+
+# Set the energy of the second beam (in GeV)
+set beam2 6500
+```

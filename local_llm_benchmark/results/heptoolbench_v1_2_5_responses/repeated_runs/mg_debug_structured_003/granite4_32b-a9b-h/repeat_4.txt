@@ -1,0 +1,11 @@
+{
+  "error_type": "invalid_process",
+  "faulty_lines": [
+    "process p p -> h jet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j"
+  ],
+  "output_dir": "HJ",
+  "reason": "Correct process syntax and output directory name."
+}

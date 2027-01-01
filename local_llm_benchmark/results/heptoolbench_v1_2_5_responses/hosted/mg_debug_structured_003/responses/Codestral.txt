@@ -1,0 +1,1 @@
+{"error_type": "invalid_process", "faulty_lines": ["process p p -> h jet"], "corrected_lines": ["generate p p > h j"], "output_dir": "HJ", "reason": "The process line was invalid; corrected to use MadGraph syntax and the correct jet label."}

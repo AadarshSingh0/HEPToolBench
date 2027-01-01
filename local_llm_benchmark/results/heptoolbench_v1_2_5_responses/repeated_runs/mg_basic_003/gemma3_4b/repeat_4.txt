@@ -1,0 +1,12 @@
+```text
+p p > h j
+業者  g u c d s u~ c~ d~ s~
+業者  g u c d s u~ c~ d~ s~
+eventtype  SHGJ
+phaseflor 1
+CKFW true
+ISR true
+npart 2
+info 13000 6500 0 0 0 0 0 0 0 0 0 0 0 0 0
+ouput HJ
+```

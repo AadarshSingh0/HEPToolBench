@@ -1,0 +1,31 @@
+```markdown
+#MGPROCESS 
+#
+# Process: p p > t t~
+#
+# Cards for MadGraph5_aMC@NLO v3.4.1 (github.com/NLO-Wiki/MadGraph5_aMC_at_NLO)
+#
+import model sm 
+
+define p = g u c d s b u~ c~ d~ s~ b~ 
+define j = g u c d s b u~ c~ d~ s~ b~ 
+
+process p p > t t~
+output SM_t_tbar -nojpeg
+```
+
+```plain
+# Parameters for the process card
+launch SM_t_tbar
+
+# Beam energy for 13 TeV proton-proton collisions
+beam 1 = p ? 6500 
+beam 2 = p ? 6500 
+
+# Process definition and output
+process p p > t t~
+
+# MadGraph5_aMC@NLO settings (optional)
+# For a more detailed setup, additional parameters can be specified here
+
+```

@@ -1,0 +1,6 @@
+nevents = 10000
+seed = 42
+ebm1 = 6500
+ebm2 = 6500
+ptlmin = 20
+etamaxl = 2.5

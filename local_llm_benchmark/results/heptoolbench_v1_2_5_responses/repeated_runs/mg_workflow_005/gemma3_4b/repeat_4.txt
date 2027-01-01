@@ -1,0 +1,3 @@
+```text
+./MG5_script_template TTbar_P8_Delphes.sh 10000 42 6500 6500 p p > t t~
+```

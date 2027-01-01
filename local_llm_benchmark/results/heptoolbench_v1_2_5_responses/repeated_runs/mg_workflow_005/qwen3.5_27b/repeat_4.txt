@@ -1,0 +1,18 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch
+13000  # ecm in GeV (6500+6500)
+p      # beam particle 1
+p      # beam particle 2
+4e-9   # cut for pt of top quarks (optional, default often used) or leave as is if auto-suggested
+yes    # proceed to setup cards?
+qcd     # physics model choice in run_card
+10000  # number of events
+42     # random seed
+6500   # beam energy ebeamA in GeV
+6500   # beam energy ebeamB in GeV
+on     # Pythia8 showering enabled?
+no     # MadSpin enabled? (disabled)
+yes    # Delphes detector simulation enabled?

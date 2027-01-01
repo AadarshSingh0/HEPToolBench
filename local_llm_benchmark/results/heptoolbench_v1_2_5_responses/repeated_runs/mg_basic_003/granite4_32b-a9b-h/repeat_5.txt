@@ -1,0 +1,21 @@
+# Process card for Higgs plus jet production
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+p p > h j QED=1 QCD=2 @0
+
+$madgraph_dir  = /path/to/mg5_aMC
+$MH          = 125.09
+$alpha_s     = 0.118
+$beams       = (21, 21)
+$E_beam1     = 6500.
+$E_beam2     = 6500.
+
+# QED=1 and QCD=2 are the default values for any process card
+
+# Define cuts on events
+ctcut = "PT > 20 & E > 10"
+
+# LHEF output directory (default = ./Events)
+LHE_output_dir = HJ

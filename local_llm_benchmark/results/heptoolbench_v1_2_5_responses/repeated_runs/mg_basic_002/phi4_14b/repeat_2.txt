@@ -1,0 +1,25 @@
+```plaintext
+import model sm
+
+# Set up protons as beam particles for pp collision at 13 TeV center-of-mass energy
+beam p e+ e- mu+ mu~ u d s c b g
+
+# Define the process: proton-proton collisions producing a top and anti-top pair
+generate p p > t t~
+output mytoppair
+
+# Set the beam energies (6500 GeV per beam for 13 TeV pp collision)
+set beam:e+   6500.
+set beam:e-   6500.
+set beam:mu+  6500.
+set beam:mu~  6500.
+set beam:u    6500.
+set beam:d    6500.
+set beam:s    6500.
+set beam:c    6500.
+set beam:b    6500.
+set beam:g    6500.
+
+# Set the center-of-mass energy
+beam:eCM = 13000.
+```

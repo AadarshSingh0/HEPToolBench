@@ -1,0 +1,12 @@
+```text
+./MG5Event2/mg5_run_sm --request-options="--output-dir=TTbar_P8_Delphes" \
+  --request-options="--nEvents=10000" \
+  --request-options="--random-seed=42" \
+  --request-options="--beamEn1=6500.0" \
+  --request-options="--beamEn2=6500.0" \
+  --request-options="--pythia8" \
+  --request-options="--delphes" \
+  --request-options="--no-madspin" \
+  `p p > t t~` \
+  --proton-definition="define p = g u c d s u~ c~ d~ s~"
+```

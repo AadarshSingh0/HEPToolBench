@@ -1,0 +1,7 @@
+p p > e+ e-
+set beam_energy 6500
+set nevents 10000
+set ptl_min 20
+set etal_max 2.5
+set fixed_ren_scale .true.
+set scale 91.1876

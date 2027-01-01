@@ -1,0 +1,11 @@
+```text
+# MG5 proc card for Higgs plus jet production
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+launch --mg5_dir=./SM --run_card=run_card.dat --param_card=param_card.dat --proc_card=proc_card.dat -f -o HJ
+generate p p > h j
+output HJ
+```

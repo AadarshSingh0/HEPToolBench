@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process command and beam energy issues",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p -> t~ t~"],
+  "output_dir": "TTbar",
+  "reason": "Corrected the process command to generate top-pair and set beam energies to 6500 GeV."
+}
+```

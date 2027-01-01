@@ -1,0 +1,9 @@
+import model sm
+generate p p > t t~ [QCD]
+output my_top_pair_prod
+launch my_top_pair_prod
+set ebeam1 6500.0
+set ebeam2 6500.0
+set nevents 1000
+set iseed 1
+done

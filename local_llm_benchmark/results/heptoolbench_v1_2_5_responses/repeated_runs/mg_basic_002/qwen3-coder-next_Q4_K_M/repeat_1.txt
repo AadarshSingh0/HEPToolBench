@@ -1,0 +1,48 @@
+generate p p > t t~ [QCD]
+output my_top_pair_proc
+launch
+
+set ebeam 6500
+set nevents 10000
+set ptj 20.0
+set etaj 5.0
+set mtop 172.5
+set mmll 4.0
+set sminus 1
+set nlo_mode 0
+set group_subprocesses False
+set fixed_ren_scale False
+set fixed_fac_scale False
+set scale 172.5
+set pdlabel lhapdf
+set lhaid 260000
+set pdfset 324900
+set lhapdf_path /cvmfs/cms-lfn-pilot.cern.ch/lhapdfsets/current/
+set maxjetflavor 5
+set isqrt_s 13000.0
+set dtwidth 178.0
+set mt 172.5
+set wtotal 1.41
+set width 1.41
+set nevents 10000
+set jetalgo 1
+setjetradius 0.4
+set drmin 0.4
+set ptl 20.0
+set etal 2.5
+set mmll 4.0
+set sminus 1
+set nlo_mode 0
+set group_subprocesses False
+set fixed_ren_scale False
+set fixed_fac_scale False
+set scale 172.5
+set pdlabel lhapdf
+set lhaid 260000
+set lhapdf_path /cvmfs/cms-lfn-pilot.cern.ch/lhapdfsets/current/
+set maxjetflavor 5
+set isqrt_s 13000.0
+set dtwidth 178.0
+set mt 172.5
+set wtotal 1.41
+set width 1.41

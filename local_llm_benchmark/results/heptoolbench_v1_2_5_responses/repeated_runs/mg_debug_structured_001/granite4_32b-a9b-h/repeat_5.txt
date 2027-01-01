@@ -1,0 +1,1 @@
+{"error_type": "missing_process_command", "faulty_lines": ["p p > e+ e-"], "corrected_lines": ["generate p p > e+ e- [QCD]"], "output_dir": "DY_ee", "reason": "Added generate command for Drell-Yan process"}

@@ -1,0 +1,5 @@
+define p = proton
+is_l fact
+beam_energy = 6500.0
+process p p > t t~
+output top_pair_production

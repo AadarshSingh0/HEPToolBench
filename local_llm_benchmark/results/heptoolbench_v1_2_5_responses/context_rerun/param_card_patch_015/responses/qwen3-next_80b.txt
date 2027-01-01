@@ -1,0 +1,32 @@
+{
+  "status": "success",
+  "file_to_modify": "param_card.dat",
+  "scan_point_label": "scan_point_1",
+  "updates": [
+    {
+      "block": "MASS",
+      "identifier": "9000001",
+      "parameter": "mS",
+      "old_value": 1.0,
+      "new_value": 3.5,
+      "unit": "GeV"
+    },
+    {
+      "block": "COUPLINGS",
+      "identifier": "1",
+      "parameter": "gS",
+      "old_value": 0.05,
+      "new_value": 0.1,
+      "unit": null
+    }
+  ],
+  "unchanged": [
+    {
+      "block": "DECAY",
+      "identifier": "9000001",
+      "parameter": "width",
+      "value": 0.001,
+      "reason": "width not to be changed as per request"
+    }
+  ]
+}

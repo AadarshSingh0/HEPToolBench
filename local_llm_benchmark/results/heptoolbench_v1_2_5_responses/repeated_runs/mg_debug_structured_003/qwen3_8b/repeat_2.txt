@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid_process_and_beam_settings",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "output HJ", "set ebeam1 9192", "set ebeam2 9192"],
+  "output_dir": "HJ",
+  "reason": "Corrected process line, output directory, and beam energies for 13 TeV collision"
+}

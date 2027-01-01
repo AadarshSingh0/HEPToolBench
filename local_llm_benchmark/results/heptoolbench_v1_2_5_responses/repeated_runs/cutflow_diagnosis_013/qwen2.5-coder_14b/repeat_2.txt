@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Analysis complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "At least four jets",
+  "dominant_signal_loss_step_efficiency": 0.33,
+  "dominant_signal_loss_fraction": 0.67,
+  "s_over_sqrt_b": 0.45,
+  "statistically_usable": false,
+  "recommended_action": "Consider relaxing cuts or adding more signal events"
+}
+```

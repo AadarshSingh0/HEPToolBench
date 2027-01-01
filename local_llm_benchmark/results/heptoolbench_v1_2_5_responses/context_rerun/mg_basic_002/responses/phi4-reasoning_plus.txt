@@ -1,0 +1,228 @@
+We are Phi. The instructions: "Return only the requested output file content" with a specific instruction "Write a complete MadGraph process card for inclusive top-pair production in the Standard Model at a total proton-proton center-of-mass energy of 13 TeV. MadGraph uses beam energies, so 13 TeV proton-proton collisions correspond to 6500 GeV per beam."
+
+We need to produce a file named "proc_card.dat" content. The content should be the complete process card file. The process card should contain the following lines: "p p > t t~" is a process card, but we need to include additional lines like the beam energies maybe "beam_energy" lines. I'll recall that MadGraph is a simulation tool that uses a "proc_card.dat" file that is typically a text file containing lines with process definitions, e.g. "p p > t t~" is the process line and then a beam energy line maybe "beam_energy : 6500". But we need to check which file is standard.
+
+I recall that typical MadGraph5_aMC@NLO process card is in file "proc_card.dat" in the following format:
+
+For inclusive top pair production, the process card is "p p > t t~". But then you need to include beam energies. The instructions say that the collision energy is 13 TeV. But then each beam is 6500 GeV. So we must include beam energies line "beam_energy : 6500". Also, we need to include the Standard Model model info. But we might have additional file content lines.
+
+Wait, instructions "Return only the completed proc_card.dat content." So we need to produce a file content that includes the process card. The process is inclusive top pair production. The process card: "p p > t t~". We need to include beam energies: "beam_energy : 6500" lines for both beams. Possibly then the "model" file line "model : SM", but not sure if required.
+
+Let's check if the instructions require anything else. "Write a complete MadGraph process card for inclusive top-pair production in the Standard Model at a total proton-proton center-of-mass energy of 13 TeV." The process card in MadGraph is usually a file with the following content:
+
+I recall that in MadGraph5_aMC@NLO process card file, the file structure is something like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+...
+Also, it's typically in the format: There is a first line with the process specification. Then additional lines.
+
+I can produce the output file "proc_card.dat" content as:
+
+The file "proc_card.dat" might have the following lines:
+"p p > t t~"
+"beam_energy : 6500"
+"beam_energy : 6500"
+
+But maybe also need the "QCD: QCD" line? Let me check. Possibly we need the line "order : LO" or "order : NLO" but instructions not mention it. The instructions say "for inclusive top-pair production in the Standard Model", so it's likely that the default process is given as "p p > t t~" with beam energies.
+
+The process card file in MadGraph5 typically includes the following lines:
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+order : NLO
+# Possibly the "SM" model line: "model : SM"
+But instructions: "in the Standard Model", so maybe we need to include "model : SM" in the card. But the instructions do not mention that explicitly, but it might be needed. In MadGraph, the process card "proc_card.dat" is used to store the process. Let me recall: The file "proc_card.dat" in a run with MadGraph, it contains something like:
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+model : SM
+
+Alternatively, sometimes the "model" line is in the "model_card.dat". The instructions specifically instruct to return only the completed proc_card.dat content. So I might need to include all content lines that are necessary. Let me recall: The "proc_card.dat" file in MadGraph is typically located in the process card file and may contain some extra instructions like "beam : p" etc.
+
+However, I recall that the typical content of "proc_card.dat" for a top pair production might be something like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I can also include "order" lines like "order : LO" if needed, but instructions do not mention order. The instructions specifically mention "inclusive top-pair production" in the Standard Model, but no mention of corrections.
+
+I might check if I need to include something like "# proc_card.dat" or "# run parameters" in the file. I believe the file content is a plain text file with the following content lines:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+beam : p
+beam : p
+
+Wait, which lines exactly? Let me recall the typical structure of the MadGraph card.
+
+I check my memory: For a basic process card, the file "proc_card.dat" may look like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+Sometimes the card has two lines specifying the beam energies, one for each beam. But sometimes, in MadGraph, the "beam_energy" lines appear as: "beam_energy : 6500" is repeated twice for each beam. But I need to check the ordering: It might be "beam : p" for each line. Actually, I recall that the "proc_card.dat" typically contains something like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+```
+# This is the process card for inclusive top-pair production at 13 TeV.
+```
+But I'm not 100% sure.
+
+I recall that the "proc_card.dat" file in MadGraph is the file containing the process specification. In MadGraph 5, it's a text file that starts with "p p > t t~" on the first line. Then additional lines specifying the beam energies. In particular, each beam energy line is of the form "beam_energy : [energy]" with the energy in GeV.
+
+I can include a comment line if necessary. But instructions say "Return only the requested output file content" so no explanation. I need to output exactly a file content with the process card lines.
+
+Let's recall: The card content might be:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I should check if additional lines such as "model : SM" are needed. The instructions say "inclusive top-pair production in the Standard Model" but typically the Standard Model is the default model, so maybe we don't need to specify. However, if not, the process card might also include a comment that says "Standard Model", but likely not.
+
+Let me recall: In a MadGraph process card, the first line is always "p p > t t~" and then additional lines. The instructions: "in the Standard Model" might require the line "model : SM" if not otherwise default. But I'm not 100% sure if the process card file includes a "model" line. Typically, the model is specified in the "model_card.dat" file, not the "proc_card.dat" file. But sometimes, the process card file can include a "model" line if one wants to specify the process's model. But I'm not 100% sure.
+
+I think the standard process card file is something like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+# beam: p, p
+# center-of-mass energy: 13 TeV
+# This process is calculated at LO in QCD in the Standard Model.
+
+But instructions says "Return only the completed proc_card.dat content", so I must output the entire file content exactly as expected.
+
+Let me check the typical file content of proc_card.dat in a MadGraph simulation for top pair production.
+
+I recall that in MadGraph version 5, the proc_card.dat is a text file which typically contains one process line and a series of beam_energy lines. I've seen something like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I can also include additional comments lines starting with a '#' if needed, but instructions says "Return only the requested output file content", which implies that I should not include any explanations or additional text, just the file content.
+
+I check instructions: "Return only the completed proc_card.dat content" So I should output exactly the file content. The file should be a plain text file with no markdown formatting. I'll produce exactly the lines:
+
+-----
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+-----
+That might be enough. But is it complete? I recall that MadGraph process cards sometimes include additional parameters like "order : LO" maybe. But instructions don't mention that.
+
+I want to double-check: "inclusive top-pair production" means production of a top and its anti-top. The process is "p p > t t~". This is the process.
+
+I should check if I need to include any additional line specifying the model. Perhaps I include a line "model : SM" if necessary. But I'm not 100% sure if that is part of the proc_card.dat. I recall that the model is specified in a separate file "model_card.dat" and not in the process card. But sometimes the process card might include a line like "model : SM". However, the instructions say "inclusive top-pair production in the Standard Model", which might mean the process is in the Standard Model. But the default is the Standard Model.
+
+I can check: The typical content of a proc_card.dat file for MadGraph is as follows:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+Maybe also include "#proc_card.dat" as comment? But instructions say "Return only the requested output file content", so I should not include any extra explanations.
+
+I also check if I need to include the "run_card.dat" content. But instructions say "proc_card.dat", so that's the only file. I'll produce the content of the file "proc_card.dat" exactly.
+
+I know that a typical "proc_card.dat" content for a process card in MadGraph is:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+But let me check if additional lines are needed. Possibly one line "order : LO" or "order : NLO"? The instructions do not specify any order. It just says "inclusive top-pair production" so I can assume lowest order production. But instructions mention "inclusive top-pair production" at 13 TeV, so maybe it's just LO. No additional specification is provided.
+
+I check if beam energies lines should be "beam_energy" or "beam" lines. The instructions say "MadGraph uses beam energies, so 13 TeV proton-proton collisions correspond to 6500 GeV per beam." That suggests we need to include "beam_energy" lines with value 6500. Usually in MadGraph, the beam energies are specified with "beam_energy" lines. So yes, we include two lines "beam_energy : 6500".
+
+I might also include a comment in the file to indicate the center-of-mass energy. But instructions say "Return only the completed proc_card.dat content", and do not include explanations. So I should not include any comment lines that are not requested, but can I include a comment line? I want to output the file exactly as expected by the MadGraph process card. I think I should output exactly:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+Maybe I also add a line for the model, but I'm not 100% sure if that's needed in proc_card.dat. I search my memory: In MadGraph, one can include a line "model : SM" in the process card to specify the Standard Model. But maybe not required.
+
+I recall that the process card file "proc_card.dat" in a MadGraph simulation for top pair production looks like this:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I can also include a line "order : LO" if needed. But instructions say "inclusive top-pair production" not specifying any order. The Standard Model calculation is LO if not specified. But sometimes one might include "order : LO" line. However, instructions don't mention that explicitly.
+
+Let me check a similar sample: I've seen a proc_card.dat sample for top pair production that looks like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I might also include a comment line "#proc_card.dat" but that is not needed.
+
+Since instructions say "Return only the completed proc_card.dat content", I output a file with content that exactly contains these lines, no explanations.
+
+I must check formatting: The content should be exactly as required, not with markdown formatting, but plain text.
+
+I'll produce the following file content:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I must ensure that the file content is exactly the same as output by the MadGraph process card. Possibly the card might include a line "model : SM" if the process is in the Standard Model. But I'm not 100% sure if that's standard. Let me check: In many examples, the "proc_card.dat" file is simply the process specification, and additional lines like "beam_energy" lines and "order" lines may be added optionally. I've seen examples like:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+order : LO
+# Standard Model
+
+But instructions do not mention "order". They only mention the process card "p p > t t~". They also mention "inclusive top-pair production in the Standard Model at a total proton-proton center-of-mass energy of 13 TeV." So perhaps I should include a comment line to indicate that it's in the Standard Model. But instructions say "Return only the completed proc_card.dat content" and "Do not include explanations." So I should not include any explanatory comments. Therefore, I output only the necessary lines.
+
+I need to consider if I should include "model : SM" line. In many cases, the "model" is included in the "model_card.dat" file, not the "proc_card.dat". In MadGraph, the "proc_card.dat" file contains only the process and beam energies. It might also contain "order : LO" if needed.
+
+Let me check the typical process card file format for MadGraph 5: It might be:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+order : LO
+
+However, instructions did not mention "order", so I can leave it out.
+
+I check if "beam_energy" lines should be repeated twice. Possibly yes, since the process is pp collisions, with two beams. But instructions: "MadGraph uses beam energies, so 13 TeV proton-proton collisions correspond to 6500 GeV per beam." That means I include two beam energies lines, one for each beam. So yes.
+
+So final file content:
+
+Line 1: p p > t t~
+Line 2: beam_energy : 6500
+Line 3: beam_energy : 6500
+
+I think that's complete.
+
+I'll produce the file content exactly with those three lines.
+
+I must output exactly the file content, no additional explanations.
+
+I'll produce the answer in plain text with no markdown formatting, as requested: "Return only the completed proc_card.dat content."
+
+I must check if I need to include any other lines. Possibly a line "order : LO" is not requested. The instructions do not mention it. I will not include it.
+
+I'll produce final answer as:
+
+p p > t t~
+beam_energy : 6500
+beam_energy : 6500
+
+I'll output that in plain text.p p > t t~
+beam_energy : 6500
+beam_energy : 6500

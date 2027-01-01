@@ -1,0 +1,7 @@
+{
+  "error_type": "SyntaxError",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate pp > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Incorrect process and output directory format"
+}

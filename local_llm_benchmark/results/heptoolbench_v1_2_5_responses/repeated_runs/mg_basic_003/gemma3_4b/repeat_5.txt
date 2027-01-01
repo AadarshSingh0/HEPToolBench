@@ -1,0 +1,8 @@
+```text
+  p p > h j
+  13 TeV
+  q2 cutoff = 700 GeV
+  include "CommonTreesWithQ2Cut.mac"
+  pdg u g c d s u~ c~ d~ s~
+  pdg u g c d s u~ c~ d~ s~
+```

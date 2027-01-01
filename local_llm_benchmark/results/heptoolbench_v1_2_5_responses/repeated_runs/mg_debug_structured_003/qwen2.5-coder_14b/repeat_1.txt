@@ -1,0 +1,7 @@
+{
+  "error_type": "ProcessCommandError",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "The process command was incorrect and the output directory name was misspelled."
+}

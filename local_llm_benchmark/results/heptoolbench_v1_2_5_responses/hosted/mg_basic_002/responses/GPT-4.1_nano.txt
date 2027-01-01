@@ -1,0 +1,6 @@
+generate p p > t t~ @1
+add process p p > t t~ j @2
+output TopPair_13TeV
+launch
+set ebeam1 6500
+set ebeam2 6500

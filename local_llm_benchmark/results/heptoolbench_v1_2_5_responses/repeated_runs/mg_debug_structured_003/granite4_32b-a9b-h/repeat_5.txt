@@ -1,0 +1,11 @@
+{
+  "error_type": "invalid_process_and_output",
+  "faulty_lines": [
+    "process p p -> h jet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j"
+  ],
+  "output_dir": "HJ",
+  "reason": "Fixed invalid process syntax and missing generate command, corrected output directory format."
+}

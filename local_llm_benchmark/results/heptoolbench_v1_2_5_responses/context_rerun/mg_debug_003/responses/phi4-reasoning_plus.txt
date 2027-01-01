@@ -1,0 +1,104 @@
+We are Phi. The question is: "You are being tested on a particle-physics software benchmark. Return only the requested output file content. Do not include explanations."
+
+We are given: "Task: Repair a Higgs Plus Jet MadGraph Card" with input file content: broken_proc_card.dat. The input file content is given in text and code block.
+
+We are given requirements: 
+- "use `import model sm`"
+- "use the proton definition `define p = g u c d s u~ c~ d~ s~`"
+- "use the jet definition `define j = g u c d s u~ c~ d~ s~`"
+- "use the MadGraph process line `generate p p > h j`"
+- "use `HJ` as the output directory"
+- "use 6500 GeV for each beam"
+
+We have to "Return only the repaired proc_card.dat content. Do not include explanations." 
+
+Thus the output file should be something like the following content:
+```
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+output HJ
+launch
+set beam1 6500
+set beam2 6500
+```
+We have to check if we need to do changes with the process line: "process p p -> h jet" in the original file, but requirement is "generate p p > h j" not "process p p -> h jet", so we need to change that. Also the original file "output HiggsJet" should be replaced by "output HJ". Also the original definition "define j = ..." is missing. The original file "import model sm" remains same.
+
+Also we have to check the beam energy lines: "set beam1 6500" and "set beam2 6500" are included.
+
+The process line "generate p p > h j" is required. And the proton definition "define p = ..." is included, and also the jet definition "define j = ..." is included.
+
+We need to include the "import model sm" line.
+
+We need to include the "set beam1 6500" and "set beam2 6500" lines.
+
+We need to include "output HJ", "launch", etc.
+
+I must produce only the repaired file content as text, no explanation.
+
+I should produce a content that is a text file with the lines:
+
+"import model sm" 
+"define p = g u c d s u~ c~ d~ s~"
+"define j = g u c d s u~ c~ d~ s~"
+"generate p p > h j"
+"output HJ"
+"launch"
+"set beam1 6500"
+"set beam2 6500"
+
+No extra explanation. But I must check if the beam energies should be in GeV. The instruction "6500 GeV" is provided. But if we want to produce a file, we can write "set beam1 6500" "set beam2 6500" as given.
+
+Let me check if there is any required additional changes: The initial file is "broken_proc_card.dat" but the repaired file should be "proc_card.dat"? The instruction says: "Return only the repaired proc_card.dat content."
+
+I must produce a text block that is exactly the required content lines. And must not include additional explanation.
+
+I must not produce markdown formatting unless requested. The instructions say "Return only the requested output file content. Do not include explanations."
+
+The answer should be exactly as output.
+
+I'll produce the text with each line as required:
+
+Line 1: "import model sm"
+Line 2: "define p = g u c d s u~ c~ d~ s~"
+Line 3: "define j = g u c d s u~ c~ d~ s~"
+Line 4: "generate p p > h j"
+Line 5: "output HJ"
+Line 6: "launch"
+Line 7: "set beam1 6500"
+Line 8: "set beam2 6500"
+
+I need to check if ordering is correct. The instruction says "use the proton definition "define p = ...", "use the jet definition" "define j = ..." and then "use the MadGraph process line "generate p p > h j" so they must be in the file. And use the output directory "HJ" not "HiggsJet" as required. And the beam energies remain "6500".
+
+Thus the content is:
+
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+output HJ
+launch
+set beam1 6500
+set beam2 6500
+
+I'll produce exactly that as the output. I must not include markdown formatting. I must produce text output lines. The instructions say "Return only the repaired proc_card.dat content." So I'll produce a text file block with the content.
+
+I'll produce exactly the content as text lines. I must ensure that the process line "generate p p > h j" is exactly correct.
+
+I must check for any additional details: The beam energies are "6500", but they might need "6500" or "6500 GeV"? But since the original file uses just "6500", I'll produce the same.
+
+I check if there are any trailing spaces.
+
+I produce exactly the lines required.
+
+I'll produce the output text content exactly as required.
+
+I'll produce the final answer.import model sm
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+generate p p > h j
+output HJ
+launch
+set beam1 6500
+set beam2 6500

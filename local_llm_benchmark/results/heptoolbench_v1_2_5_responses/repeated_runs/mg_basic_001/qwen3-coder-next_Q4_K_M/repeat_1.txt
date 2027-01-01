@@ -1,0 +1,4 @@
+p p > e+ e-
+set beam_energy 6500
+set ebeam1 6500
+set ebeam2 6500

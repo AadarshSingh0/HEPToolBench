@@ -1,0 +1,8 @@
+```plaintext
+define p = g u c d s u~ c~ d~ s~ b b~
+generate p p > t t~
+output /tmp/TTbar_events
+launch
+set beam1 6500
+set beam2 6500
+```

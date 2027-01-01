@@ -1,0 +1,11 @@
+```text
+import model sm
+
+define p = g u c d s~ u~ c~ d~
+define t = t t~
+
+generate p p > t t~, 1::f91:0, 2::f92:0
+
+output /tmp/ttbar_proc_card
+launch
+```

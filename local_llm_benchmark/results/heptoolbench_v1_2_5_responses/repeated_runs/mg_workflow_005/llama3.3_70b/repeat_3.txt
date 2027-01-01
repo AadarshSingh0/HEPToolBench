@@ -1,0 +1,5 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch --mg5_run_mode=2 --pythia8_shower=on --delphes_card=default --madspin=off -e 6500 -E 6500 --seed=42 --nevents=10000

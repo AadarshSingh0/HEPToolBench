@@ -1,0 +1,9 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+define l+ = e+ nu_e
+define l- = e- nu_e~
+generate p p > l+ l- $ QED=99
+output DY_ee
+launch
+set beam1 6500
+set beam2 6500

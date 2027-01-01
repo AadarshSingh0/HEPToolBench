@@ -1,0 +1,12 @@
+```plaintext
+import model sm
+define p = g u c d s u~ c~ d~
+define j = g u c d s u~ c~ d~
+
+generate p p > t t~,q q~
+output toppair
+
+@ Generate top-pair production at 13 TeV (6500 GeV per beam)
+set energy 6500
+run card
+```

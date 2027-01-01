@@ -1,0 +1,14 @@
+import model SM
+set default_couplings alpha_s 0.118
+set default_couplings alpha_e 0.0072973525664
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch TTbar_P8_Delphes
+set nevents 10000
+set seed 42
+set beam_energy 6500.0
+set beam_energy2 6500.0
+set pythia8_showering on
+set delphes_card DelphesCARD_default.dat
+set madspin off

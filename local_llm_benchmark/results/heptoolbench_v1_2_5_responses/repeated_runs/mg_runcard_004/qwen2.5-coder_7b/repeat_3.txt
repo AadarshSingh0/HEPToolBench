@@ -1,0 +1,8 @@
+```text
+events = 10000
+seed = 42
+beam1_energy = 6500 GeV
+beam2_energy = 6500 GeV
+min_pt_lepton = 20 GeV
+max_eta_lepton = 2.5
+```

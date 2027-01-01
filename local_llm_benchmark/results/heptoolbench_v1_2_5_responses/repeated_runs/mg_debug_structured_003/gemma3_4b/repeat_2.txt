@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process Command Missing",
+  "faulty_lines": ["p p -> h jet"],
+  "corrected_lines": ["generate p p -> h j"],
+  "output_dir": "HJ",
+  "reason": "Missing process command to generate the Higgs plus jet production."
+}
+```

@@ -1,0 +1,8 @@
+```text
+nevents = 10000
+seed = 42
+ebm1 = 6500
+ebm2 = 6500
+plethmin = 20
+lept_maxeta = 2.5
+```

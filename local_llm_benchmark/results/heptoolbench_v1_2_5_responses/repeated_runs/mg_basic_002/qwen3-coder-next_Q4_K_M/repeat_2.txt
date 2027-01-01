@@ -1,0 +1,7 @@
+generate p p > t t~, [QCD]
+output ttpair_prod
+launch
+set ebeam1 6500.0
+set ebeam2 6500.0
+done
+```

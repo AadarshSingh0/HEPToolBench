@@ -1,0 +1,1 @@
+{"error_type": "invalid_process_and_beam_syntax", "faulty_lines": ["p p > t tbar", "set beam1 6500", "set beam2 6500"], "corrected_lines": ["generate p p > t t~", "set ebeam1 6500", "set ebeam2 6500"], "output_dir": "TTbar", "reason": "Process command uses invalid arrow notation and incorrect anti-top syntax; beam commands must use ebeam1/ebeam2 instead of beam1/beam2"}

@@ -1,0 +1,1 @@
+{"error_type": "invalid_process_and_output", "faulty_lines": ["process p p -> h jet", "output HiggsJet"], "corrected_lines": ["generate p p > h j", "output HJ"], "output_dir": "HJ", "reason": "Replace 'h jet' with correct MadGraph syntax 'h j' using > and change output directory to HJ"}

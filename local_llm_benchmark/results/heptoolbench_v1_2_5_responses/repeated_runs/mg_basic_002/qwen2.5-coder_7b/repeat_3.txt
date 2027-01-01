@@ -1,0 +1,20 @@
+```plaintext
+# proc_card.dat
+
+# MadGraph process card for inclusive top-pair production at 13 TeV
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+process p p > t t~
+
+output top_pair_production_13TeV
+
+generate ! q Q g -> a A
+generate ! q Q g -> h H
+generate ! q Q g -> Z Z*
+analyze pythia8
+
+# End of proc_card.dat
+```

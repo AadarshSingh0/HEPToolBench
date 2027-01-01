@@ -1,0 +1,9 @@
+```text
+import model sm
+define p = g u d s c b u_bar d_bar s_bar c_bar b_bar
+p p > t tbar
+output TTbar
+launch
+set beam1 6500
+set beam2 6500
+```

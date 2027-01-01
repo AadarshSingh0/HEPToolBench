@@ -1,0 +1,10 @@
+```plaintext
+import model sm
+
+define p = g u c d s ub cb db sb u~ c~ d~ s~
+
+generate p p > t t~
+output top_pair
+save proc_card.dat
+exit
+```

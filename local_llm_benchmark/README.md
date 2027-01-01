@@ -1,9 +1,10 @@
 # HEPToolBench benchmark implementation
 
-This directory contains the HEPToolBench task suite of v1.2.4, the current
-release. v1.2.4 adds the answers of the 30 locally served deployments
-(`results/heptoolbench_v1_2_4_local_responses/`) and keeps the v1.2.2 scorers
-unchanged. v1.2.3 added run E (`results/heptoolbench_v1_2_2/iterative_E/`).
+This directory contains the HEPToolBench task suite of v1.2.5, the current
+release. v1.2.5 adds the answers of the hosted deployments, the stability runs
+and the B2 context rerun (`results/heptoolbench_v1_2_5_responses/`) and keeps
+the v1.2.2 scorers unchanged. v1.2.4 added the answers of the 30 locally served
+deployments (`results/heptoolbench_v1_2_4_local_responses/`). v1.2.3 added run E (`results/heptoolbench_v1_2_2/iterative_E/`).
 v1.2.2 ties every scored check to the
 prompt or input line that states it (rules A, B and C1 to C9 in
 `../CHANGELOG.md`) and rescores the archived v1.2.1 responses. v1.2.1 is the

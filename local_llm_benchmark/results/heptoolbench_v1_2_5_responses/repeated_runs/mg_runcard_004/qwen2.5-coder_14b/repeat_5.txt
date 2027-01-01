@@ -1,0 +1,8 @@
+```text
+10000  = nevts_job
+42     = iseed
+6500   = ebeam1
+6500   = ebeam2
+20     = ptmin_electron
+2.5    = etamax_electron
+```

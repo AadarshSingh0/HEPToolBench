@@ -1,0 +1,36 @@
+# MG5_aMC@NLO command line for inclusive top-pair production with Pythia8 and Delphes
+
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+set lpp1 0
+set lpp2 0
+
+p p > t t~
+output TTbar_P8_Delphes -f
+
+launch TTbar_P8_Delphes
+
+set nevents 10000
+set seed 42
+
+set nb_jets_production 0
+
+set run_card {
+    sqrts = 13000E0
+    ebeam1 = 6500E0 
+    ebeam2 = 6500E0
+}
+
+set pythia8_on_mode off
+set delphes_path /path/to/delphes # modify with actual path to Delphes
+
+card delphes_card ttd
+```
+
+```bash
+mg5_aMC TTbar_P8_Delphes
+cd MadGraph5_aMC@NLO
+./bin/mg5_aMC --run launch_TTbar_P8_Delphes.py
+```

@@ -1,0 +1,49 @@
+generate p p > t t~, QCD=0
+output TTbar_P8_Delphes
+launch -i
+set n_events 10000
+set seed 42
+set beam_energy1 6500.0
+set beam_energy2 6500.0
+set pythia8_shower on
+set delphes_card Card/delphes_card_CMS.tcl
+set madspin:mode off
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~ [QCD]
+output
+launch -i
+set n_events 10000
+set seed 42
+set beam_energy1 6500.0
+set beam_energy2 6500.0
+set pythia8_shower on
+set delphes_card Card/delphes_card_CMS.tcl
+set madspin:mode off
+define p = g u c d s u~ c~ d~ s~
+launch -i
+set n_events 10000
+set seed 42
+set beam_energy1 6500.0
+set beam_energy2 6500.0
+set pythia8_shower on
+set delphes_card Card/delphes_card_CMS.tcl
+set madspin:mode off
+define p = g u c d s u~ c~ d~ s~
+launch -i
+set n_events 10000
+set seed 42
+set beam_energy1 6500.0
+set beam_energy2 6500.0
+set pythia8_shower on
+set delphes_card Card/delphes_card_CMS.tcl
+set madspin:mode off
+generate p p > t t~
+output TTbar_P8_Delphes
+launch -i
+set n_events 10000
+set seed 42
+set beam_energy1 6500.0
+set beam_energy2 6500.0
+set pythia8_shower on
+set delphes_card Card/delphes_card_CMS.tcl
+set madspin:mode off

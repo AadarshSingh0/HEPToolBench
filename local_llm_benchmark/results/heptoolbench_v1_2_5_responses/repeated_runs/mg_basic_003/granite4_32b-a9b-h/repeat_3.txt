@@ -1,0 +1,15 @@
+# proc_card.dat
+
+# Process: p p > h j
+
+# Multiparticle definitions:
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# Collider parameters:
+sqrt_s = 13000.0 # Total center-of-mass energy in GeV for pp collisions
+ebeam1 = 6500.0 # Beam energy of first beam (proton) in GeV
+ebeam2 = 6500.0 # Beam energy of second beam (proton) in GeV
+
+# Process definition:
+p p > h j

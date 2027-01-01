@@ -1,0 +1,7 @@
+{
+  "error_type": "SyntaxError",
+  "faulty_lines": ["p p > t tbar", "launch"],
+  "corrected_lines": ["generate p p > t t~", "output TTbar"],
+  "output_dir": "TTbar",
+  "reason": "Fixed process command syntax and moved output directory line."
+}

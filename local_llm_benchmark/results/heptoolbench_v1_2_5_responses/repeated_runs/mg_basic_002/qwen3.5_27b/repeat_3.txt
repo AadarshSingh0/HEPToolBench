@@ -1,0 +1,6 @@
+generated_samples: inclusive_top_pair_13TeV_sm
+import-model sm
+define p = g u c d s b u~ c~ d~ s~ b~
+define t~ = antitop
+add process p p > t t~ @0
+launch

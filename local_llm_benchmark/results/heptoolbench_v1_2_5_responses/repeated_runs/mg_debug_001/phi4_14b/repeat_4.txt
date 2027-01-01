@@ -1,0 +1,19 @@
+```plaintext
+import model sm
+
+# Define the proton with quark content
+define p = g u c d s u~ c~ d~
+
+# Set the process for Drell-Yan production to electron-positron pairs
+generate p p > e+ e- QED=2
+
+# Specify the output file name
+output DY_ee
+
+# Launch the job
+launch
+
+# Set beam energies to achieve a center-of-mass energy of 13 TeV
+set beam1 6500
+set beam2 6500
+```

@@ -1,0 +1,14 @@
+```
+define p = g u c d s u~ c~ d~ s~
+set output_dir TTbar_P8_Delphes
+generate p p > t t~
+set beam1 6500
+set beam2 6500
+set nevents 10000
+set iseed 42
+set showering 1
+set pythia8 1
+set delphes 1
+set madspin 0
+launch
+```

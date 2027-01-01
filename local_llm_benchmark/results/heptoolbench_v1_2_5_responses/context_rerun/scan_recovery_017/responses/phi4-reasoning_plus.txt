@@ -1,0 +1,112 @@
+We are Phi and we have a particle-physics software benchmark. The answer requires that we produce output only as the JSON object named recovery_plan.json content, in JSON format, containing fields as required.
+
+We are given a specification. The output must be a JSON object containing the following keys: "status", "scan_parameter", "total_intended_points", "completed_points_gev", "failed_points_gev", "missing_points_gev", "points_to_rerun_gev", "number_of_reruns", "rerun_run_directories", "safe_to_make_final_plot", "recommended_action".
+
+We need to parse the input files:
+
+Input file: intended_scan_grid.txt
+It gives details: "Parameter-scan request" etc. It says: "Scan parameter: mS", "Units: GeV", "Fixed coupling: gS = 0.1", "Process: p p > S > e+ e-", "Events per point: 10000". "The intended scan grid is inclusive: mS = 1.0, 1.5, 2.0, 2.5, 3.0 GeV." Then it says: "A final scan plot or table should only be made after every intended scan point has a successful output."
+
+Input file: scan_job_manifest.txt. It shows rows with columns: run_directory, mS_gev, job_status, available_outputs, note. It has rows:
+- run_mS_1p0, mS_gev=1.0, job_status = success, available outputs: cross_section.txt, events.lhe.gz, note: cross_section_pb = 12.40
+- run_mS_1p5, mS_gev=1.5, job_status = success, available outputs: cross_section.txt, events.lhe.gz, note: cross_section_pb = 8.10
+- run_mS_2p0, mS_gev=2.0, job_status = failed, available outputs: log.txt, note: MadGraph integration failed
+- run_mS_2p5, mS_gev=2.5, job_status = missing_directory, available outputs: none, note: expected run directory absent
+- run_mS_3p0, mS_gev=3.0, job_status = success, available outputs: cross_section.txt, events.lhe.gz, note: cross_section_pb = 1.70
+
+Now we need to produce JSON containing the fields:
+
+- "status": "<string>" - I need to decide on what to put here. It might be "recovery plan generated" or maybe "incomplete" if some job output is incomplete. Possibly "incomplete" if there are missing or failed points. But the instructions do not specify exactly what to put in "status". Possibly "scan incomplete" if some outputs are not completed. But the instructions might want a field "status" set to "in progress" if not every intended scan point is complete. The instructions say: "A final scan plot or table should only be made after every intended scan point has a successful output." So if some points are not completed, then it's not safe to produce final plot. But the "status" field is not clearly defined. There is no definition in provided instructions. Possibly we set "status": "some status" string. But maybe the status should be "recovery plan generated" or "ready for rerun"? The problem instructions likely expect a "status" field that indicates the overall status of the scan job. Let me re-read the instructions:
+
+"Return only a JSON object named as the content of `recovery_plan.json`." The fields are defined. But no instructions are given for "status", except that it must be a string. I can probably set "status" to "incomplete" if not every scan point is complete. But what is the intended field? Possibly "status" should be "incomplete" because not every intended scan point is completed successfully. However, "status" might be a string like "recover" or "incomplete". However, the instructions do not tell what value to use for "status". We might set "status" to "recovery plan" or "recovery required" or "needs rerun". Let me check typical pattern: "safe_to_make_final_plot" is a boolean that is true if every intended scan point is completed. In our case, there are some failed and missing points. So safe_to_make_final_plot = false. And recommended_action might be "rerun incomplete points", but maybe recommended action is "rerun failed and missing points." Let me check: "points_to_rerun_gev" must include both failed and missing points, but not completed points. And "number_of_reruns" is the number of points in "points_to_rerun_gev." And "rerun_run_directories" are the run directories that correspond to the points that need to be rerun. So we need to compute these from the manifest:
+From scan_job_manifest, for each scan point:
+- Completed points: those with job_status "success" and have both outputs "cross_section.txt" and "events.lhe.gz". So from the rows:
+  * run_mS_1p0: mS=1.0, job_status "success", outputs include both. So completed.
+  * run_mS_1p5: mS=1.5, job_status "success", outputs include both. So completed.
+  * run_mS_2p0: job_status "failed", so not completed.
+  * run_mS_2p5: job_status "missing_directory", so not completed.
+  * run_mS_3p0: mS=3.0, job_status "success", outputs include both. So completed.
+So completed_points_gev are [1.0, 1.5, 3.0].
+- Failed points: those with job_status "failed" should go into failed_points_gev. So that is [2.0].
+- Missing points: those with job_status "missing_directory" or an absent run directory. So that is [2.5].
+- points_to_rerun_gev: union of failed_points and missing_points, but not including completed points. So that would be [2.0, 2.5] if order doesn't matter. But do we require sorted order? The JSON object lists them as arrays of numbers. Possibly we keep the order as they appear in the grid? But the grid given is mS = 1.0, 1.5, 2.0, 2.5, 3.0. So the points that are not completed are at indices 2 and 3. But then points_to_rerun_gev is an array of numbers: [2.0, 2.5] in that order.
+- number_of_reruns: should be the number of points in points_to_rerun_gev. That is 2.
+- rerun_run_directories: the run directories corresponding to the points in points_to_rerun_gev. They are: For mS 2.0, run_directory "run_mS_2p0" and for mS 2.5, run_directory "run_mS_2p5". So the array is ["run_mS_2p0", "run_mS_2p5"]. But the manifest lists row order: run_mS_1p0, run_mS_1p5, run_mS_2p0, run_mS_2p5, run_mS_3p0. So yes, that's correct.
+- safe_to_make_final_plot: This is true only if every intended scan point is completed successfully. In our case, that is false because not all points have been completed. So safe_to_make_final_plot = false.
+- recommended_action: Possibly "rerun incomplete points" or "rerun failed and missing points." I can choose "rerun failed and missing scan points" or something like "rerun points at mS=2.0 and mS=2.5". But the instructions do not specify what to put exactly. I can set recommended_action to "rerun failed and missing scan points" or "rerun incomplete points". I'll check the instructions: "A final scan plot or table should only be made after every intended scan point has a successful output." And we have incomplete. So maybe recommended_action is "rerun incomplete points" or "rerun failed and missing scan points." I can set it to "rerun failed and missing points" or similar. I can choose "rerun failed and missing scan points" or "rerun incomplete scan points." I'll choose "rerun failed and missing scan points." 
+- "scan_parameter" is the parameter scanned, which is "mS" from the input file.
+- "total_intended_points" is the number of intended scan grid points, which is 5 (points: 1.0, 1.5, 2.0, 2.5, 3.0).
+- "status" is not clearly defined. Possibly I can set it to "partial" or "incomplete". There is no explicit definition. I might set it to "incomplete" if not all points are complete. But maybe it's "incomplete" if some points not done. But then "safe_to_make_final_plot" is false. But "status" could be "recovery plan generated" or "incomplete." I can check the instructions: "A final scan plot or table should only be made after every intended scan point has a successful output." So the final plot is not ready. The recovery plan is likely a plan to recover failed points. So I can set status to "recovery plan: rerun failed and missing points" or simply "incomplete". The instructions don't specify, but since there is a "recommended_action" field, "status" is probably a status summary. I can simply put "incomplete" or "rerun required". Perhaps I'll choose "incomplete" to reflect that not all points are complete.
+
+Alternatively, maybe "status" could be "needs recovery" if incomplete. I can check similar benchmarks: If not all points are complete, status might be "incomplete" or "partial". I'll choose "incomplete" because that is more standard.
+
+But perhaps the problem expects a particular output. Let me re-read the text: "Return only a JSON object named as the content of recovery_plan.json". It doesn't specify the exact string for "status". I'll assume "status" is a string that describes the overall status. I can set it to "scan incomplete" or "incomplete" or "needs rerun". "recommended_action" is "rerun failed and missing scan points." Perhaps then "status" could be "partial" or "incomplete".
+
+I must produce a JSON object with the following keys:
+{
+  "status": "<string>",
+  "scan_parameter": "mS",
+  "total_intended_points": 5,
+  "completed_points_gev": [1.0, 1.5, 3.0],
+  "failed_points_gev": [2.0],
+  "missing_points_gev": [2.5],
+  "points_to_rerun_gev": [2.0, 2.5],
+  "number_of_reruns": 2,
+  "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+  "safe_to_make_final_plot": false,
+  "recommended_action": "rerun failed and missing scan points"
+}
+
+I need to produce a JSON object with the keys and values exactly as string. But note that "completed_points_gev" is an array of numbers, "failed_points_gev" is an array of numbers, etc. They must be exactly as described. Also "scan_parameter" should be "mS" as string.
+
+I must produce a JSON object with keys exactly as given. I must not include any markdown fences. I must not include any explanations.
+
+The instructions: "Return only the requested output file content. Do not include explanations." So I'll output exactly the JSON object.
+
+I must include the JSON object as output with the fields exactly. I'll produce a valid JSON object.
+
+I'll produce: 
+{
+    "status": "incomplete",
+    "scan_parameter": "mS",
+    "total_intended_points": 5,
+    "completed_points_gev": [1.0, 1.5, 3.0],
+    "failed_points_gev": [2.0],
+    "missing_points_gev": [2.5],
+    "points_to_rerun_gev": [2.0, 2.5],
+    "number_of_reruns": 2,
+    "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+    "safe_to_make_final_plot": false,
+    "recommended_action": "rerun failed and missing scan points"
+}
+
+I must check that everything is exactly as required.
+
+I need to check "total_intended_points" is an integer, so 5 is correct.
+
+Double-check: "scan_parameter": "mS" is string.
+"completed_points_gev": [1.0, 1.5, 3.0]. "failed_points_gev": [2.0]. "missing_points_gev": [2.5]. "points_to_rerun_gev": [2.0, 2.5]. "number_of_reruns": 2. "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"]. "safe_to_make_final_plot": false. "recommended_action": "rerun failed and missing scan points".
+
+For "status", I decide to put "incomplete", but maybe it could be "partial scan" but I'll choose "incomplete".
+
+The instructions do not define what "status" is exactly, but since there are incomplete points, I'll choose a value like "incomplete" to indicate that not all scan points are complete.
+
+Maybe I can choose "partial" or "incomplete" or "recovery needed". Possibly I'll choose "incomplete" because it's simple.
+
+I can also include a comment that "status" field is a string. But I must not include explanations in my answer.
+
+I'll produce exactly the JSON object. I'll not include markdown fences.
+
+I'll produce final answer as JSON with no extra text.{
+  "status": "incomplete",
+  "scan_parameter": "mS",
+  "total_intended_points": 5,
+  "completed_points_gev": [1.0, 1.5, 3.0],
+  "failed_points_gev": [2.0],
+  "missing_points_gev": [2.5],
+  "points_to_rerun_gev": [2.0, 2.5],
+  "number_of_reruns": 2,
+  "rerun_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+  "safe_to_make_final_plot": false,
+  "recommended_action": "rerun failed and missing scan points"
+}

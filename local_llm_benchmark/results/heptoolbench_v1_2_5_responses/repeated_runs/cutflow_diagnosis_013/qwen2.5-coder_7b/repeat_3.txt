@@ -1,0 +1,13 @@
+```json
+{
+  "status": "Complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Missing ET > 30 GeV",
+  "dominant_signal_loss_step_efficiency": 0.0962,
+  "dominant_signal_loss_fraction": 0.520 / 650,
+  "s_over_sqrt_b": 1.82,
+  "statistically_usable": false,
+  "recommended_action": "Review cuts above Missing ET > 30 GeV"
+}
+```

@@ -1,0 +1,7 @@
+generate p p > e+ e-
+add process p p > mu+ mu-
+output DrellYan_ee_mumu
+launch
+import model sm
+define p = g u c d s u~ c~ d~ s~
+set lheap 56028139

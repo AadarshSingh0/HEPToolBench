@@ -1,0 +1,14 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch TTbar_P8_Delphes
+shower=Pythia8
+detector=Delphes
+madspin=0
+beams p = 6500
+beams p = 6500
+run_card max_events = 10000
+run_card iseed = 42
+print_card
+quit

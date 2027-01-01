@@ -1,0 +1,4 @@
+p p > e+ e-
+set energy 6500
+set fixed_couplings {MW 80.385, MZ 91.1876, alpha_s 0.118, alpha 0.00729735}
+launch

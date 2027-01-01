@@ -1,0 +1,10 @@
+```text
+import model sm
+define p = g u c d s b u~ c~ d~ s~ b~
+p p > e+ e- [all]
+output DY_ee
+launch
+set LHC_run = True
+set lhchiggs = 1
+set ewk_boson_pTmin = 10.
+```

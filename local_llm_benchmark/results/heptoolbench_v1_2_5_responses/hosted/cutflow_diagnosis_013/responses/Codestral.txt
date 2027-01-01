@@ -1,0 +1,13 @@
+```json
+{
+  "status": "success",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "At least two b-tagged jets",
+  "dominant_signal_loss_step_efficiency": 0.206,
+  "dominant_signal_loss_fraction": 0.794,
+  "s_over_sqrt_b": 0.67,
+  "statistically_usable": false,
+  "recommended_action": "Increase signal acceptance in the At least two b-tagged jets cut."
+}
+```

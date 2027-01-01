@@ -1,0 +1,24 @@
+```bash
+import model sm
+
+# Define the particle content for protons
+define p = g u c d s u~ c~ d~ s~
+
+# Set up the process for inclusive top-pair production
+generate p p > t t~ [QCD]
+
+# Output and simulation settings
+output Directory:TTbar_P8_Delphes
+
+# Set the number of events, random seed, and beam energies
+launch MadGraph5_aMC@NLO \
+  --event-number=10000 \
+  --random-seed=42 \
+  --beam-energy1=6500GeV \
+  --beam-energy2=6500GeV \
+  --output-directory=TTbar_P8_Delphes
+
+# Perform the simulation steps
+launch Pythia8
+launch Delphes
+```

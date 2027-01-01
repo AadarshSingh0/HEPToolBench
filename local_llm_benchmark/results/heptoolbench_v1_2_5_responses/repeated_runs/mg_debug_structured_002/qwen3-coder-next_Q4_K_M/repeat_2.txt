@@ -1,0 +1,1 @@
+{"error_type": "syntax_and_process_definition", "faulty_lines": ["p p > t tbar", "set beam1 6500", "set beam2 6500"], "corrected_lines": ["generate p p > t t~", "set ebeam1 6500", "set ebeam2 6500"], "output_dir": "TTbar", "reason": "Fixed process syntax to use correct anti-top notation (t~) and beam energy commands to use ebeam1/ebeam2 instead of beam1/beam2"}

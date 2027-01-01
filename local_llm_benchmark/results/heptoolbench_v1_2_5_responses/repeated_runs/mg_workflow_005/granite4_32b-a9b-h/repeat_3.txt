@@ -1,0 +1,33 @@
+generate p p > t t~
+
+output TTbar_P8_Delphes
+
+add process
+
+set nevents 10000
+
+set seed 42
+
+set sbmht 13000
+
+set beam_type proton
+
+set E_beam1 6500.
+
+set E_beam2 6500.
+
+set runs 1
+
+set auto_madspin False
+
+set automatic_decay_masses False
+
+set run_card "card/run_card.dat"
+
+set madgraph_card "card/mg5_card.dat"
+
+set param_card "param_card.dat"
+
+set showers pythia8
+
+set detector delphes

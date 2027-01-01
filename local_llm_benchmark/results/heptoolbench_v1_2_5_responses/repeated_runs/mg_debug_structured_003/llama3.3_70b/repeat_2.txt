@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid process and beam commands",
+  "faulty_lines": ["process p p -> h jet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "set ebeam1 6500", "set ebeam2 6500", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "The process command should use the MadGraph multiparticle label and valid beam-energy settings."
+}

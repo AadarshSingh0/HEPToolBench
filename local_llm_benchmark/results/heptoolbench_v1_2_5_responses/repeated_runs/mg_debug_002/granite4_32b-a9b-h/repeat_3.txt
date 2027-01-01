@@ -1,0 +1,8 @@
+```text
+import model sm
+define p = g u c d s b u~ c~ d~ s~ b~
+process pp > t t~
+output TTbar
+launch
+set sqrt_s 13000.
+```

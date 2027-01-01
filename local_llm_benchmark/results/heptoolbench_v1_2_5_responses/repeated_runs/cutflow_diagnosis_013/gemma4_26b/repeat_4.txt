@@ -1,0 +1,6 @@
+```json
+{
+  "status": "Complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_

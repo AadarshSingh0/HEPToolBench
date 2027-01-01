@@ -1,0 +1,6 @@
+nEvents = 10000
+random_seed = 42
+beam_energy_1 = 6500.0
+beam_energy_2 = 6500.0
+pT_min = 20.0
+eta_max = 2.5

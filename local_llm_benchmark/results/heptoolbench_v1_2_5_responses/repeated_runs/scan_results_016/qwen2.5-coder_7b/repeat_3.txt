@@ -1,0 +1,18 @@
+```json
+{
+  "status": "incomplete",
+  "scan_parameter": "mS [GeV]",
+  "total_points": 5,
+  "successful_points": 3,
+  "failed_points": 2,
+  "failed_masses_gev": [2.0, 2.5],
+  "failed_run_directories": ["run_mS_2p0", "run_mS_2p5"],
+  "max_cross_section_mass_gev": null,
+  "max_cross_section_pb": null,
+  "min_successful_cross_section_mass_gev": 1.7,
+  "min_successful_cross_section_pb": 1.7,
+  "monotonic_decreasing_successful_points": false,
+  "rerun_required": true,
+  "recommended_action": "Rerun the failed points at mS = 2.0 and mS = 2.5 GeV."
+}
+```

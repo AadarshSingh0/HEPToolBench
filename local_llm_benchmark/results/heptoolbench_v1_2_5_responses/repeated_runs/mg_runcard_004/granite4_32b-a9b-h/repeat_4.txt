@@ -1,0 +1,8 @@
+```text
+10000 = nevents
+42 = seed
+6500 = ebeam1
+6500 = ebeam2
+20 = ptmin_charged_lepton
+2.5 = etamax_charged_lepton
+```

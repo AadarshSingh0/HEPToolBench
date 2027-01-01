@@ -1,0 +1,11 @@
+```text
+#!/bin/bash
+import_model StandardModel 6500 6500 42
+define p = g u c d s u~ c~ d~ s~
+add_pdf p
+extend 13000
+ அளவுக்கு 10000
+set Pythia8 True
+set Delphes True
+output TTbar_P8_Delphes/inclusive_ttbar_13TeV_10000
+```

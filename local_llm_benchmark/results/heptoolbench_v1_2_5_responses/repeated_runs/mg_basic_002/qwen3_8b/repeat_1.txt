@@ -1,0 +1,5 @@
+p p > t t~ inclusive
+beamenergies 6500 6500
+PDFSet CTEQ66.LHgrid
+renscale 1.0
+factore 1.0

@@ -1,0 +1,7 @@
+hepmc=SM
+launch=TRUE
+set ebeam1 6500
+set ebeam2 6500
+define p = g u c d s b u~ c~ d~ s~ b~ 
+generate p p > t t~
+output TopPair_Inclusive

@@ -1,0 +1,11 @@
+generate p p > t t~
+output TTbar_P8_Delphes
+set nevents 10000
+set seed 42
+set beam1_energy 6500
+set beam2_energy 6500
+define p = g u c d s u~ c~ d~ s~
+set p8_shower on
+set delphes on
+set madspin off
+launch

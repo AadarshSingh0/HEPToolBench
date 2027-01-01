@@ -1,0 +1,9 @@
+process 1 = p p > t t~
+
+run card :
+   6500 6500
+
+MadGraph options:
+   sm
+
+model: Standard_Model

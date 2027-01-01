@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "process_command",
+  "faulty_lines": [
+    "p p > e+ e-"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "Added 'generate' to the process command line for valid syntax."
+}
+```

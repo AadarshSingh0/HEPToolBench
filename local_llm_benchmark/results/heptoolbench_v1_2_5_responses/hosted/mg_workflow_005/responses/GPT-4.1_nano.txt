@@ -1,0 +1,16 @@
+import model sm
+generate p p > t t~
+output TTbar_P8_Delphes
+launch
+set nevents 10000
+set seed 42
+set ebeam1 6500
+set ebeam2 6500
+set pdlabel proton
+define p = g u c d s u~ c~ d~ s~
+set parton_shower pythia8
+set detector delphes
+set run_card = run_card.dat
+set madspin = False
+set shower = pythia8
+set delphes = True

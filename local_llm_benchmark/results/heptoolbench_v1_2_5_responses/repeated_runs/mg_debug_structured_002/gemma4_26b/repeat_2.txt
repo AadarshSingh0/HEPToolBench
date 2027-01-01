@@ -1,0 +1,15 @@
+{
+  "error_type": "invalid process syntax and incorrect beam energy parameter names",
+  "faulty_lines": [
+    "p p > t tbar",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Corrected the anti-top notation to t~, added the generate command, and fixed the beam energy parameter names to ebeam1/ebeam2."
+}

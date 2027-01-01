@@ -1,0 +1,19 @@
+```plaintext
+import model sm
+
+# Define the particle content of the model
+define p = g u c d s u~ c~ d~ s~
+
+# Specify the process to be simulated: proton-proton collision producing a top quark and an anti-top quark pair
+generate p p > t t~ 
+
+# Set the output configuration for storing results
+output madgraph_files
+
+# Launch the MadGraph simulation with specified settings
+launch
+
+# Set the energy of each beam in the collider setup
+set beam1 6500
+set beam2 6500
+```

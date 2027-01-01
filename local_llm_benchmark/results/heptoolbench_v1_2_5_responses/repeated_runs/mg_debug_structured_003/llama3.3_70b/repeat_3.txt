@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid process and output commands",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "set ebeam1 6500.0", "set ebeam2 6500.0", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Replaced 'jet' with MadGraph's standard multiparticle label 'j', corrected the output directory and used proper beam energy settings."
+}

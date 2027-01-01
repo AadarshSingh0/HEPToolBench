@@ -1,0 +1,19 @@
+```text
+# proc_card.dat
+
+import model sm
+
+define p = g q u c d s t b
+define j = g q
+define l+ = e+ mu+
+define l- = e- mu-
+define vl = ve vm vu
+define a = va vw vz
+define h = gh h gt gw
+
+generate p p > t t~
+
+output top_pair
+
+init 6500 6500 13000
+```

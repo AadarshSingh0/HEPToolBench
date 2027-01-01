@@ -1,0 +1,24 @@
+import model sm
+set darkmatter_pertspectrum 0
+set npdf 1
+set nevents 10000
+set seed 42
+set beam_energy 6500
+set ebeam1 6500
+set ebeam2 6500
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~ [QCD]
+output TTbar_P8_Delphes
+launch TTbar_P8_Delphes
+set run_card nevents 10000
+set run_card iseed 42
+set run_card ebeam1 6500
+set run_card ebeam2 6500
+set pythia_shower itune 1
+set pythia_shower pshade 1
+set pythia_shower pdfset 325300
+set delphes_card Cards/delphes_card_standard.dat
+set madspin:decay t > w+ b
+set madspin:decay t~ > w- b~
+set madspin:maximum_width 0.1
+launch --last

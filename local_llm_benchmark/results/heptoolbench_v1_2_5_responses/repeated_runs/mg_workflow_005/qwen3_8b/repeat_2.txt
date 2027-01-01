@@ -1,0 +1,10 @@
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+beam 1 6500
+beam 2 6500
+output TTbar_P8_Delphes
+events 10000
+seed 42
+set showering on
+set delphes on
+set madspin off

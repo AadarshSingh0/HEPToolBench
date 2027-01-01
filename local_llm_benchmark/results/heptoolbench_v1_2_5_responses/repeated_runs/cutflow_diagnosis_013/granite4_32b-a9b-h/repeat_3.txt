@@ -1,0 +1,11 @@
+```json
+{
+  "status": "statistically_unusable",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.020833333333333332,
+  "dominant_signal_loss_fraction": 0.9791666666666666,
+  "s_over_sqrt_b": 4.47
+}
+```

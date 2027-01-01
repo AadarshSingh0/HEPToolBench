@@ -1,0 +1,15 @@
+```json
+{
+  "error_type": "process_command_invalid",
+  "faulty_lines": [
+    "p p > e+ e-"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500 GeV",
+    "set ebeam2 6500 GeV"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The original process command was invalid; corrected with 'generate' and beam energies set in proper format."
+}
+```

@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Process Command Missing",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate DY_ee QCDProcess DrellYan p p -> e+ e- 13000"],
+  "output_dir": "DY_ee",
+  "reason": "The process command was missing."
+}
+```

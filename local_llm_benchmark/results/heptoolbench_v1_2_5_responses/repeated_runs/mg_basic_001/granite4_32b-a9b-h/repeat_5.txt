@@ -1,0 +1,13 @@
+OUTPUT FILE: proc_card.dat
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ ve ~e- v~e @0
+add process p p > mu+ vm ~mu- v~m @1
+
+output DY_ee
+launch
+
+beam 1 6500.0 6500.0 protons
+```

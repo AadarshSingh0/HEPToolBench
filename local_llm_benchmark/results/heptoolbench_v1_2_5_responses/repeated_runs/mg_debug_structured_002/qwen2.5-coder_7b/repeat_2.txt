@@ -1,0 +1,11 @@
+{
+  "error_type": "Invalid command syntax",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "p p > t~ t"
+  ],
+  "output_dir": "TTbar",
+  "reason": "\">\" should be \">\" in MadGraph and tbar is spelled as t~."
+}

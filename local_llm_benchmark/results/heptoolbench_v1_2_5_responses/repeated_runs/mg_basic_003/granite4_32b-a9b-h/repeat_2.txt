@@ -1,0 +1,84 @@
+# Process Card for Higgs Plus Jet Production
+
+# Process definition
+a = p p > h j[a]
+
+# Tags to identify events and processes of interest
+m a = 26[23] # Higgs boson (mass eigenstate)
+s a = -24     # anti-particle
+
+# Final states particles
+f a = j
+
+# Predefined scales: factorization, renormalization and resummation 
+# All these switches must be commented in order to use the default scales.  
+QCD=0 &  ! Factorisation scale (default)
+QED=0 &  ! Renormalisation scale (default) 
+QSUM=0 & ! Resummation scale 
+
+# Lepton decays: on/off and number of allowed decay channels
+ld_on = .true. # leptonic decays
+nd_max = 4     # maximum number of leptonic decays
+
+# Massless particles list:
+massive = -24, 25, 35, 36, 37, 41, 42, 43, 44, 45, 46, 47, 48, 50 & 
+          -11, -13, -15, -17, -12, -14, -16, -18
+
+# Massless particles that should not be counted in the jet algorithm
+jmassless = 21 
+
+# Number of effective flavors
+nf = 5
+
+# Couplings and widths: set to 'auto' for automatic choice.
+ckm_mode = auto   ! ckm matrix mode 
+alphas_order = -1 ! order of alphas (default)  
+alp2_order = -1   ! order of alpha_s (default)
+wzww_mode = 0     ! WW couplings (0=standard, 1=symmetric)
+
+# QCD shower options
+qcd_showers_on = .true. # on/off the qcd showers 
+pythia_qcd_shower_model = 7 # pythia model for parton showers 
+
+# Parameters of beams and process.
+e_beam1 = 6500 & ! Beam energy for beam 1 (in GeV)  
+e_beam2 = 6500 & ! Beam energy for beam 2 (in GeV)
+bmass1=0.938 &   ! Mass of beam particle 1 
+bcharge1=+1 &    ! Charge of beam particle 1
+bmwidth1=0 &     ! Width of beam particle 1  
+bratio1=0 &
+pid1 =2212 &         ! Particle ID for beam 1
+
+bmass2=0.938 &   ! Mass of beam particle 2 
+bcharge2=+1 &    ! Charge of beam particle 2
+bmwidth2=0 &     ! Width of beam particle 2  
+bratio2=0 &
+pid2 =2212 &         ! Particle ID for beam 2
+
+# PDF information: set to 'auto' for automatic choice.
+lhapdf_file1 = auto # LHAPDF file (or number) for beam 1
+lhapdf_file2 = auto # LHAPDF file (or number) for beam 2 
+pdf_set1 = -1       # PDG code for PDFs of beam 1  
+pdf_set2 = -1       # PDG code for PDFs of beam 2  
+
+# Renormalisation/factorisation scales
+muf_scale = auto    ! fixed factorisation scale (in GeV)
+mur_scale = auto    ! fixed renormalisation scale (in GeV) 
+rescale_mode = off & ! mode to rescale the process  
+                    !   if on, muf_scale and mur_scale must be set
+
+# Cuts
+dr_jet = 0.7        # minimum distance between two jets in eta-phi space  
+
+cut_on = .true.     ! activate cuts 
+ptjet_min=30 &      ! Minimum transverse momentum of the jet (GeV)  
+etaj_max=5   &      ! Maximum rapidity of all final-state particles
+nb_jets_max=1       ! The number of jets 
+
+# Phase-space integration control parameters:
+integration_error = 0.01 # target relative error in cross section 
+nsub_events = -10000    # if < 0 use default value from madgraph  
+                       #   for the adaptive phase space integrator  
+
+# Output options
+output_dir=HJ & ! Directory name to store output files

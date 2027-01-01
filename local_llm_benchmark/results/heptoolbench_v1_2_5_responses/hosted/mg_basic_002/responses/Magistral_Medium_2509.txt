@@ -1,0 +1,3 @@
+launch p p > t t~
+set EBEAM1 6500
+set EBEAM2 6500

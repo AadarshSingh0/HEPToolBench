@@ -1,0 +1,24 @@
+```plaintext
+import model sm
+import parametercard pythia8_card.dat
+
+generate p p > t t~
+
+outputdir output/TTbar_P8_Delphes
+set nevents 10000
+set random 42
+addprocess p p > t t~
+addprocess p p > ~t t~
+setbeamenergy1 6500.
+setbeamenergy2 6500.
+
+# Pythia8 settings
+launch
+pythiaparams pythia8_card.dat
+
+# Delphes settings
+import card delphes_card.dat
+output LesHouchesEvents
+launch
+writeLesHouchesEvents file:TTbar_P8_Delphes.lhe.gz
+```

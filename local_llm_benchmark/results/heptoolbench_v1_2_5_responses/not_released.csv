@@ -1,0 +1,4 @@
+set,task,model,repeat,reason
+H,benchmark_recommendation_018,Sarvam-105B,1,answer was never saved (no file in the archive); nothing substituted
+H,mg_basic_002,Sarvam-105B,1,answer was never saved (no file in the archive); nothing substituted
+H,mg_runcard_004,Sarvam-105B,1,answer was never saved (no file in the archive); nothing substituted

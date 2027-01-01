@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "missing process command",
+  "faulty_lines": [
+    "p p > e+ e-"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "Replaced the process line with 'generate' to properly define the Drell-Yan production."
+}
+```

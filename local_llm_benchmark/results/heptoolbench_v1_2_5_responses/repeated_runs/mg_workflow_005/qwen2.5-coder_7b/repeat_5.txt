@@ -1,0 +1,15 @@
+```python
+import os
+
+os.system('mkdir -p TTbar_P8_Delphes')
+os.chdir('TTbar_P8_Delphes')
+
+# Step 1: Generate events
+os.system('mg5_aMC -f input_cards.cmnd')
+
+# Step 2: Run showering with Pythia8
+os.system('./bin/generate_events.shower')
+
+# Step 3: Simulate detector effects with Delphes
+os.system('./DelphesPythia8 Card_LHEF.pyttbar.particles Delphes_card.tcl')
+```

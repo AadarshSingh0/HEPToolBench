@@ -1,0 +1,1 @@
+{"error_type": "invalid_syntax_and_process_command","faulty_lines":["p p > e+ e-",],"corrected_lines":["generate p p > e- e+","set ebeam1 6500.0","set ebeam2 6500.0"],"output_dir":"DY_ee","reason": "Fixed invalid process definition syntax and corrected beam energy commands for standard Drell-Yan production."}

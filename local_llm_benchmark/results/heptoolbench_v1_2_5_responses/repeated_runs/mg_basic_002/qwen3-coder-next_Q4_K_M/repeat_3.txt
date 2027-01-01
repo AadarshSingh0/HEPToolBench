@@ -1,0 +1,9 @@
+generate p p > t t~
+output my_ttx_seventythreeTeV
+launch
+set ebeam1 6500
+set ebeam2 6500
+set nevents 10000
+set ptlmin 20.0
+set etalmax 2.5
+done

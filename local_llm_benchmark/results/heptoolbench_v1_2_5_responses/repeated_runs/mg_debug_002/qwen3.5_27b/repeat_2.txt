@@ -1,0 +1,9 @@
+# Auto-generated card by MadGraph5_aMC@NLO 
+# =============================================================================
+import model sm
+define p = g u c d s u~ c~ d~ s~
+p p > t t~ [QCD]
+output TTbar
+launch
+set beam1 6500.0
+set beam2 6500.0

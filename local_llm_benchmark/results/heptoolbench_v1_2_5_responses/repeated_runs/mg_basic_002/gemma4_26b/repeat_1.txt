@@ -1,0 +1,3 @@
+generate p p > t t~
+e beam 1 = 6500
+e beam 2 = 6500

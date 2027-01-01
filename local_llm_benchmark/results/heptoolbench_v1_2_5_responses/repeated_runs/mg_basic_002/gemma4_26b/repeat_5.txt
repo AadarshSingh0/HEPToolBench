@@ -1,0 +1,5 @@
+new
+import model sm
+define p = u, d, s, c, b
+generate p p > t t~
+output top_pair_production

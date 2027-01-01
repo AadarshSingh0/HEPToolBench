@@ -1,0 +1,10 @@
+# proc_card.dat for Higgs plus jet production
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+generate p p > h j
+output HJ -f
+
+launch HJ

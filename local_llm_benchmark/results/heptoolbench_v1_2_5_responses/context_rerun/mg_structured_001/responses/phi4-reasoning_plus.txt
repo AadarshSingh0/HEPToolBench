@@ -1,0 +1,49 @@
+We are Phi. We have been given a task: "Drell-Yan Structured JSON Extraction", we must produce a JSON object. The JSON object must be output with required fields. Fields: model, initial_state, final_state, beam_energy_gev, output_dir, nevents. We fill them with the values provided in the task.
+
+Task says: "Standard Model Drell-Yan production" but the process is given: "p p > e+ e-" so initial state: p, p final state: e+, e-.
+
+Now what is the model? The statement "Standard Model Drell-Yan production" implies that the model is "Standard Model", or we can mention it as "SM" or "SM", or something else? The task says: "Return only one JSON object. Do not write a MadGraph card. Do not include explanations." and "Return only the requested output file content." The instructions specify: "Extract the physics intent for a MadGraph run as JSON." The desired process is Standard Model Drell-Yan production "p p > e+ e-" for proton-proton collisions at a total center-of-mass energy of 13 TeV. MadGraph uses beam energies, so 13 TeV proton-proton collisions correspond to 6500 GeV per beam. Use DY_ee as the output directory and 10000 generated events.
+
+Thus: model: "Standard Model", initial state: ["p", "p"], final state: ["e+", "e-"], beam_energy_gev: 6500, output_dir: "DY_ee", nevents: 10000.
+
+I want to produce a JSON object that exactly meets the schema: 
+
+{
+  "model": "<string>",
+  "initial_state": ["<particle>", "<particle>"],
+  "final_state": ["<particle>", "<particle>"],
+  "beam_energy_gev": "<number>",
+  "output_dir": "<string>",
+  "nevents": "<integer>"
+}
+
+Now we need to fill it with values: model: "Standard Model" perhaps or "SM"? The task says "Standard Model Drell-Yan production", so I'll set "model": "Standard Model". The initial state is "p", "p". The final state is "e+", "e-". The beam energy is 6500 GeV, so "beam_energy_gev": 6500. The output directory is "DY_ee". The number of events is 10000.
+
+The output is a JSON object with required keys. It should not include additional text, explanations, or Markdown formatting.
+
+Double-check: "p p > e+ e-" is the process. "p" is proton. "e+" is positron, "e-" is electron. I must produce JSON object with these values. The instructions say: "Return only one JSON object. Do not write a MadGraph card." So simply produce JSON output.
+
+I will produce:
+{
+  "model": "Standard Model",
+  "initial_state": ["p", "p"],
+  "final_state": ["e+", "e-"],
+  "beam_energy_gev": 6500,
+  "output_dir": "DY_ee",
+  "nevents": 10000
+}
+
+I must include exactly one JSON object.
+
+I'll produce final answer accordingly. I'll produce the answer in JSON with no markdown formatting.
+
+I'll produce answer accordingly in plain text as JSON.
+
+I'll produce answer.{
+  "model": "Standard Model",
+  "initial_state": ["p", "p"],
+  "final_state": ["e+", "e-"],
+  "beam_energy_gev": 6500,
+  "output_dir": "DY_ee",
+  "nevents": 10000
+}

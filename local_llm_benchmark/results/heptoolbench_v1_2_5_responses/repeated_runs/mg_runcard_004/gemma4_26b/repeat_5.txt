@@ -1,0 +1,6 @@
+nevent = 10000
+isseed = 42
+beamenergy1 = 6500.0
+beamenergy2 = 6500.0
+pt_cut = 20.0
+eta_cut = 2.5

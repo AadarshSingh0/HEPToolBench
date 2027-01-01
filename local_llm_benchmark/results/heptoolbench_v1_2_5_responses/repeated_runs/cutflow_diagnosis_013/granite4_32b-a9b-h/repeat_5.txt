@@ -1,0 +1,11 @@
+{
+  "status": "analysis completed",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.16666666666666666,
+  "dominant_signal_loss_fraction": 0.8333333333333334,
+  "s_over_sqrt_b": 3.67,
+  "statistically_usable": false,
+  "recommended_action": "Lower the transverse-mass cut to increase signal yield above 100 events"
+}

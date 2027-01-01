@@ -1,0 +1,6 @@
+number_of_events = 10000
+random_seed = 42
+beam_energy_1 = 6500
+beam_energy_2 = 6500
+min_charged_lepton_pt = 20
+max_charged_lepton_rapidity = 2.5

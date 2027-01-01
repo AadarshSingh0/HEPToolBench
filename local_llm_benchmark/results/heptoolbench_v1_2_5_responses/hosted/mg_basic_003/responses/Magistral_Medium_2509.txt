@@ -1,0 +1,25 @@
+# *******************************************************
+# *                    Proc Card                       *
+# *******************************************************
+# Tag name for the run (one word)
+tag_1 run_01
+
+# Number of events
+10000 = nevents ! Number of unweighted events requested
+
+# Output directory
+HJ = output_dir ! Output directory
+
+# Process definition
+p p > h j
+
+# Beam energies (in GeV)
+6500 = beam1_energy ! Beam 1 total energy in GeV
+6500 = beam2_energy ! Beam 2 total energy in GeV
+
+# Multiparticle definitions
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# Launch command
+launch

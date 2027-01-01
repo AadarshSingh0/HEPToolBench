@@ -1,0 +1,21 @@
+set auto_decay False
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+run TTbar_P8_Delphes
+
+card MadSpin_card.dat
+card madspin None
+card Pythia8_card.dat
+Pythia8_on_mode on  # Enable Pythia8 showering
+Pythia8_version pythia8200
+MadEvent_random_seed = 42
+Beams_e_cm 13000.
+Beams_frame cms
+
+events 10000
+
+# MadGraph5_aMC@NLO commands to run:
+# launch TTbar_P8_Delphes

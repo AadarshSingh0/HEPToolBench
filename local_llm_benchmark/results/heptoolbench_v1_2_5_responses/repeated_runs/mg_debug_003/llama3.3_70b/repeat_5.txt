@@ -1,0 +1,21 @@
+```text
+# Import the Standard Model
+import model sm
+
+# Define the proton and jet
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+# MadGraph process line for Higgs plus jet production
+generate p p > h j
+
+# Output directory
+output HJ
+
+# Set the beam energies
+set ebeam1 6500
+set ebeam2 6500
+
+# Launch the generation
+launch
+```

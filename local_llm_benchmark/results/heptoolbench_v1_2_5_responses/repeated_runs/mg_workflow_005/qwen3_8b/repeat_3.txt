@@ -1,0 +1,10 @@
+p p > t t~
+define p = g u c d s u~ c~ d~ s~
+beam1 6500 GeV
+beam2 6500 GeV
+output TTbar_P8_Delphes
+set nevents 10000
+set seed 42
+set process Pythia8
+set process Delphes
+set process no MadSpin

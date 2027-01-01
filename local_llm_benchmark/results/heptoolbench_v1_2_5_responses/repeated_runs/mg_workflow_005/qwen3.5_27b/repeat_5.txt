@@ -1,0 +1,22 @@
+output TTbar_P8_Delphes
+launch
+set ebeam1 6500.0
+set ebeam2 6500.0
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+add process (p p > b W+ j, p p > b~ W- j) @1e-3 # Simplified for standard inclusive definition if needed, but strict per prompt:
+# Reset to strict instruction command only below as add_process not explicitly requested in formula line, sticking to base generation.
+generate p p > t t~
+output TTbar_P8_Delphes
+launch
+set nevent 10000
+set seed 42
+set ebeam1 6500.0
+set ebeam2 6500.0
+set fixed_order False
+set lpp1 1
+set lpp2 1
+set shower Pythia8
+set detector Delphes
+set use_madspin False
+next

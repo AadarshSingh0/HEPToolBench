@@ -1,0 +1,7 @@
+{
+  "error_type": "Incorrect model or process command",
+  "faulty_lines": ["import model sm", "process p p -> h jet"],
+  "corrected_lines": ["import model sm", "generate p p > h j"],
+  "output_dir": "HJ",
+  "reason": "Replaced 'process' with 'generate' and corrected the particle label to use MadGraph syntax."
+}

@@ -1,0 +1,25 @@
+```bash
+import model sm
+
+# Define protons in terms of quarks and gluons
+define p = g u c d s u~ c~ d~ s~
+
+# Initialize process for top pair production
+generate p p > t t~ SM
+
+# Set the center-of-mass energy to 13 TeV using beam energies of 6500 GeV each
+set ew shower:p = on
+set sd=TTbar_P8_Delphes
+set nevents=10000
+set random=42
+outputdir output_dir `pwd`/TTbar_P8_Delphes
+
+# Configure the beams and physics settings
+import model sm_spin_cyclic
+set beam1:e 6500
+set beam2:e 6500
+include /cvmfs/madgraph.cern.ch/external/pythia8/xmldoc/delphes_card.xml
+
+# Run MadGraph, Pythia8, and Delphes in a single command
+launch
+```

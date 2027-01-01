@@ -1,0 +1,14 @@
+{
+  "error_type": "Syntax and Command Errors",
+  "faulty_lines": [
+    "p p > t tbar",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > tt~ t",
+    "set ebeam 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "\"Corrected process command and beam energy settings for inclusive top-pair production at 13 TeV.\"\n"
+}

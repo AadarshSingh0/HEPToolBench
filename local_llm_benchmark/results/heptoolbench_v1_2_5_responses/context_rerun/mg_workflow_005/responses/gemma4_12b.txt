@@ -1,0 +1,9 @@
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+set number_events = 10000
+set seed = 42
+set beam_energy_1 = 6500
+set beam_energy_2 = 6500
+set output_dir = TTbar_P8_Delphes
+launch pythia8
+launch delphes

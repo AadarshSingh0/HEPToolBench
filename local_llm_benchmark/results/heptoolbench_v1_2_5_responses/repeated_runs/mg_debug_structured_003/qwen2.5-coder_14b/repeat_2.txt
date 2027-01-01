@@ -1,0 +1,7 @@
+{
+  "error_type": "Process and beam energy settings",
+  "faulty_lines": ["process p p -> h jet", "set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > h j", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "HJ",
+  "reason": "Corrected process command and beam energy settings."
+}

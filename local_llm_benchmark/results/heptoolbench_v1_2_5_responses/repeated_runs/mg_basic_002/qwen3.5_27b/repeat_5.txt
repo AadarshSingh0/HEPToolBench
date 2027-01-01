@@ -1,0 +1,3 @@
+hepids = p p > t t~ ~b b~
+[QCD]
+launch set energy 13000

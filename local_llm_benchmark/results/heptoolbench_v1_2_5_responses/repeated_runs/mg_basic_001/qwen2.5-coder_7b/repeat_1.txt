@@ -1,0 +1,7 @@
+```plaintext
+p p > e+ e-
+output DY_ee
+set /generator/parameter/muR 0.5
+set /generator/parameter/muf 0.5
+launch
+```

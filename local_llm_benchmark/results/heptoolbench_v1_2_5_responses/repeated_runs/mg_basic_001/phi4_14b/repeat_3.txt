@@ -1,0 +1,12 @@
+```text
+import model sm
+define p = g u c d s u~ c~ d~ s~
+
+p p > e+ e-
+
+output DY_ee
+launch
+
+-beam:e p1 6500.0
+-beam:e p2 6500.0
+```

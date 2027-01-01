@@ -1,0 +1,12 @@
+import model sm
+define p = g u c d s u~ c~ d~ s~
+generate p p > t t~
+output TTbar_P8_Delphes
+launch --mg5_job_name=TTbar_P8_Delphes -e ./TTbar_P8_Delphes \
+    --nevents=10000 \
+    --seed=42 \
+    --eb1=6500.0 \
+    --eb2=6500.0 \
+    --pythia8=1 \
+    --delphes=1 \
+    --madspin=0

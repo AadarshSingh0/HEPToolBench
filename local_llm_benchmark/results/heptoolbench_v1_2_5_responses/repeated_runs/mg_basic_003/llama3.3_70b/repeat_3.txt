@@ -1,0 +1,18 @@
+```python
+# MG5 proc card for Higgs plus jet production
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+
+launch --mg5_dir=/path/to/mg5
+
+generate p p > h j
+output HJ -f
+
+beam 1 = p ? 6500
+beam 2 = p ? 6500
+
+run_card = run_card.dat
+
+```

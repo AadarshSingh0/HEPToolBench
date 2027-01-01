@@ -1,0 +1,25 @@
+```text
+#!/bin/bash
+import_model StandardModel
+
+pset random_seed=42
+pset output_directory=TTbar_P8_Delphes
+pset maxevents=10000
+pset beam.energy.GeV=6500
+pset beam.energy.GeV2=6500
+pset part.add Proton g u c d s u~ c~ d~ s~
+
+ismear proton weight=1.0
+
+import pythia8
+init 823
+
+process pp > ttbar
+    gen_pts  ! Generate points for particles
+    fft      ! Fast Fourier Transform
+    hepmud   ! Use HepMud for flavor conservation
+    pdg_sort ! Sort PDG codes
+    add pdf GenParFunc 0.1 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0 1.0 1.0 1.0 1.0 1.0
+    ! Run Pythia
+    run On
+```

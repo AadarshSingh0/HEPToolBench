@@ -1,0 +1,31 @@
+import model sm
+
+# Define particles
+define p = g u c d s u~ c~ d~ s~
+
+# Set beams and energy
+set beamlhp 1 6500e+00
+set beamrhp 2 6500e+00
+
+# Process definition
+generate p p > t t~ [QCD]
+
+# Output directory
+output TTbar_P8_Delphes
+
+# Number of events
+set maxevents 10000
+
+# Random seed
+set seed 42
+
+# Showering and detector simulation
+add process p p > t t~ QED=2 QCD>=0
+pythia8_on_mode_off FSR_OFF
+pythia8_on_mode_on ALPHA_S_MODE 1
+pythia8_hep5_decay Off
+madspin_standalone_mode off
+
+# Delphes configuration
+set delphes_path $MADGRAPH_BASE/SAMPLES/TOPHADRONIZATION/Delphes-3.4.1/
+add process p p > t t~ QED=2 QCD>=0 /delphes_card_*.py

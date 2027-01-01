@@ -1,0 +1,24 @@
+```plaintext
+import model sm
+
+# Set parameters for proton-proton collisions at 13 TeV
+beam1: p = g, u, d, c, s, t, b, ~g, ~u, ~d, ~c, ~s, ~t, ~b
+beam2: p = g, u, d, c, s, t, b, ~g, ~u, ~d, ~c, ~s, ~t, ~b
+
+# Specify the process for inclusive top-pair production
+27:m(172.5) # Set the mass of the top quark to 172.5 GeV (common choice)
+2:qcdorder = 2 # Set QCD order to NNLO (if supported by your version)
+
+29:set top_pt_min=0    # No minimum transverse momentum cut on tops
+30:set ttbar_mass_min=0 # No minimum invariant mass cut on the t\(\overline{t}\) system
+
+# Specify the process in SM at 13 TeV center-of-mass energy (6500 GeV per beam)
+initialize = p p > t t~ [QCD]
+
+# Other relevant settings
+define top_pt_min : real = 0.0
+define ttbar_mass_min : real = 0.0
+
+# Save the process configuration
+outbox: process_card.dat
+```

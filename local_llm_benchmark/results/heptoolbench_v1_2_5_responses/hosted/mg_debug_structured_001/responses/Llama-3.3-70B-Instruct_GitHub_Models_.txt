@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid beam commands",
+  "faulty_lines": ["set beam1 6500", "set beam2 6500"],
+  "corrected_lines": ["generate p p > e+ e-", "set ebeam1 6500", "set ebeam2 6500"],
+  "output_dir": "DY_ee",
+  "reason": "Replaced invalid beam commands with correct set ebeam1 and set ebeam2 commands and added a generate line for the Drell-Yan process."
+}

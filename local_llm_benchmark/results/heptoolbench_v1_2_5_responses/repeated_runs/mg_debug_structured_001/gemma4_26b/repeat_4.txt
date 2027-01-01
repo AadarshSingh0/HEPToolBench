@@ -1,0 +1,7 @@
+{
+"error_type": "invalid process and beam energy syntax",
+"faulty_lines": ["p p > e+ e-", "set beam1 6500", "set beam2 6500"],
+"corrected_lines": ["generate p p > e+ e-", "set ebeam1 6500", "set ebeam2 6500"],
+"output_dir": "DY_ee",
+"reason": "Corrected the process line to use generate and updated beam energy commands to valid ebeam1/ebeam2 syntax."
+}

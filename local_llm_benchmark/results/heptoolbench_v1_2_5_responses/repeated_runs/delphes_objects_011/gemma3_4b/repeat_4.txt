@@ -1,0 +1,20 @@
+```json
+{
+  "status": "invalid",
+  "selected_leptons": 1,
+  "electron_count": 1,
+  "muon_count": 0,
+  "jet_count": 4,
+  "b_tagged_jet_count": 1,
+  "missing_et_gev": 52.4,
+  "lepton_requirement_passed": true,
+  "jet_requirement_passed": true,
+  "b_tag_requirement_passed": true,
+  "met_requirement_passed": true,
+  "missing_or_failed_requirements": [
+    "missing_et_gev_greater_than_30_GeV"
+  ],
+  "failure_stage": "MET Requirement",
+  "recommended_action": "Missing ET greater than 30 GeV"
+}
+```

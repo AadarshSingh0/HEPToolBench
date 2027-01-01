@@ -1,0 +1,44 @@
+```plaintext
+import model sm
+
+generate p p > t t~ SM
+
+outputdir output/TTbar_P8_Delphes
+set nevents 10000
+set random seed=42
+
+launch --no_exec
+
+set BEAM1_ECM 6500
+set BEAM2_ECM 6500
+
+import model prodsimp
+
+generate p p > t~[Q=-2/3] t[Q=+2/3] SM
+
+outputdir output/TTbar_P8_Delphes
+
+launch --no_exec
+
+# Enable Pythia8 showering
+import model sm
+
+build_top = 1
+smodels run_card_delphes.dat
+
+run pythia8
+
+# Enable Delphes detector simulation
+import model delphes
+
+delphes_card_path $CMSSW_BASE/src/GeneratorInterface/DelphesInterface/data/delphes_card.tcl
+launch --no_exec
+
+eventloop
+
+quit
+```
+
+```plaintext
+define p = g u c d s u~ c~ d~ s~
+```

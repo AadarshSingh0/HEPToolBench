@@ -1,0 +1,6 @@
+generate p p > h j @1
+output HJ
+launch
+set ebeam 6500.0
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~

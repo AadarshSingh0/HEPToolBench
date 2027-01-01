@@ -1,0 +1,12 @@
+generate p p > t t~, (t > w+ b, t~ > w- b~)
+output TTbar_P8_Delphes
+set nevents 10000
+set random_seed 42
+set ebeam1 6500.0
+set ebeam2 6500.0
+set ptj 20
+set ptb 20
+set etaj 5.0
+set etab 2.5
+define p = g u c d s u~ c~ d~ s~
+launch TTbar_P8_Delphes --pythia8 --delphes --madspin=off

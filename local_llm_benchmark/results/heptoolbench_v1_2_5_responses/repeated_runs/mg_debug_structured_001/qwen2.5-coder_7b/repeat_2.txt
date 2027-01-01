@@ -1,0 +1,7 @@
+{
+  "error_type": "Invalid process command",
+  "faulty_lines": ["p p > e+ e-"],
+  "corrected_lines": ["generate p p > e+ e-"],
+  "output_dir": "DY_ee",
+  "reason": "The process command was invalid and needed to be corrected"
+}

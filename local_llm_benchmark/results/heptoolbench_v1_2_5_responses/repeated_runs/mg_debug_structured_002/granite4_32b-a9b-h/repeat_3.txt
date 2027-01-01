@@ -1,0 +1,7 @@
+{
+  "error_type": "invalid_process_syntax",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p > t t~"],
+  "output_dir": "TTbar",
+  "reason": "process command syntax fixed for anti-top particle"
+}

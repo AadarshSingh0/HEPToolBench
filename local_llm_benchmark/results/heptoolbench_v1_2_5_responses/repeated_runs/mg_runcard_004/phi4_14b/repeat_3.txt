@@ -1,0 +1,12 @@
+```plaintext
+Events      = 10000
+RandomSeed  = 42
+BeamsNumber = 2
+BeamEnergy1 = 6500GeV
+BeamEnergy2 = 6500GeV
+
+Cut:abs(pT(e+)) >   20.000000e+00
+Cut:abs(eta(e+)) <   2.500000e+00
+Cut:abs(pT(e-)) >   20.000000e+00
+Cut:abs(eta(e-)) <   2.500000e+00
+```

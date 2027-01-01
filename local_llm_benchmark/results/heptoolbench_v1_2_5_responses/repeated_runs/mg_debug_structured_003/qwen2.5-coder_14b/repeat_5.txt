@@ -1,0 +1,13 @@
+{
+  "error_type": "Syntax and Configuration Error",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "Corrected process command syntax and output directory name."
+}

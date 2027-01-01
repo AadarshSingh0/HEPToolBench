@@ -1,0 +1,14 @@
+```json
+{
+  "error_type": "invalid_process_command",
+  "faulty_lines": [
+    "process p p -> h jet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "The process line was corrected to use the correct MadGraph syntax and output directory."
+}
+```

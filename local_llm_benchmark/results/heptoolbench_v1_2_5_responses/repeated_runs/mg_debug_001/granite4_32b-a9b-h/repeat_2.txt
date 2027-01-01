@@ -1,0 +1,16 @@
+```text
+import model sm
+define p = g u c d s b u~ c~ d~ s~ b~
+generate p p > e+ e- [QCD]
+output DY_ee
+launch
+set lepton_smearing False
+set min_madweight 0.1
+set max_madweight 10.
+set madweight_eps 1e-4
+set run_card_dat 'DY_ee/run_card.dat'
+set lhapdf '[LHAPDF_PATH]'
+set beams 2212 2212
+set ebeam1 6500
+set ebeam2 6500
+```

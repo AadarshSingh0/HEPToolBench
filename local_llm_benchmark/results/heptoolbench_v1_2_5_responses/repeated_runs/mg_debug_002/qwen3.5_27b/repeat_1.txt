@@ -1,0 +1,5 @@
+generate p p > t t~
+output TTbar
+launch
+set lhe.fct = 13
+set ecm = 1.3e4

@@ -1,0 +1,16 @@
+{
+  "error_type": "Invalid process syntax, incorrect output directory, and incorrect beam energy command names",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "HJ",
+  "reason": "Fixed the process command syntax, corrected the output directory name, and updated the beam energy commands to use ebeam1

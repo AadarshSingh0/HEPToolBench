@@ -1,0 +1,1 @@
+{"error_type": "invalid_process_and_output", "faulty_lines": ["process p p -> h jet", "output HiggsJet"], "corrected_lines": ["generate p p > h j", "output HJ"], "output_dir": "HJ", "reason": "Process uses 'jet' instead of 'j' and arrow notation; output directory must be 'HJ'; beam energy commands are correct but missing from corrected lines since they were not faulty"}

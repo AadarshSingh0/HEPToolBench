@@ -1,0 +1,19 @@
+```plaintext
+import model sm
+
+output /tmp/HJ
+
+beams e+ e-
+
+begin plotting
+end plotting
+
+run sm_run_decays.py
+
+block helicity
+-1 0 0
++1 0 0
+end helicity
+
+generate p p > h j
+```

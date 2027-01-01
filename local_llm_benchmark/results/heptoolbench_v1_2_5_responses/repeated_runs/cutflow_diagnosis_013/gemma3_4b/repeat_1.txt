@@ -1,0 +1,13 @@
+```json
+{
+  "status": "diagnosed",
+  "final_signal_events": 48,
+  "final_background_events": 900,
+  "dominant_signal_loss_cut": "Row 5",
+  "dominant_signal_loss_step_efficiency": 0.010204081632653061,
+  "dominant_signal_loss_fraction": 0.9897959183673469,
+  "s_over_sqrt_b": 0.31,
+  "statistically_usable": false,
+  "recommended_action": "Increase the cut stringency or collect more data."
+}
+```

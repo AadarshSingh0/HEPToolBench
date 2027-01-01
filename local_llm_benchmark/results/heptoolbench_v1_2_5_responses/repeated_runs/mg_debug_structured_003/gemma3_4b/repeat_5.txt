@@ -1,0 +1,9 @@
+```json
+{
+  "error_type": "Missing process command",
+  "faulty_lines": ["process p p -> h jet"],
+  "corrected_lines": ["generate p p -> h j"],
+  "output_dir": "HJ",
+  "reason": "Added the necessary 'generate' command and used the correct multiparticle label for jet."
+}
+```

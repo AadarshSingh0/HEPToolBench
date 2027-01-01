@@ -1,0 +1,7 @@
+{
+  "error_type": "Syntax and Configuration",
+  "faulty_lines": ["process p p -> h jet", "output HiggsJet"],
+  "corrected_lines": ["generate p p > h j", "output HJ"],
+  "output_dir": "HJ",
+  "reason": "Corrected process syntax to use MadGraph's multiparticle label and updated output directory name."
+}

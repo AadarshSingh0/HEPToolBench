@@ -1,0 +1,3 @@
+generate p p > e+ e- QED=2 [QCD]
+add process g j > e+ e-
+output DrellYan_e_ee

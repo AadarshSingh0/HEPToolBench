@@ -1,0 +1,50 @@
+generate p p > h j
+output HJ
+launch
+set nevents 1000
+set ebeam1 6500
+set ebeam2 6500
+set dhmass 2.488e-3
+set dwh 0.002119
+set dzmass 91.1876
+set dwz 2.4952
+set dla1 1/137.035999084
+set lamh 125.1
+set yb 0.00286
+set yc 0.635
+set ytau 0.001777
+set ymu 0.000116636
+set ytop 173.1
+set yu 0.0000033
+set yd 0.0000056
+set ys 0.000094
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+set md1 0.
+set md2 0.
+set md3 0.
+set md4 0.
+set md5 0.
+set mu1 0.
+set mu2 0.
+set mu3 0.
+set mu4 0.
+set mu5 0.
+set ml1 0.
+set ml2 0.
+set ml3 0.
+set mj1 0.
+set mj2 0.
+set mj3 0.
+set mj4 0.
+set mj5 0.
+set mv1 0.
+set mv2 0.
+set mv3 0.
+set vev 246.22
+set cw 0.881876
+set sw 0.471498
+set aS 0.118
+set hdecay_auto true
+launch
+```

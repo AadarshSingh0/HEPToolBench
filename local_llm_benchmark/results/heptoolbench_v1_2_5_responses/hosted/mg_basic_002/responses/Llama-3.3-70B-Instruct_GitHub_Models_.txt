@@ -1,0 +1,10 @@
+# proc_card.dat for inclusive top-pair production
+import model sm
+
+define p = g u c d s b u~ c~ d~ s~ b~
+define j = g u c d s b u~ c~ d~ s~ b~
+
+generate p p > t t~
+output ttxsec -f
+
+launch --run_name=ttxsec --nevents=10000 -e=6500

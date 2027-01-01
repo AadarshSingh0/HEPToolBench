@@ -1,0 +1,7 @@
+{
+  "error_type": "process_command",
+  "faulty_lines": ["p p > t tbar"],
+  "corrected_lines": ["generate p p > t t~"],
+  "output_dir": "TTbar",
+  "reason": "The process command was incorrect. It should specify anti-top (t~) for top-pair production."
+}

@@ -1,0 +1,1 @@
+{"error_type": "process_definition_syntax_error", "faulty_lines": ["p p > t tbar"], "corrected_lines": ["generate p p > t t~"], "output_dir": "TTbar", "reason": "Incorrect anti-top syntax: 'tbar' must be 't~' and the process command requires a leading 'generate' directive"}

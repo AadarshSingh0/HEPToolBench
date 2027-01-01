@@ -1,0 +1,17 @@
+{
+  "error_type": "invalid_process_and_beam_commands",
+  "faulty_lines": [
+    "p p > t tbar",
+    "output TTbar",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~",
+    "output TTbar",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Corrected process syntax to use t~ for anti-top and fixed beam energy commands to ebeam1 and ebeam2."
+}

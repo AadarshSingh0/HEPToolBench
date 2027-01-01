@@ -1,0 +1,14 @@
+{
+  "error_type": "BeamEnergy",
+  "faulty_lines": [
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500.",
+    "set ebeam2 6500."
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The beam commands were incorrect and missing the generate line for the process."
+}

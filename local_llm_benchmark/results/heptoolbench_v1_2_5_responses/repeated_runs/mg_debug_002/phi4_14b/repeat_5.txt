@@ -1,0 +1,13 @@
+```plaintext
+import model sm
+
+# Corrected process card for inclusive top-pair production at 13 TeV.
+generate p p > t t~ 
+
+# Setting the center-of-mass energy to 13 TeV (sum of the energies)
+set beam1 6500 GeV
+set beam2 6500 GeV
+
+# Launching the simulation with the corrected process card
+launch
+```

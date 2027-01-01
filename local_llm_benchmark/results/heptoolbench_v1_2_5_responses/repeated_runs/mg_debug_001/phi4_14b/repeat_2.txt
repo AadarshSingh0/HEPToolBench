@@ -1,0 +1,17 @@
+```plaintext
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+process p p > e+ e-
+
+parameter_card output DY_ee
+
+beam particle p
+energy 6500.0
+
+beam particle p
+energy 6500.0
+
+launch
+```

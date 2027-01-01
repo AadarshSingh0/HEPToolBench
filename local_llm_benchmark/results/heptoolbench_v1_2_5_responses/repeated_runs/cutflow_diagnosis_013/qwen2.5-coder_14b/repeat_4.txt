@@ -1,0 +1,13 @@
+```json
+{
+  "status": "analysis complete",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Exactly one isolated lepton",
+  "dominant_signal_loss_step_efficiency": 0.375,
+  "dominant_signal_loss_fraction": 0.625,
+  "s_over_sqrt_b": 0.48,
+  "statistically_usable": false,
+  "recommended_action": "Improve the selection criteria to increase the signal yield."
+}
+```

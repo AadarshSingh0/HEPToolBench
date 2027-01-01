@@ -1,0 +1,20 @@
+```
+# Process card for inclusive top-pair production in proton-proton collisions
+
+# Set up the model and collision parameters
+model sm
+sqrt_s = 13000 # Total center-of-mass energy (GeV)
+
+# Define the process
+p p > t t~
+
+# Specify the output directory and event generation settings
+output TopPairProduction_13TeV
+cards run_card.dat
+
+# Event generation parameters
+nevents = 10000
+run_mode = -1
+```
+
+This completes the `proc_card.dat` for inclusive top-pair production at 13 TeV in the Standard Model.

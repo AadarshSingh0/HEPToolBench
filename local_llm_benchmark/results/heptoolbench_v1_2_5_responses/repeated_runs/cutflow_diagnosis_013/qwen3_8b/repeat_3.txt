@@ -1,0 +1,11 @@
+{
+  "status": "statistically_unusable",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09615384615384615,
+  "dominant_signal_loss_fraction": 0.9038461538461539,
+  "s_over_sqrt_b": 4.38,
+  "statistically_usable": false,
+  "recommended_action": "Optimize the Transverse-mass window cut to reduce signal loss."
+}

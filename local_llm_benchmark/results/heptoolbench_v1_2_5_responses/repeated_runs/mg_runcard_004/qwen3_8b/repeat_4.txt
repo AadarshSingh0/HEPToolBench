@@ -1,0 +1,6 @@
+value = nevents
+value = seed
+value = beam1
+value = beam2
+value = pmin
+value = etamax

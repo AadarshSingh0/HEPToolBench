@@ -1,0 +1,8 @@
+```json
+{
+  "status": "Failed",
+  "final_signal_events": 48,
+  "final_background_events": 120,
+  "dominant_signal_loss_cut": "Transverse-mass window",
+  "dominant_signal_loss_step_efficiency": 0.09230769230769231,
+  "dominant_signal_loss_fraction":

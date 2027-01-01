@@ -1,0 +1,7 @@
+```text
+p p > h j
+13Tev
+define p = g u c d s u~ c~ d~ s~
+define j = g u c d s u~ c~ d~ s~
+nEvents 100000
+```

@@ -1,0 +1,15 @@
+{
+  "error_type": "invalid_process_and_beam_commands",
+  "faulty_lines": [
+    "p p > e+ e-",
+    "set beam1 6500",
+    "set beam2 6500"
+  ],
+  "corrected_lines": [
+    "generate p p > e+ e-",
+    "set ebeam1 6500",
+    "set ebeam2 6500"
+  ],
+  "output_dir": "DY_ee",
+  "reason": "The process line was missing the 'generate' command and the beam energy commands used invalid syntax; both were corrected to valid MadGraph commands."
+}

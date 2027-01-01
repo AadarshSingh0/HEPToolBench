@@ -3,7 +3,7 @@
 This directory contains selected, curated result artifacts distributed with
 HEPToolBench for reproducibility.
 
-## HEPToolBench v1.2.4 (B1_W1_S1R_C2)
+## HEPToolBench v1.2.5 (B1_W1_S1R_C2)
 
 [`heptoolbench_v1_2_2/`](heptoolbench_v1_2_2/) contains the archived v1.2.1
 responses rescored with the v1.2.2 scorers (rules A, B and C1 to C9): the
@@ -23,8 +23,17 @@ v1.2.4 adds [`heptoolbench_v1_2_4_local_responses/`](heptoolbench_v1_2_4_local_r
 the 1,308 answers of the 30 locally served deployments to the 23 structured
 tasks, the field-list ablation and run E. Its `rescore_public_responses.py`
 rescores them, and the 240 native answers, with the public scorers. Hosted-model
-answers are excluded. In the package, v1.2.4 rewords two Paper A figure labels
+answers were not part of v1.2.4. In the package, v1.2.4 rewords two Paper A figure labels
 and corrects the README lines about response text.
+
+v1.2.5 adds [`heptoolbench_v1_2_5_responses/`](heptoolbench_v1_2_5_responses/):
+the answers of the 12 hosted deployments (369 of 372; 3 were never saved), of
+the ten-model, five-repeat stability runs (all 1,550) and of the B2
+context rerun (124). Its `rescore_public_responses.py` rescores them with the
+public scorers and also checks the strict and tolerant views of the matched
+pairs. In the package, v1.2.5 adds `paper_a/scripts/make_common_rule.py`,
+which prints Tables 5, 6 and 11 and draws Fig. 5 of the revised paper with
+both forms cleaned in the same way.
 
 ## HEPToolBench v1.2.1 (B1_W1_S1R)
 
@@ -58,7 +67,8 @@ eight native-interface tasks. It includes each task's exact model-facing
 prompt, scores, pass labels, failure modes, provenance, and checksums. A
 separately labelled 100-generation Qwen2.5-Coder 7B experiment is included for
 self-contained review but is not part of the 240-response benchmark set. API
-outputs are excluded.
+outputs are not in this folder; the hosted answers are in
+[`heptoolbench_v1_2_5_responses/`](heptoolbench_v1_2_5_responses/) (added in v1.2.5).
 
 ## HTTP-clean stability dataset
 

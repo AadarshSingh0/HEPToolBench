@@ -1,0 +1,1 @@
+{"error_type": "process_and_beam", "faulty_lines": ["p p > e+ e-"], "corrected_lines": ["generate p p > e+ e-"], "output_dir": "DY_ee", "reason": "Added generate line for process and fixed beam energy commands"}

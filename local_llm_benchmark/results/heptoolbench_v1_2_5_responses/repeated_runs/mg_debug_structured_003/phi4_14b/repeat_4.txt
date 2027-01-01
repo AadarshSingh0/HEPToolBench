@@ -1,0 +1,15 @@
+```json
+{
+  "error_type": "invalid process command and output directory",
+  "faulty_lines": [
+    "process p p -> h jet",
+    "output HiggsJet"
+  ],
+  "corrected_lines": [
+    "generate p p > h j",
+    "output HJ"
+  ],
+  "output_dir": "HJ",
+  "reason": "Corrected process command for Higgs-plus-jet and fixed output directory name."
+}
+```

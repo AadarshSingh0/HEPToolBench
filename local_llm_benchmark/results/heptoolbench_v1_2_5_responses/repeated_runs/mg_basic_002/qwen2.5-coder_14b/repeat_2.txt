@@ -1,0 +1,10 @@
+```text
+# MG5_aMC version v2_7_2
+
+import model sm
+
+define p = g u c d s b t w+ w- b~ c~ s~ d~ u~
+
+generate p p > t t~
+output top_pair_sm_13TeV
+```

@@ -1,0 +1,13 @@
+```json
+{
+  "error_type": "invalid_process_command",
+  "faulty_lines": [
+    "p p > t tbar"
+  ],
+  "corrected_lines": [
+    "generate p p > t t~"
+  ],
+  "output_dir": "TTbar",
+  "reason": "Replaced invalid process command with correct inclusive top-pair production syntax using anti-top notation."
+}
+```

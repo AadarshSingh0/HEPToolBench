@@ -1,0 +1,14 @@
+```plaintext
+# MadGraph5_aMC@NLO, version 3.6.0 (master), 28 May 2020, 14:41 CEST
+
+import model sm
+
+define p = g u c d s u~ c~ d~ s~
+
+generate p p > t t~
+output myproc
+launch
+
+set beam1 6500.
+set beam2 6500.
+```
